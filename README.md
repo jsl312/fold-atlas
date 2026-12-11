@@ -7,7 +7,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 여는 법 | 저장소를 받아 `06_visuals/web/index.html`을 Chrome이나 Edge로 연다. 설치, 서버, 인터넷 없이 실행 |
+| 바로 보기 | **https://jsl312.github.io/fold-atlas/06_visuals/web/** (GitHub Pages) |
+| 내려받아 열기 | 저장소를 받아 `06_visuals/web/index.html`을 Chrome이나 Edge로 연다. 설치, 서버, 인터넷 없이 실행 |
 | 언어 | 영어 기본, 오른쪽 위 EN · 한국어 전환 |
 | 소개 영상 | `09_video/out/Fold_Atlas_intro.mp4` (만드는 법: `09_video/README.md`) |
 | 올리지 않은 것 | Blender 원본(.blend), 시연용 zip, 사람·가구 에셋. 용량(파일당 100 MB) 제한과 RenderPeople 재배포 금지 라이선스 때문 |
