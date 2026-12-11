@@ -1,0 +1,79 @@
+{
+ "params": {
+  "n": 6,
+  "R": 0.3,
+  "layers": 3,
+  "phi1_deg": 20,
+  "h0": 0.075
+ },
+ "top": 3.0,
+ "design": {
+  "n": 6,
+  "R": 0.3,
+  "layers": 3,
+  "a": 0.3,
+  "b": 0.4657,
+  "c": 0.5956,
+  "phi0": 1.7453,
+  "phi1": 0.3491,
+  "h0": 0.075,
+  "h1": 0.4539
+ },
+ "phi0_deg": 100.0,
+ "phi1_deg": 20,
+ "diameter": 0.6,
+ "across_flats": 0.52,
+ "steps": [
+  {
+   "closed": 0,
+   "length": 1.362,
+   "lowest": 1.638,
+   "above_table": 0.888
+  },
+  {
+   "closed": 1,
+   "length": 0.983,
+   "lowest": 2.017,
+   "above_table": 1.267
+  },
+  {
+   "closed": 2,
+   "length": 0.604,
+   "lowest": 2.396,
+   "above_table": 1.646
+  },
+  {
+   "closed": 3,
+   "length": 0.225,
+   "lowest": 2.775,
+   "above_table": 2.025
+  }
+ ],
+ "skin_area": 2.478,
+ "skin_kg": 0.785,
+ "rings": 4,
+ "ring_kg": 0.792,
+ "top_plate_kg": 0.45,
+ "total_kg": 2.03,
+ "wire_N": 6.6,
+ "wire_N_one_lost": 9.9,
+ "peak_strain": 0.044,
+ "peak_strain_at_layer_h": 0.321,
+ "pp_yield": 0.08,
+ "strain_vs_yield": 0.55,
+ "pull_open_N_by_layer": [
+  4.51,
+  9.02,
+  13.53
+ ],
+ "hold_J_by_layer": [
+  1.71,
+  3.42,
+  5.13
+ ],
+ "reach_jump": 2.86,
+ "strip": {
+  "length": 1.8,
+  "layers": 3
+ }
+}

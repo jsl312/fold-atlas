@@ -1,0 +1,26 @@
+{
+  "schema": "fold-atlas-pattern/1",
+  "id": "miura",
+  "name": "Miura-ori",
+  "lead": "같은 평행사변형을 줄지어 놓고, 세로 주름은 곧게, 가로 주름은 지그재그로 낸 판이다. 접는 각 하나로 모든 판이 같이 움직여, 판이 가로와 세로로 함께 줄어들고 골은 깊어진다. 판은 휘지 않고 주름에서만 꺾이는 강체 접힘이라 두꺼운 판으로도 만들 수 있다.",
+  "card": [
+    ["공간 유형", "판 (평평한 판이 두 방향으로 함께 줄어듦)"],
+    ["주름", "세로로 곧은 주름(산, 골이 마디마다 번갈아), 가로로 지그재그 주름(줄마다 산, 골 번갈아). 판은 모두 같은 평행사변형"],
+    ["자유도", "1 · 접는 각 θ. 가로는 0까지, 세로는 a cos γ까지 줄고 골 깊이는 a sin θ sin γ"],
+    ["접힘 범위", "0° (평판) ~ 최대 접힘 각. 실제 두께의 판은 서로 닿는 각에서 멈춤"],
+    ["최대 변형률", "0 (강체 접힘. 판 모서리 길이와 사이각이 모든 접힘에서 그대로, 계산으로 확인)"],
+    ["두께 처리", "판을 따로 잘라 한쪽 면의 천에 붙이고 판 사이 틈을 경첩으로 씀. 골 쪽 틈은 꺾이는 각 × 판 두께"],
+    ["검증", "웹과 Python이 판 꼭짓점까지 같음(6가지, 오차 4e-16 m). 모서리 길이와 사이각이 0°~89°에서 그대로. 실물 모형과의 비교는 확인 전"]
+  ],
+  "params": [
+    {"key": "n", "label": "가로 칸 수 (레일 방향)", "unit": "", "min": 2, "max": 30, "step": 1, "default": 21, "reframe": true},
+    {"key": "m", "label": "세로 판 줄 수", "unit": "", "min": 2, "max": 20, "step": 1, "default": 12, "reframe": true},
+    {"key": "a", "label": "세로 주름 길이", "unit": " m", "min": 0.1, "max": 0.5, "step": 0.01, "default": 0.25, "reframe": true, "digits": 2},
+    {"key": "b", "label": "지그재그 주름 길이", "unit": " m", "min": 0.1, "max": 0.5, "step": 0.01, "default": 0.25, "reframe": true, "digits": 2},
+    {"key": "gamma_deg", "label": "판의 사이각 γ", "unit": "°", "min": 30, "max": 80, "step": 1, "default": 45, "reframe": true},
+    {"key": "theta_max_deg", "label": "최대 접힘 각", "unit": "°", "min": 30, "max": 88, "step": 1, "default": 85, "reframe": true}
+  ],
+  "fold_meaning": "0%: 평판. 100%: 최대 접힘 각. 접는 각은 접힘률에 비례하고, 가로와 세로가 함께 줄며 골이 깊어진다",
+  "geometry": {"python": "foldatlas_core.build_miura", "js": "GEOMETRY:miura"},
+  "sources": ["02_research/miura_acoustic_설계.md", "02_research/패턴별_요소_배분.md"]
+}

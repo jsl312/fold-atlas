@@ -1,0 +1,256 @@
+<title>Folding Lounge Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a drawing sheet for one room. State switch and room sliders on the left rail; plan above, long section below, schedule of parts and numbers under them. */
+:root{
+  --bg:#edf1f4; --panel:#f9fbfc; --fg:#15202b; --muted:#5a6978; --line:#cbd4dc;
+  --accent:#0c6b6b; --floor:#e6eaed; --wall:#c9a36a; --canopy:#3d7fb8; --lamp:#c2572d;
+  --display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --floor:#1c2630; --wall:#d6b27c; --canopy:#6fb1e6; --lamp:#f0855c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --floor:#1c2630; --wall:#d6b27c; --canopy:#6fb1e6; --lamp:#f0855c; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.55;
+  padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-weight:600;font-size:26px;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.switch{display:flex;border:1px solid var(--accent);border-radius:5px;overflow:hidden}
+.switch button{flex:1;font:inherit;font-weight:500;padding:8px 10px;border:0;background:transparent;color:var(--accent);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.switch button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label{font-weight:500}
+.ctl output{font-family:var(--mono);font-size:13px;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.parts{margin:0;padding:16px 0 0;list-style:none;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.parts li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:start}
+.parts i{width:14px;height:14px;border-radius:3px;margin-top:4px}
+.parts b{font-weight:500;display:block}
+.parts span{color:var(--muted);font-size:13px}
+.views{display:flex;flex-direction:column;gap:16px;min-width:0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+figcaption b{font-family:var(--display);font-weight:500;font-size:13px;color:var(--fg);letter-spacing:.04em;text-transform:uppercase}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg text.name{font-family:var(--body);font-size:12px;fill:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:0}
+.stat{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat dt{font-size:12px;color:var(--muted)}
+.stat dd{margin:2px 0 0;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+.note{margin:0;color:var(--muted);font-size:13px;max-width:75ch}
+#warn{color:var(--lamp)}
+@media (max-width:860px){ .main{grid-template-columns:minmax(0,1fr)} }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Folding Lounge Studio</h1>
+    <p>층고가 높고 넓은 라운지에 같은 접이 판 여섯 장을 씁니다. 세 장은 바닥에서 벽이 되었다가 방이 되고, 세 장은 천장에 매달려 높이와 휨을 바꿉니다.</p>
+  </header>
+
+  <div class="main">
+    <div class="rail">
+      <div class="switch" role="group" aria-label="상태">
+        <button id="st-day" aria-pressed="true">평소</button>
+        <button id="st-event" aria-pressed="false">행사</button>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="W">라운지 가로</label><output id="o-W"></output></div>
+        <input type="range" id="W" min="20" max="40" step="1" value="24">
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="D">라운지 세로</label><output id="o-D"></output></div>
+        <input type="range" id="D" min="12" max="24" step="1" value="16">
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="H">천장 높이</label><output id="o-H"></output></div>
+        <input type="range" id="H" min="3.5" max="9" step="0.1" value="6">
+      </div>
+      <ul class="parts" id="parts"></ul>
+    </div>
+
+    <div class="views">
+      <figure>
+        <figcaption><b>평면</b><span id="cap-plan"></span></figcaption>
+        <svg id="plan" viewBox="0 0 860 500" role="img" aria-label="라운지 평면"></svg>
+      </figure>
+      <figure>
+        <figcaption><b>단면</b><span>가로 방향으로 자른 모습. 사람 키 1.7 m</span></figcaption>
+        <svg id="sect" viewBox="0 0 860 300" role="img" aria-label="라운지 단면"></svg>
+      </figure>
+      <dl class="stats" id="stats"></dl>
+      <p class="note" id="warn" hidden></p>
+      <p class="note">라운지는 실제 건물이 아니라 가정한 원형 공간입니다. 판은 모두 8.00 × 2.10 m로 같고, 한 장의 무게는 2 kg/m² 재료를 가정해 약 34 kg입니다. 천장 고정점의 하중, 스프링클러와 감지기의 가림, 방염, 피난 폭은 이 도구가 확인하지 않습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- geometry of one folded sheet (8 modules of 1 m, 6 rows) ---------- */
+const SHEET={W:8, L:2.1, len:2.09, mass:34};
+function arch(phiDeg){               // ideal cylindrical fold of the Yoshimura sheet
+  const Phi=phiDeg*Math.PI/180, th=Phi/8, R=1/(2*Math.sin(th/2));
+  return {phi:phiDeg, Phi, R, span:2*R*Math.sin(Phi/2), rise:R*(1-Math.cos(Phi/2))};
+}
+const WALL=arch(140);                // standing wall and floor vault use the same fold
+const LAMP={R:0.4, layer:0.605, fold:0.10, cord:0.3};   // Kresling pendant, per-layer lengths
+function pick(list,ok){for(const p of list){const a=arch(p); if(ok(a)) return a;} return null;}
+
+function scheme(W,D,H,state){
+  const s={W,D,H,state,warn:[]};
+  // floor set: three sheets
+  if(state==='day'){
+    s.walls=[1/6,3/6,5/6].map(f=>({x:W*f,y:D-2.9,rot:0}));
+    s.vault=null;
+  } else {
+    s.walls=[]; s.vault={x:Math.max(4.2,W*0.2),y:D/2};
+  }
+  // ceiling set: three sheets hung side by side, fixed in plan, changing height and curl
+  const cx=Math.min(W-4.6,W*0.64), cy=D/2-(state==='day'?0:0);
+  const top=H-0.4;
+  const dayA=pick([60,40,20],a=>top-a.rise>=2.6)||arch(20);
+  let a=dayA, ztop=top;
+  if(state==='event'){
+    const ev=pick([140,120,100,80,60,40,20],q=>H-0.4-q.rise>=2.4);
+    a=ev||dayA; ztop=Math.min(top,2.8+a.rise);
+    if(a.phi<140) s.warn.push('천장이 낮아 캐노피를 '+a.phi+'°까지만 감았습니다.');
+  }
+  s.canopy={x:cx,y:cy,a,ztop,zbot:ztop-a.rise,rows:[-2.4,0,2.4]};
+  // pendants
+  const n=5, layers=Math.max(1,Math.min(6,Math.floor((H-2.3-LAMP.cord)/LAMP.layer)));
+  const body=state==='day'?layers*LAMP.fold:layers*LAMP.layer;
+  s.lamps={layers,body,bottom:H-LAMP.cord-body,xs:Array.from({length:n},(_,i)=>W*(i+1)/(n+1)),y:2.2};
+  if(layers<2) s.warn.push('천장이 낮아 매다는 등이 한 층뿐입니다.');
+  // stools: folded Kresling
+  s.stools=state==='day'
+    ? s.walls.flatMap(w=>[[w.x-1.3,w.y-1.6],[w.x+1.3,w.y-1.6]])
+    : s.canopy.rows.flatMap(r=>[[cx-1.5,cy+r],[cx+1.5,cy+r]]);
+  if(W<3*WALL.span+1.5 && state==='day') s.warn.push('가로가 좁아 벽 세 장이 서로 닿습니다.');
+  return s;
+}
+
+/* ---------- drawing ---------- */
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+const pts=arr=>arr.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function hexPts(cx,cy,r){const o=[];for(let i=0;i<6;i++){const t=i*Math.PI/3;o.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}return o}
+function soft(svg,node,color,pct){node.style.fill='color-mix(in srgb, '+color+' '+pct+'%, transparent)';svg.append(node)}
+
+function drawPlan(s){
+  const svg=$('plan'); svg.replaceChildren();
+  const sc=Math.min(800/s.W,440/s.D), ox=(860-s.W*sc)/2, oy=(500-s.D*sc)/2;
+  const T=p=>[ox+p[0]*sc, oy+(s.D-p[1])*sc];
+  const c0=T([0,s.D]);
+  svg.append(el('rect',{x:c0[0],y:c0[1],width:s.W*sc,height:s.D*sc,fill:'var(--floor)',stroke:'var(--fg)','stroke-width':2}));
+  // entrance on the front wall
+  const e0=T([s.W/2-1.5,0]), e1=T([s.W/2+1.5,0]);
+  svg.append(el('line',{x1:e0[0],y1:e0[1],x2:e1[0],y2:e1[1],stroke:'var(--panel)','stroke-width':5}));
+  svg.append(el('text',{x:(e0[0]+e1[0])/2,y:e0[1]+16,'text-anchor':'middle'},'입구'));
+  // canopy sheets (dashed: overhead)
+  const c=s.canopy;
+  c.rows.forEach(r=>{const p=T([c.x-c.a.span/2,c.y+r+SHEET.len/2]);
+    const node=el('rect',{x:p[0],y:p[1],width:c.a.span*sc,height:SHEET.len*sc,stroke:'var(--canopy)','stroke-width':1.6,'stroke-dasharray':'6 4'}); soft(svg,node,'var(--canopy)',s.state==='event'?26:12);});
+  const cl=T([c.x,c.y+3.9]); svg.append(el('text',{x:cl[0],y:cl[1]-4,'text-anchor':'middle',class:'name'},'천장 캐노피 (머리 위)'));
+  // walls or vault
+  s.walls.forEach(w=>{const arc=[];for(let i=0;i<=28;i++){const t=-WALL.Phi/2+WALL.Phi*i/28;arc.push(T([w.x+WALL.R*Math.sin(t), w.y+WALL.rise-WALL.R+WALL.R*Math.cos(t)]));}
+    svg.append(el('polyline',{points:pts(arc),fill:'none',stroke:'var(--wall)','stroke-width':5,'stroke-linecap':'round'}));});
+  if(s.walls.length){const w=s.walls[0], q=T([w.x,w.y+1.0]); svg.append(el('text',{x:q[0],y:q[1],'text-anchor':'middle',class:'name'},'칸막이 벽'));}
+  if(s.vault){const v=s.vault, L=3*SHEET.len, p=T([v.x-WALL.span/2,v.y+L/2]);
+    const node=el('rect',{x:p[0],y:p[1],width:WALL.span*sc,height:L*sc,stroke:'var(--wall)','stroke-width':3}); soft(svg,node,'var(--wall)',30);
+    for(let k=1;k<3;k++){const a=T([v.x-WALL.span/2,v.y+L/2-k*SHEET.len]),b=T([v.x+WALL.span/2,v.y+L/2-k*SHEET.len]);svg.append(el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--wall)','stroke-width':1.2}));}
+    const q=T([v.x,v.y+L/2+0.2]); svg.append(el('text',{x:q[0],y:q[1]-4,'text-anchor':'middle',class:'name'},'방 (판 3장을 이음)'));}
+  // stools and lamps
+  s.stools.forEach(p=>{const q=T(p);svg.append(el('polygon',{points:pts(hexPts(q[0],q[1],0.28*sc)),fill:'var(--panel)',stroke:'var(--fg)','stroke-width':1}));});
+  s.lamps.xs.forEach(x=>{const q=T([x,s.lamps.y]);svg.append(el('polygon',{points:pts(hexPts(q[0],q[1],LAMP.R*sc)),fill:'var(--lamp)',stroke:'var(--panel)','stroke-width':1.5}));});
+  const lq=T([s.lamps.xs[0],s.lamps.y]); svg.append(el('text',{x:lq[0]-LAMP.R*sc-6,y:lq[1]+4,'text-anchor':'end',class:'name'},'등'));
+  // dimensions
+  const a=T([0,0]), b=T([s.W,0]);
+  svg.append(el('text',{x:(a[0]+b[0])/2+60,y:a[1]+16,'text-anchor':'middle'},s.W.toFixed(0)+' m'));
+  const d=T([0,s.D/2]); svg.append(el('text',{x:d[0]-8,y:d[1],'text-anchor':'middle',transform:'rotate(-90 '+(d[0]-8)+' '+d[1]+')'},s.D.toFixed(0)+' m'));
+}
+
+function drawSection(s){
+  const svg=$('sect'); svg.replaceChildren();
+  const sc=Math.min(800/s.W,250/s.H), ox=(860-s.W*sc)/2, base=280;
+  const T=p=>[ox+p[0]*sc, base-p[1]*sc];
+  const tl=T([0,s.H]);
+  svg.append(el('rect',{x:tl[0],y:tl[1],width:s.W*sc,height:s.H*sc,fill:'var(--floor)',stroke:'none'}));
+  [[0,0,s.W,0],[0,s.H,s.W,s.H],[0,0,0,s.H],[s.W,0,s.W,s.H]].forEach(l=>{const p=T([l[0],l[1]]),q=T([l[2],l[3]]);svg.append(el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--fg)','stroke-width':2}));});
+  const arcAt=(cx,ztop,a)=>{const o=[];for(let i=0;i<=30;i++){const t=-a.Phi/2+a.Phi*i/30;o.push(T([cx+a.R*Math.sin(t), ztop-a.R*(1-Math.cos(t))]));}return o};
+  // canopy with hanging cords
+  const c=s.canopy, ca=arcAt(c.x,c.ztop,c.a);
+  [ca[0],ca[10],ca[20],ca[30]].forEach((p,i)=>{const zc=[c.zbot,c.ztop-c.a.R*(1-Math.cos(c.a.Phi/6)),c.ztop-c.a.R*(1-Math.cos(c.a.Phi/6)),c.zbot][i];
+    svg.append(el('line',{x1:p[0],y1:p[1],x2:p[0],y2:T([0,s.H])[1],stroke:'var(--muted)','stroke-width':0.7}));});
+  svg.append(el('polyline',{points:pts(ca),fill:'none',stroke:'var(--canopy)','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  const cz=T([c.x+c.a.span/2,c.zbot]); svg.append(el('text',{x:cz[0],y:cz[1]+16,'text-anchor':'end'},'캐노피 아래 끝 '+c.zbot.toFixed(1)+' m'));
+  // walls (elevation) or vault (cross-section)
+  s.walls.forEach(w=>{const p=T([w.x-WALL.span/2,SHEET.len]);
+    const node=el('rect',{x:p[0],y:p[1],width:WALL.span*sc,height:SHEET.len*sc,stroke:'var(--wall)','stroke-width':2}); soft(svg,node,'var(--wall)',35);});
+  if(s.vault){svg.append(el('polyline',{points:pts(arcAt(s.vault.x,WALL.rise,WALL)),fill:'none',stroke:'var(--wall)','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'}));}
+  // lamps
+  s.lamps.xs.forEach(x=>{const top=T([x,s.H]), b0=T([x,s.H-LAMP.cord]), b1=T([x,s.lamps.bottom]);
+    svg.append(el('line',{x1:top[0],y1:top[1],x2:b0[0],y2:b0[1],stroke:'var(--muted)','stroke-width':0.8}));
+    const zig=[]; const n=s.lamps.layers; for(let i=0;i<=n;i++){const y=b0[1]+(b1[1]-b0[1])*i/n; zig.push([x,i,y]);}
+    const left=zig.map(z=>[T([x-LAMP.R*(z[1]%2?0.78:1),0])[0],z[2]]), right=zig.map(z=>[T([x+LAMP.R*(z[1]%2?0.78:1),0])[0],z[2]]).reverse();
+    svg.append(el('polygon',{points:pts(left.concat(right)),fill:'var(--lamp)',stroke:'var(--panel)','stroke-width':1}));});
+  // people
+  const man=x=>{const seg=(x1,y1,x2,y2)=>{const u=T([x+x1,y1]),v=T([x+x2,y2]);svg.append(el('line',{x1:u[0],y1:u[1],x2:v[0],y2:v[1],stroke:'var(--fg)','stroke-width':1.3,'stroke-linecap':'round'}))};
+    seg(-0.14,0,0,0.86);seg(0.14,0,0,0.86);seg(0,0.86,0,1.42);seg(-0.24,1.02,0,1.36);seg(0.24,1.02,0,1.36);
+    const h=T([x,1.58]);svg.append(el('circle',{cx:h[0],cy:h[1],r:0.12*sc,fill:'var(--fg)'}));};
+  man(s.vault?s.vault.x:s.W*0.36); man(s.canopy.x+0.6);
+  const hl=T([s.W,s.H/2]); svg.append(el('text',{x:hl[0]+10,y:hl[1],'text-anchor':'middle',transform:'rotate(90 '+(hl[0]+10)+' '+hl[1]+')'},s.H.toFixed(1)+' m'));
+}
+
+const PARTS={
+  day:[['var(--wall)','칸막이 벽','판 3장을 세워 뒤쪽에 오목한 자리 셋을 만든다. 높이 2.09 m, 가로 6.18 m.'],
+       ['var(--canopy)','천장 캐노피','판 3장을 천장 가까이에 얕게 휘어 매단다. 소리를 흩고 조명을 퍼뜨린다.'],
+       ['var(--lamp)','매다는 등','접힌 채 천장 가까이에 올라가 있다.'],
+       ['var(--fg)','스툴','접힌 Kresling. 벽 앞 자리에 놓인다.']],
+  event:[['var(--wall)','방','벽 3장을 눕혀 이으면 6.18 × 6.27 m의 방이 된다. 발표나 상영을 한다.'],
+       ['var(--canopy)','천장 캐노피','줄을 풀어 낮추고 깊게 감는다. 그 아래가 모이는 자리가 된다.'],
+       ['var(--lamp)','매다는 등','펼쳐 내려와 입구에서부터 줄지어 선다.'],
+       ['var(--fg)','스툴','캐노피 아래로 옮겨 객석이 된다.']]
+};
+let state='day';
+function render(){
+  const W=+$('W').value, D=+$('D').value, H=+$('H').value;
+  $('o-W').textContent=W+' m'; $('o-D').textContent=D+' m'; $('o-H').textContent=H.toFixed(1)+' m';
+  $('st-day').setAttribute('aria-pressed',state==='day'); $('st-event').setAttribute('aria-pressed',state==='event');
+  const s=scheme(W,D,H,state);
+  $('cap-plan').textContent=state==='day'?'평소: 뒤쪽에 오목한 자리 셋, 가운데는 비움':'행사: 왼쪽에 방, 오른쪽에 모이는 자리';
+  drawPlan(s); drawSection(s);
+  $('parts').replaceChildren(...PARTS[state].map(p=>{const li=document.createElement('li'),i=document.createElement('i'),w=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');
+    i.style.background=p[0]; b.textContent=p[1]; t.textContent=p[2]; w.append(b,t); li.append(i,w); return li}));
+  const c=s.canopy, cover=c.a.span*(4.8+SHEET.len);
+  const rows=state==='day'?[
+    ['라운지',W+' × '+D+' × '+H.toFixed(1)+' m'],['같은 판의 수','6 장'],['오목한 자리','3 곳'],
+    ['캐노피 아치 각도',c.a.phi+'°'],['캐노피 아래 끝 높이',c.zbot.toFixed(1)+' m'],['등 길이 (접힘)',s.lamps.body.toFixed(2)+' m'],
+    ['바닥을 차지하는 면적',(3*WALL.span*WALL.rise).toFixed(0)+' m² ('+(3*WALL.span*WALL.rise/(W*D)*100).toFixed(0)+'%)'],['판 한 장 무게','약 '+SHEET.mass+' kg']
+  ]:[
+    ['라운지',W+' × '+D+' × '+H.toFixed(1)+' m'],['방 크기','6.18 × 6.27 m, 39 m²'],['방 수용 (서서)','약 35~40 명'],
+    ['캐노피 아치 각도',c.a.phi+'°'],['캐노피 아래 끝 높이',c.zbot.toFixed(1)+' m'],['캐노피가 덮는 면적',cover.toFixed(0)+' m²'],
+    ['등 길이 (펼침)',s.lamps.body.toFixed(2)+' m, 아래 끝 '+s.lamps.bottom.toFixed(1)+' m'],['옮기는 판','3 장 (바닥의 것만)']
+  ];
+  $('stats').replaceChildren(...rows.map(r=>{const w=document.createElement('div');w.className='stat';
+    const dt=document.createElement('dt');dt.textContent=r[0];const dd=document.createElement('dd');dd.textContent=r[1];w.append(dt,dd);return w}));
+  $('warn').hidden=!s.warn.length; $('warn').textContent=s.warn.join(' ');
+}
+['W','D','H'].forEach(k=>$(k).addEventListener('input',render));
+$('st-day').addEventListener('click',()=>{state='day';render()});
+$('st-event').addEventListener('click',()=>{state='event';render()});
+render();
+</script>

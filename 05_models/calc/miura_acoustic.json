@@ -1,0 +1,105 @@
+{
+  "params": {
+    "n": 21,
+    "m": 12,
+    "a": 0.25,
+    "b": 0.25,
+    "gamma_deg": 45,
+    "theta_max_deg": 85
+  },
+  "assumed": {
+    "felt_t": 0.009,
+    "felt_kg_m2": 1.4,
+    "fabric_kg_m2": 0.2,
+    "mu_carrier": 0.03,
+    "rail_off_wall": 0.12,
+    "carrier_drop": 0.06
+  },
+  "room": {
+    "wall_w": 6.0,
+    "ceiling": 3.0,
+    "stack_room": 1.0
+  },
+  "facet": {
+    "a": 0.25,
+    "b": 0.25,
+    "gamma_deg": 45,
+    "area": 0.0442,
+    "count": 504
+  },
+  "sheet": {
+    "flat_w": 7.425,
+    "flat_h": 3.177,
+    "sheet_area": 22.27,
+    "felt_area": 18.66,
+    "mass": 30.6,
+    "weight_N": 300
+  },
+  "states": {
+    "flat": {
+      "theta_deg": 0.0,
+      "fold_percent": 0.0,
+      "width": 7.425,
+      "height": 3.177,
+      "depth": 0.0,
+      "carrier_pitch": 0.354,
+      "bottom_above_floor": -0.237,
+      "front_from_wall": 0.12,
+      "felt_per_wall_area": 0.79
+    },
+    "cover": {
+      "theta_deg": 45.87,
+      "fold_percent": 53.96,
+      "width": 6.0,
+      "height": 2.79,
+      "depth": 0.127,
+      "carrier_pitch": 0.286,
+      "bottom_above_floor": 0.15,
+      "front_from_wall": 0.247,
+      "felt_per_wall_area": 1.11
+    },
+    "stack": {
+      "theta_deg": 85.0,
+      "fold_percent": 100.0,
+      "width": 0.912,
+      "height": 2.378,
+      "depth": 0.176,
+      "carrier_pitch": 0.043,
+      "bottom_above_floor": 0.562,
+      "front_from_wall": 0.296,
+      "felt_per_wall_area": 8.6
+    },
+    "half": {
+      "theta_deg": 72.65,
+      "fold_percent": 85.48,
+      "width": 3.0,
+      "height": 2.453,
+      "depth": 0.169,
+      "bottom_above_floor": 0.487
+    }
+  },
+  "stack_limit_theta_deg": 87.9,
+  "carriers": {
+    "count": 22,
+    "load_kg": 1.39
+  },
+  "pull": {
+    "max_N": 37.4,
+    "mean_N": 21.1,
+    "lift_J": 61.7,
+    "rolling_N": 9.0
+  },
+  "hinges": {
+    "row_rotation_deg": 170.0,
+    "col_rotation_deg": 165.9,
+    "valley_gap_row_mm": 26.7,
+    "valley_gap_col_mm": 26.1,
+    "mountain_gap_mm": 2.0,
+    "row_creases_m": 115.5,
+    "col_creases_m": 123.0
+  },
+  "fixed_panel": {
+    "area": 16.74,
+    "mass": 23.4
+  }
+}

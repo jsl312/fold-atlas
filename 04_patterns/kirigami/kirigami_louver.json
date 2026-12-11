@@ -1,0 +1,16 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "kirigami",
+  "element": "louver",
+  "pose": "facade",
+  "units": "m",
+  "params": { "n": 6, "m": 42, "w": 0.05, "l": 0.2, "theta_max_deg": 45 },
+  "state": { "fold_percent": 100, "theta_deg": 45.0 },
+  "derived": { "height": 2.9698, "width": 1.1619, "flat_height": 2.1, "flat_width": 1.2, "pitch": 0.0707, "strain": 0.4142, "open_front": 0.5, "facets": 252 },
+  "build": {
+    "system": "pc_sheet_fins_top_bar_rises",
+    "sheet_thickness": 0.0015,
+    "facade": { "pattern": 3, "sun_profile_deg": 60.0, "wave_phase_deg": 0.0, "columns": 7, "storeys": 2, "pitch": 1.26,
+                "storey_height": 3.3, "door_column": 4, "base_height": 0.10 }
+  }
+}

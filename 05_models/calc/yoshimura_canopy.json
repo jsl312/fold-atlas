@@ -1,0 +1,92 @@
+{
+ "params": {
+  "n": 8,
+  "m": 12,
+  "a": 0.6,
+  "alpha_deg": 35
+ },
+ "arch": 120.0,
+ "thickness_mm": 9.0,
+ "hinge_mm": 1.5,
+ "sheet": [
+  4.8,
+  2.520747137554955
+ ],
+ "sheet_area": 12.099586260263784,
+ "mass_kg": 23.279255268474813,
+ "weight_N": 228.36949418373794,
+ "ceiling": 4.5,
+ "edge_height": 4.15,
+ "wire_len": 0.34999999999999964,
+ "lowest": 3.0008053636689422,
+ "hanger_rows": [
+  2,
+  6,
+  10
+ ],
+ "wires": 6,
+ "wire_N": 38.061582363956326,
+ "wire_N_one_lost": 68.51084825512139,
+ "hinge_tension_N_per_m": 90.99548508989108,
+ "reach_jump": 2.8605,
+ "groove_diag_mm": 1.7216322025832045,
+ "groove_horiz_mm": 1.4102785382598026,
+ "rows": [
+  {
+   "arch": 90,
+   "span": 4.328468136138597,
+   "depth": 0.8964551031441994,
+   "length": 2.5145353156395904,
+   "cg_below_edges": 0.584721296140718,
+   "closes_by_weight": true,
+   "fold_diag": 9.8149466195331,
+   "fold_horiz": 8.046401669213942,
+   "groove_diag_mm": 1.2879245363462033,
+   "groove_horiz_mm": 1.0550060168379651,
+   "lowest": 3.253544896855801,
+   "crease_depth_cm": 1.4738054930840176
+  },
+  {
+   "arch": 100,
+   "span": 4.2219147605401535,
+   "depth": 0.9843555924587502,
+   "length": 2.513073099245074,
+   "cg_below_edges": 0.6404885166024858,
+   "closes_by_weight": true,
+   "fold_diag": 10.90760479128812,
+   "fold_horiz": 8.94386440286155,
+   "groove_diag_mm": 1.4321300282281244,
+   "groove_horiz_mm": 1.1731322403107276,
+   "lowest": 3.16564440754125,
+   "crease_depth_cm": 1.637870597212187
+  },
+  {
+   "arch": 110,
+   "span": 4.105899901897311,
+   "depth": 1.0686981008956937,
+   "length": 2.511454689702552,
+   "cg_below_edges": 0.6934656991427783,
+   "closes_by_weight": true,
+   "fold_diag": 12.000932870645244,
+   "fold_horiz": 9.842412348650532,
+   "groove_diag_mm": 1.5766869905371073,
+   "groove_horiz_mm": 1.291546371502338,
+   "lowest": 3.0813018991043064,
+   "crease_depth_cm": 1.8020334398210034
+  },
+  {
+   "arch": 120,
+   "span": 3.9809269958220637,
+   "depth": 1.1491946363310581,
+   "length": 2.5096793973694425,
+   "cg_below_edges": 0.7434304843474409,
+   "closes_by_weight": true,
+   "fold_diag": 13.094999890074899,
+   "fold_horiz": 10.742156955404965,
+   "groove_diag_mm": 1.7216322025832045,
+   "groove_horiz_mm": 1.4102785382598026,
+   "lowest": 3.0008053636689422,
+   "crease_depth_cm": 1.9663038844571465
+  }
+ ]
+}

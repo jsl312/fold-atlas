@@ -1,0 +1,20 @@
+{
+  "schema": "fold-atlas-index/1",
+  "note": "Order of patterns on the page. status: planned (listed only), viewer (3D viewer works), elements (has element specs). Each element has a scenario of its own; slot is the data block in 07_site/index.html that build.py fills with the layout. Rules: 00_brief/구조_규약.md",
+  "patterns": [
+    {"id": "yoshimura", "name": "Yoshimura", "status": "elements", "elements": ["partition", "canopy"]},
+    {"id": "kresling", "name": "Kresling", "status": "elements", "elements": ["pendant", "column"]},
+    {"id": "kirigami", "name": "Kirigami", "status": "elements", "elements": ["louver", "shelf"]},
+    {"id": "miura", "name": "Miura-ori", "status": "elements", "elements": ["acoustic"]}
+  ],
+  "scenarios": [
+    {"id": "lounge", "name": "라운지", "element": "partition", "layout": "lounge_layout.json", "slot": "lounge-data", "simulation": "../08_simulation/results.json",
+     "intro": "곡면 파티션을 쓰임별 다섯 종류로 라운지에 놓고, 같은 자리를 감싸는 일반 파티션과 비교한다. 같은 카메라, 같은 조명, 같은 페르소나 150명."},
+    {"id": "canopy_hall", "name": "캐노피 홀", "element": "canopy", "layout": "canopy_hall_layout.json", "slot": "hall-data",
+     "intro": "천장 캐노피를 쓰임별 네 종류로 층고 4.5 m의 홀에 걸고, 같은 범위를 덮는 일반 캐노피(패브릭 돛)와 워크쓰루 영상으로 비교한다."},
+    {"id": "pendant_hall", "name": "펜던트 홀", "element": "pendant", "layout": "pendant_hall_layout.json", "slot": "pendant-hall-data",
+     "intro": "같은 Kresling 펜던트를 쓰임별 다섯 크기로 만들어 카페, 작업대, 바, 라운지, 다목적 플로어로 나뉜 홀에 건다. 모든 펜던트는 줄을 그대로 둔 채 네 길이 중 하나로 멈추므로, 한 자리를 여러 쓰임으로 바꿔 쓴다. 비교할 일반 제품은 같은 자리에 높이를 고정해 건 원통 패브릭 펜던트다."},
+    {"id": "gallery_lounge", "name": "팝업 갤러리 라운지", "element": "column", "layout": "gallery_lounge_layout.json", "slot": "gallery-lounge-data",
+     "intro": "같은 방이 평일에는 카페 라운지, 주말에는 도자기 전시, 금요일 저녁에는 오프닝 리셉션이 된다. 스툴 테이블 18개가 스툴, 사이드 테이블, 좌대, 하이 테이블 높이 중 하나로 멈춰 세 모드를 모두 채운다. 비교할 일반 제품은 같은 자리, 같은 높이에 놓은 네 가지 가구이고, 모드마다 쓰지 않는 가구는 보관 구역에 둔다."}
+  ]
+}

@@ -1,0 +1,3 @@
+title: "Curtain\nFamily"
+tooltip: "Make the Miura-ori acoustic curtain (PET felt tiles on a backing fabric, hung from a ceiling rail in front of a wall) as a Generic Model family from a Fold Atlas parameter file (miura_acoustic.json), and place it on the level. Fold Angle sets how far it is gathered: covering the wall (meeting), partly drawn, or stacked at one end (lecture). Each press makes a new family."
+author: "Fold Atlas"

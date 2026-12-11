@@ -1,0 +1,941 @@
+{
+ "schema": "fold-atlas-scenario/1",
+ "scenario": "canopy_hall",
+ "name": "캐노피 홀",
+ "element": "canopy",
+ "note": "Plan coordinates in metres. Origin at the south-west inner corner, x east, y north. A canopy's span runs along its local x, its two hung edges along local y; rot turns it about its centre. Furniture rot is the direction its front faces: 0 south, 90 east, 180 north, -90 west. Made by make_canopy_hall.py.",
+ "room": {
+  "w": 20.0,
+  "d": 14.0,
+  "h": 4.5,
+  "entry": [
+   8.5,
+   11.5
+  ],
+  "entry_head": 3.0,
+  "walkway": [
+   8.5,
+   11.5
+  ],
+  "canopy_edge": 4.15
+ },
+ "windows": [
+  {
+   "wall": "W",
+   "from": 0.6,
+   "to": 13.4,
+   "sill": 0.0,
+   "head": 4.2,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 1.2,
+   "to": 3.6,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "S",
+   "from": 4.4,
+   "to": 6.8,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "S",
+   "from": 7.2,
+   "to": 8.5,
+   "sill": 0.0,
+   "head": 3.0,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 11.5,
+   "to": 12.8,
+   "sill": 0.0,
+   "head": 3.0,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 14.0,
+   "to": 16.4,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "E",
+   "from": 1.0,
+   "to": 7.0,
+   "sill": 1.15,
+   "head": 3.6,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 1.5,
+   "to": 4.0,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 5.0,
+   "to": 7.5,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 9.0,
+   "to": 11.5,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  }
+ ],
+ "palette": {
+  "floor": "#A9835C",
+  "wall": "#ECE6DC",
+  "ceiling": "#F3F0EA",
+  "shoe": "#2B2724",
+  "sofa": "#D9D1C3",
+  "chair": "#6F6A4E",
+  "wood": "#8A6441",
+  "plant": "#4F6B3E",
+  "screen": "#1E2226",
+  "person": "#9A958D"
+ },
+ "hdri_rotation_deg": 0,
+ "hdri_strength": 0.8,
+ "types": {
+  "strip": {
+   "label": "띠 캐노피",
+   "use": "입구 길잡이, 창가 바",
+   "n": 4,
+   "m": 24,
+   "a": 0.5,
+   "arch_deg": 90,
+   "color": "#C9B597",
+   "pattern": "yoshimura",
+   "element": "canopy",
+   "alpha_deg": 35,
+   "thickness": 0.009,
+   "edge_height": 4.15,
+   "span": 1.812,
+   "length": 4.159,
+   "depth": 0.375,
+   "lowest": 3.775,
+   "sheet": [
+    2.0,
+    4.2
+   ]
+  },
+  "cafe": {
+   "label": "카페 캐노피",
+   "use": "테이블 둘을 한 자리로 묶기",
+   "n": 8,
+   "m": 12,
+   "a": 0.6,
+   "arch_deg": 120,
+   "color": "#B4644A",
+   "pattern": "yoshimura",
+   "element": "canopy",
+   "alpha_deg": 35,
+   "thickness": 0.009,
+   "edge_height": 4.15,
+   "span": 3.981,
+   "length": 2.51,
+   "depth": 1.149,
+   "lowest": 3.001,
+   "sheet": [
+    4.8,
+    2.52
+   ]
+  },
+  "lounge": {
+   "label": "라운지 캐노피",
+   "use": "소파 자리를 덮어 아늑하게, 흡음",
+   "n": 8,
+   "m": 16,
+   "a": 0.7,
+   "arch_deg": 100,
+   "color": "#7D8B69",
+   "pattern": "yoshimura",
+   "element": "canopy",
+   "alpha_deg": 35,
+   "thickness": 0.009,
+   "edge_height": 4.15,
+   "span": 4.926,
+   "length": 3.909,
+   "depth": 1.148,
+   "lowest": 3.002,
+   "sheet": [
+    5.6,
+    3.92
+   ]
+  },
+  "stage": {
+   "label": "무대 캐노피",
+   "use": "무대 표지, 소리를 객석으로",
+   "n": 10,
+   "m": 12,
+   "a": 0.6,
+   "arch_deg": 75,
+   "color": "#C28F3A",
+   "pattern": "yoshimura",
+   "element": "canopy",
+   "alpha_deg": 35,
+   "thickness": 0.009,
+   "edge_height": 4.15,
+   "span": 5.585,
+   "length": 2.518,
+   "depth": 0.948,
+   "lowest": 3.202,
+   "sheet": [
+    6.0,
+    2.52
+   ]
+  }
+ },
+ "general_canopy": {
+  "label": "패브릭 돛",
+  "sag": 0.35,
+  "inset": 0.06,
+  "note": "같은 평면 범위를 덮고 네 귀퉁이를 같은 높이(4.15 m)에 줄로 당겨 건 천. 가운데가 0.35 m 처진다"
+ },
+ "canopies": [
+  {
+   "id": "S1",
+   "type": "strip",
+   "x": 10.0,
+   "y": 2.7,
+   "rot": 0
+  },
+  {
+   "id": "S2",
+   "type": "strip",
+   "x": 10.0,
+   "y": 7.1,
+   "rot": 0
+  },
+  {
+   "id": "C1",
+   "type": "cafe",
+   "x": 4.0,
+   "y": 2.3,
+   "rot": 0
+  },
+  {
+   "id": "C2",
+   "type": "cafe",
+   "x": 4.0,
+   "y": 5.3,
+   "rot": 0
+  },
+  {
+   "id": "R1",
+   "type": "lounge",
+   "x": 4.3,
+   "y": 10.6,
+   "rot": 0
+  },
+  {
+   "id": "G1",
+   "type": "stage",
+   "x": 16.0,
+   "y": 11.0,
+   "rot": 0
+  },
+  {
+   "id": "B1",
+   "type": "strip",
+   "x": 18.7,
+   "y": 3.9,
+   "rot": 0
+  }
+ ],
+ "zones": [
+  {
+   "id": "H1",
+   "name": "입구 길잡이",
+   "rect": [
+    8.5,
+    0.0,
+    11.5,
+    9.4
+   ],
+   "types": [
+    "strip"
+   ],
+   "role": "통로 위에 좁은 띠 두 장. 들어오는 방향을 위에서 이끈다"
+  },
+  {
+   "id": "H2",
+   "name": "카페",
+   "rect": [
+    0.6,
+    0.6,
+    7.6,
+    6.8
+   ],
+   "types": [
+    "cafe"
+   ],
+   "role": "테이블 둘마다 한 장. 열린 홀 안에서 앉은 자리를 위에서 묶는다"
+  },
+  {
+   "id": "H3",
+   "name": "소파 라운지",
+   "rect": [
+    0.6,
+    7.6,
+    8.0,
+    13.4
+   ],
+   "types": [
+    "lounge"
+   ],
+   "role": "큰 판 한 장이 소파 무리를 덮어 높은 홀 안에 낮고 아늑한 자리를 만든다"
+  },
+  {
+   "id": "H4",
+   "name": "작은 무대",
+   "rect": [
+    12.4,
+    7.4,
+    19.6,
+    13.6
+   ],
+   "types": [
+    "stage"
+   ],
+   "role": "무대 위의 표지. 넓은 면이 소리를 객석 쪽으로 돌린다"
+  },
+  {
+   "id": "H5",
+   "name": "창가 바",
+   "rect": [
+    16.8,
+    0.6,
+    19.9,
+    7.0
+   ],
+   "types": [
+    "strip"
+   ],
+   "role": "창을 따라 긴 띠 한 장. 바 자리의 길이를 따라간다"
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "cafe",
+   "x": 3.0,
+   "y": 2.3,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 3.0,
+   "y": 1.68,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 3.0,
+   "y": 2.92,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 5.0,
+   "y": 2.3,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 5.0,
+   "y": 1.68,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 5.0,
+   "y": 2.92,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 3.0,
+   "y": 5.3,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 3.0,
+   "y": 4.68,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 3.0,
+   "y": 5.92,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 5.0,
+   "y": 5.3,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 5.0,
+   "y": 4.68,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 5.0,
+   "y": 5.92,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 1.1,
+   "y": 6.6,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 7.2,
+   "y": 0.9,
+   "rot": 0
+  },
+  {
+   "kind": "sofa",
+   "x": 4.3,
+   "y": 11.85,
+   "rot": 0
+  },
+  {
+   "kind": "coffee",
+   "x": 4.3,
+   "y": 10.6,
+   "rot": 0
+  },
+  {
+   "kind": "armchair",
+   "x": 3.2,
+   "y": 9.4,
+   "rot": 180
+  },
+  {
+   "kind": "armchair",
+   "x": 5.4,
+   "y": 9.4,
+   "rot": 180
+  },
+  {
+   "kind": "lamp",
+   "x": 6.6,
+   "y": 12.0,
+   "rot": 0
+  },
+  {
+   "kind": "side",
+   "x": 2.1,
+   "y": 11.9,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 1.1,
+   "y": 13.0,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 7.4,
+   "y": 8.2,
+   "rot": 0
+  },
+  {
+   "kind": "stage",
+   "x": 16.0,
+   "y": 12.3,
+   "rot": 0
+  },
+  {
+   "kind": "lectern",
+   "x": 15.0,
+   "y": 12.1,
+   "rot": 0,
+   "z": 0.3
+  },
+  {
+   "kind": "plant",
+   "x": 13.4,
+   "y": 13.2,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 18.6,
+   "y": 13.2,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 14.0,
+   "y": 8.4,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 15.0,
+   "y": 8.4,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 16.0,
+   "y": 8.4,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 17.0,
+   "y": 8.4,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 18.0,
+   "y": 8.4,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 14.0,
+   "y": 9.3,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 15.0,
+   "y": 9.3,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 16.0,
+   "y": 9.3,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 17.0,
+   "y": 9.3,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 18.0,
+   "y": 9.3,
+   "rot": 180
+  },
+  {
+   "kind": "counter",
+   "x": 19.45,
+   "y": 3.9,
+   "rot": -90
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 2.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 3.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 4.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 5.4,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 19.4,
+   "y": 6.6,
+   "rot": 0
+  },
+  {
+   "kind": "person",
+   "x": 9.6,
+   "y": 4.6,
+   "rot": 170
+  },
+  {
+   "kind": "person",
+   "x": 11.0,
+   "y": 8.2,
+   "rot": 20
+  },
+  {
+   "kind": "person",
+   "x": 6.9,
+   "y": 3.9,
+   "rot": -60
+  },
+  {
+   "kind": "person",
+   "x": 13.6,
+   "y": 6.6,
+   "rot": 150
+  },
+  {
+   "kind": "person",
+   "x": 16.9,
+   "y": 4.4,
+   "rot": 90
+  },
+  {
+   "kind": "person",
+   "x": 15.4,
+   "y": 12.0,
+   "rot": 0,
+   "z": 0.3
+  },
+  {
+   "kind": "person",
+   "x": 3.0,
+   "y": 1.68,
+   "rot": 180,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 5.0,
+   "y": 2.92,
+   "rot": 0,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 3.0,
+   "y": 5.92,
+   "rot": 0,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 3.9,
+   "y": 11.8,
+   "rot": 0,
+   "pose": "sit"
+  },
+  {
+   "kind": "person",
+   "x": 5.4,
+   "y": 9.45,
+   "rot": 180,
+   "pose": "sit"
+  },
+  {
+   "kind": "person",
+   "x": 15.0,
+   "y": 8.4,
+   "rot": 180,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 17.0,
+   "y": 9.3,
+   "rot": 180,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 18.75,
+   "y": 3.4,
+   "rot": 90,
+   "pose": "sit",
+   "seat": 0.78
+  }
+ ],
+ "ceiling_lights": [
+  [
+   8.0,
+   1.6
+  ],
+  [
+   8.0,
+   6.0
+  ],
+  [
+   12.6,
+   2.4
+  ],
+  [
+   12.6,
+   6.4
+  ],
+  [
+   15.2,
+   4.0
+  ],
+  [
+   10.0,
+   11.6
+  ],
+  [
+   13.0,
+   13.0
+  ],
+  [
+   19.0,
+   9.0
+  ],
+  [
+   1.2,
+   7.1
+  ],
+  [
+   7.4,
+   7.1
+  ],
+  [
+   16.0,
+   6.0
+  ],
+  [
+   10.0,
+   13.4
+  ]
+ ],
+ "camera": {
+  "fps": 24,
+  "lens_mm": 20,
+  "note": "Six shots joined by cuts, each an eased dolly. Frames counted from 1.",
+  "shots": [
+   {
+    "frames": 80,
+    "pos": [
+     [
+      10.0,
+      0.4,
+      1.6
+     ],
+     [
+      10.0,
+      2.6,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      10.0,
+      10.0,
+      2.7
+     ],
+     [
+      10.0,
+      10.0,
+      2.6
+     ]
+    ],
+    "caption": "입구 · 통로 위의 띠 캐노피 두 장이 안쪽으로 이끈다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      9.0,
+      1.2,
+      1.6
+     ],
+     [
+      8.3,
+      2.4,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      3.6,
+      3.6,
+      2.5
+     ],
+     [
+      3.6,
+      4.2,
+      2.4
+     ]
+    ],
+    "caption": "카페 · 테이블 둘마다 캐노피 한 장이 앉은 자리를 위에서 묶는다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      4.6,
+      4.0,
+      1.2
+     ],
+     [
+      4.0,
+      3.8,
+      1.2
+     ]
+    ],
+    "look": [
+     [
+      4.0,
+      2.3,
+      4.0
+     ],
+     [
+      3.8,
+      2.1,
+      4.0
+     ]
+    ],
+    "caption": "카페 자리에 앉아 올려다본 모습 · 아랫면의 결"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      9.2,
+      7.6,
+      1.6
+     ],
+     [
+      8.5,
+      8.6,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      3.9,
+      11.0,
+      2.4
+     ],
+     [
+      3.9,
+      11.0,
+      2.3
+     ]
+    ],
+    "caption": "소파 라운지 · 큰 판 한 장이 높은 홀 안에 낮은 자리를 만든다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      13.6,
+      4.4,
+      1.6
+     ],
+     [
+      14.6,
+      5.4,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      16.0,
+      12.0,
+      2.6
+     ],
+     [
+      16.0,
+      12.0,
+      2.5
+     ]
+    ],
+    "caption": "작은 무대 · 무대 위의 표지, 넓은 면이 객석을 향한다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      13.4,
+      6.0,
+      1.6
+     ],
+     [
+      14.4,
+      5.0,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      19.2,
+      2.8,
+      2.5
+     ],
+     [
+      19.2,
+      3.2,
+      2.4
+     ]
+    ],
+    "caption": "창가 바 · 창을 따라 긴 띠 한 장"
+   }
+  ]
+ },
+ "video": {
+  "name": "canopy_hall_compare",
+  "labels": [
+   "일반 캐노피 (패브릭 돛)",
+   "Yoshimura 천장 캐노피"
+  ]
+ },
+ "look": [
+  [
+   "아랫면",
+   "돛은 매끈한 한 면이라 빛이 고르게 번진다. Yoshimura는 삼각 주름마다 밝고 어두운 면이 갈려, 앉아서 올려다보면 결이 보인다"
+  ],
+  [
+   "깊이",
+   "돛은 당긴 천이라 0.35 m만 처져 천장에 붙은 면으로 읽힌다. Yoshimura는 홈이 닫히는 각도까지 내려와 카페와 라운지 자리를 아래로 감싼다"
+  ],
+  [
+   "띠 캐노피",
+   "얕게(90°) 접은 띠는 깊이가 0.38 m라 돛과 실루엣이 비슷하다. 차이는 주름의 결과 길이 방향의 리듬이다"
+  ],
+  [
+   "걸이",
+   "돛은 네 귀퉁이를 당겨 건다. Yoshimura는 긴 두 가장자리만 걸고, 모양은 홈이 정한다"
+  ]
+ ]
+}

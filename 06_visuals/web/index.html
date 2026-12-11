@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold Atlas Showroom</title>
+<script src="i18n.js"></script>
+<style>
+:root{
+  --bg:#0f0e0d; --ink:#f5f1ea; --mute:rgba(245,241,234,.58);
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* walkthrough and scene views share one box (the viewport without the scrollbar): a frame and its front shot crop alike */
+.layer{position:fixed;inset:0;width:100%;height:100%}
+#stage{display:block}
+#overlay{pointer-events:none}
+body.hot #stage{cursor:pointer}
+#spacer{width:1px}
+
+#brand{position:fixed;left:28px;top:24px;z-index:20;font-weight:700;font-size:13px;letter-spacing:.2em;
+  text-shadow:0 1px 10px rgba(0,0,0,.45);pointer-events:none}
+
+/* first-visit scroll cue: gone after the first scroll */
+#cue{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.32em;color:var(--mute);transition:opacity .8s;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#cue i{display:block;width:1px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+body.moved #cue{opacity:0}
+
+/* left rail: the walk as one line, a dot per showroom (click = go there), the ring = where you are */
+#nav{position:fixed;left:30px;top:50%;transform:translateY(-50%);height:46vh;width:14px;z-index:12;transition:opacity .4s;filter:drop-shadow(0 0 2.5px rgba(0,0,0,.6))}
+#nav.off{opacity:0;pointer-events:none}
+#nav .line{position:absolute;left:6px;top:0;bottom:0;width:1px;background:rgba(245,241,234,.5)}
+#nav .me{position:absolute;left:2px;width:9px;height:9px;margin-top:-4.5px;border:1px solid var(--ink);border-radius:50%;
+  pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,.45)}
+#nav button{position:absolute;left:-3px;width:19px;height:19px;margin-top:-9.5px;display:flex;align-items:center;justify-content:center}
+#nav button::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.5;transition:opacity .2s,transform .2s}
+#nav button:hover::before,#nav button.here::before{opacity:1;transform:scale(1.25)}
+#nav button span{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11.5px;letter-spacing:.03em;
+  opacity:0;transition:opacity .25s;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
+#nav button:hover span{opacity:1}
+#nav button.here span{opacity:.75}
+#nav:hover button.here:not(:hover) span{opacity:0}
+
+/* hover label next to the cursor */
+#tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;
+  padding:5px 9px;border-radius:6px;background:rgba(15,14,13,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+body.hot #tip{opacity:1}
+
+/* scene view: the front shot over the walk, text only at the right */
+#viewer{z-index:10;opacity:0;pointer-events:none;transition:opacity .6s ease}
+#viewer.open{opacity:1;pointer-events:auto}
+#viewer .img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+#viewer .img.on{opacity:1}
+#viewer::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(270deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.16) 26%,rgba(0,0,0,0) 44%)}
+#panel{position:absolute;right:56px;top:28%;z-index:2;text-align:right;max-width:340px;
+  opacity:0;transform:translateY(8px);transition:opacity .6s ease .25s,transform .6s ease .25s;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+#viewer.open #panel{opacity:1;transform:none}
+#panel .pat{font-size:10.5px;letter-spacing:.32em;color:var(--mute)}
+#panel h2{font-size:34px;font-weight:600;letter-spacing:-.01em;margin-top:8px}
+#panel ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#panel li button{font-size:13.5px;padding:5px 0;color:var(--mute);transition:color .2s}
+#panel li button:hover{color:var(--ink)}
+#panel li button.on{color:var(--ink)}
+#panel li button.on::before{content:"";display:inline-block;width:14px;height:1px;background:var(--ink);vertical-align:middle;margin-right:10px}
+
+/* element hover grid over the scene, and the lift into the simulator: the shot goes out of focus behind the element */
+#vgrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+body.hot #viewer{cursor:pointer}
+#viewer .img{transition:opacity .55s ease,filter 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#viewer.sim .img{filter:blur(26px) brightness(.66) saturate(.9);transform:scale(1.08)}
+#viewer.sim #panel{opacity:0;pointer-events:none;transition:opacity .35s ease}
+#viewer.sim::after{background:linear-gradient(270deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.12) 34%,rgba(0,0,0,0) 50%)}
+
+#sim{position:fixed;inset:0;z-index:12;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease;cursor:grab}
+#gl.drag{cursor:grabbing}
+#sim.on #gl{opacity:1}
+#sim.ready #gl{pointer-events:auto}
+#sim .ui{opacity:0;pointer-events:none;transition:opacity .6s ease}
+#sim.ready .ui{opacity:1;pointer-events:auto}
+#simBack{position:absolute;left:28px;top:52px;font-size:12px;letter-spacing:.08em;color:var(--mute);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#simBack:hover{color:var(--ink)}
+
+#simCtl{position:absolute;left:28px;bottom:26px;width:min(400px,26vw);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+#simCtl .read{display:flex;align-items:baseline;gap:10px}
+#simCtl .read b{font-size:40px;font-weight:600;letter-spacing:-.02em}
+#simCtl .read small{font-size:13px;color:var(--mute)}
+#simCtl .read span{font-size:14px;margin-left:6px}
+#simFacts{font-size:11.5px;color:var(--mute);margin-top:2px;letter-spacing:.02em}
+#simStops{display:flex;gap:4px;margin-top:16px}
+#simStops button{flex:1;text-align:left;padding:7px 8px 6px;border-top:1px solid rgba(245,241,234,.25);color:var(--mute);transition:color .2s,border-color .2s}
+#simStops button b{display:block;font-size:14px;font-weight:600}
+#simStops button span{font-size:10.5px}
+#simStops button:hover{color:var(--ink)}
+#simStops button.on{color:var(--ink);border-top:2px solid var(--ink);padding-top:6px}
+#simCtl .rowl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:14px}
+#simCtl input[type=range]{width:100%;accent-color:#f5f1ea;height:18px}
+#simCtl details{margin-top:10px;font-size:12px}
+#simCtl summary{cursor:pointer;color:var(--mute);list-style:none}
+#simCtl summary::before{content:"+ ";}
+#simCtl details[open] summary::before{content:"− ";}
+#simParams{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+#simCtl .prm label{display:flex;justify-content:space-between;color:var(--mute);margin-top:6px}
+#simCtl .prm output{color:var(--ink)}
+#simToggles{display:flex;gap:14px;margin-top:12px;font-size:12px}
+#simToggles button{color:var(--mute)}
+#simToggles button:hover,#simToggles button.on{color:var(--ink)}
+#simToggles button.on::before{content:"● ";font-size:8px;vertical-align:2px}
+
+#info{position:absolute;top:0;right:0;bottom:0;width:min(38vw,540px);overflow-y:auto;overscroll-behavior:contain;
+  padding:13vh 48px 80px 40px;font-size:13px;line-height:1.65;color:rgba(245,241,234,.86);
+  background:rgba(14,13,12,.84);scrollbar-width:thin;scrollbar-color:rgba(245,241,234,.25) transparent}
+/* the dark band stays solid behind all the text and only fades out to the left of the panel */
+#sim::before{content:"";position:absolute;top:0;bottom:0;right:min(38vw,540px);width:120px;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:linear-gradient(270deg,rgba(14,13,12,.84),rgba(14,13,12,0))}
+#sim.ready::before{opacity:1}
+#info .pat{font-size:10.5px;letter-spacing:.32em;color:var(--mute)}
+#info h2{font-size:30px;font-weight:600;letter-spacing:-.01em;margin:8px 0 14px;color:var(--ink);line-height:1.25}
+#info .lead{font-size:14px;color:var(--ink)}
+#infoVar{font-size:12.5px;color:#f2c48d;margin:-6px 0 12px;padding-left:10px;border-left:2px solid rgba(242,196,141,.6)}
+#info .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;margin:22px 0 8px}
+#info .chips b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+#info .chips b small{font-size:11px;font-weight:400;margin-left:3px;color:var(--mute)}
+#info .chips span{font-size:11px;color:var(--mute)}
+#info section{margin-top:30px;border-top:1px solid rgba(245,241,234,.16);padding-top:14px}
+#info h4{font-size:10.5px;letter-spacing:.22em;color:var(--mute);font-weight:500;margin-bottom:10px}
+#info dl{display:grid;grid-template-columns:88px 1fr;gap:8px 14px}
+#info dt{color:var(--mute);font-size:12px}
+#info ul{padding-left:16px}
+#info .mats{display:flex;flex-direction:column;gap:12px}
+#info .mats figure{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+#info .mats img{width:64px;height:64px;object-fit:cover;border-radius:4px}
+#info figcaption em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+#info figcaption small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+#info .shots{display:flex;flex-direction:column;gap:14px}
+#info .shots img{width:100%;border-radius:4px;display:block}
+#info .shots figcaption{font-size:11.5px;color:var(--mute);margin-top:6px}
+#info .note,#info .basis{font-size:11.5px;color:var(--mute);margin-bottom:10px}
+#info.changed .basis{color:#f2c48d}
+#info b{color:var(--ink);font-weight:600}
+/* atlas drawings and the cutting sheet (colours of the atlas page: 07_site/index.html) */
+#info{--fg:#f5f1ea;--muted:rgba(245,241,234,.58);--accent:#8ab8ff;--mountain:#ff7566;--valley:#74a8ff}
+#info .dg svg{display:block;width:100%;height:auto;margin:4px 0 14px}
+#info .dg svg text{font-family:var(--font);font-size:9px;fill:var(--muted)}
+#info .dg svg text.em{fill:var(--fg);font-size:10px;font-weight:500}
+#info ol{padding-left:18px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+#info details.setup{border:1px solid rgba(245,241,234,.16);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+#info details.setup summary{cursor:pointer;font-size:12.5px;color:var(--ink)}
+#info details.setup[open] summary{margin-bottom:8px}
+#info details.setup ol{margin-bottom:2px;font-size:12px;color:var(--mute)}
+#info details.setup b{color:var(--ink);font-weight:500}
+#info .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+#info .btns button{font-size:12px;padding:6px 14px;border:1px solid rgba(245,241,234,.4);border-radius:999px;color:var(--ink)}
+#info .btns button:hover:not(:disabled){background:rgba(245,241,234,.1)}
+#info .btns button:disabled{opacity:.35;cursor:default}
+#info .msg{font-size:11.5px;color:#f2c48d;min-height:1em}
+#info .copts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:12px;font-size:12px;color:var(--mute)}
+#info .copts label{display:flex;flex-direction:column;gap:3px}
+#info .copts label.check{flex-direction:row;align-items:center;gap:6px;grid-column:1/-1}
+#info select{background:#1c1a18;color:var(--ink);border:1px solid rgba(245,241,234,.25);border-radius:4px;padding:4px 6px;font:inherit;font-size:12px}
+#info .ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--mute);margin:10px 0}
+#info .ckey svg{width:26px;height:8px;margin-right:5px;vertical-align:middle}
+#info .csheets{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+#info .csheets figure{margin:0}
+#info .csheets svg{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+#info .csheets svg line,#info .csheets svg path{vector-effect:non-scaling-stroke;stroke-width:1px}
+#info .csheets figcaption{font-size:11.5px;color:var(--mute);margin-top:5px}
+#info .cwarn{font-size:12px;color:#f2c48d;margin:8px 0}
+#info .cwarn:empty{display:none}
+
+@media (max-width:760px){
+  #brand{left:16px;top:16px}
+  #panel{right:20px;top:auto;bottom:40px}
+  #panel h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" class="layer"></canvas>
+<canvas id="overlay" class="layer"></canvas>
+<div id="brand">FOLD ATLAS</div>
+<div id="cue">SCROLL<i></i></div>
+<div id="tip"></div>
+<nav id="nav" aria-label="Showroom shortcuts"><i class="line"></i><i class="me" aria-hidden="true"></i></nav>
+<div id="spacer"></div>
+
+<section id="viewer" class="layer" aria-hidden="true">
+  <img class="img" alt=""><img class="img" alt="">
+  <canvas id="vgrid"></canvas>
+  <div id="panel"><div class="pat"></div><h2></h2><ul></ul></div>
+</section>
+
+<!-- the element simulator: 3D model at the left over the out-of-focus shot, the atlas page at the right -->
+<section id="sim" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <button id="simBack" class="ui" type="button" data-ko="← 장면으로">← Back to scene</button>
+  <div id="simCtl" class="ui">
+    <div class="read"><b id="simH">0.00</b><small id="simUnit">m</small><span id="simUse"></span></div>
+    <div id="simFacts"></div>
+    <div id="simStops"></div>
+    <div class="rowl"><span id="simStLabel"></span><output id="simOpenOut"></output></div>
+    <input id="simOpen" type="range" min="0" max="3" step="0.01">
+    <details><summary data-ko="형상 파라미터">Shape parameters</summary><div id="simParams"></div></details>
+    <div id="simToggles">
+      <button type="button" data-t="mv" data-ko="산 · 골 주름">Mountain · valley folds</button>
+      <button type="button" data-t="ghost" data-ko="속 보기">See inside</button>
+      <button type="button" data-t="man" data-ko="사람 1.7 m">Person 1.7 m</button>
+      <button type="button" data-t="reset" data-ko="처음 구도">Reset view</button>
+    </div>
+  </div>
+  <aside id="info" class="ui"></aside>
+</section>
+<script>if (LANG === "ko"){ document.querySelectorAll("[data-ko]").forEach(e => { e.textContent = e.dataset.ko; }); document.querySelector("#nav").setAttribute("aria-label", "쇼룸 바로 가기"); }</script>
+
+<!-- three.js r128 sits next to this page so the showroom runs offline; the CDN copy is only a fallback if the file is missing -->
+<script src="three.min.js"></script>
+<script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+<script src="cams.js"></script>
+<script>
+/* ---- paths: swap these two folders for a compressed set later, nothing else changes ---- */
+const FRAME_DIR = "../walkthrough/final/";
+const SHOT_DIR  = "../showroom_front/";
+const FRAME_COUNT = CAMS.length, HOLD = 24, PX_PER_FRAME = 9, IMG_W = 1920, IMG_H = 1080;
+
+/* showrooms: walkthrough key frame, the room's box in the model (x0, x1, y0, y1, z0, z1, metres) and its scenes.
+   The scene whose file ends in _walk.jpg is the walkthrough's own view and opens first. */
+const ROOMS = [
+  {id:"entrance", key:0, el:L("외벽 루버", "Facade louver"), pat:"KIRIGAMI", box:[37.7, 38.7, -7.0, 7.0, 0.0, 6.9], scenes:[
+    {f:"showroom_front_entrance_walk.jpg", t:L("접힘 85 %", "Folded 85 %"), dump:"data/front_entrance_f85.json"},
+    {f:"showroom_front_entrance_noon_f55.jpg", t:L("접힘 55 %", "Folded 55 %"), dump:"data/front_entrance_noon_f55.json"},
+    {f:"showroom_front_entrance_dusk_f20.jpg", t:L("접힘 20 %", "Folded 20 %"), dump:"data/front_entrance_dusk_f20.json"}]},
+  {id:"cafe", key:300, el:L("펜던트", "Pendant"), pat:"KRESLING", box:[27.0, 33.0, 2.2, 6.7, 0.0, 3.0], scenes:[
+    {f:"showroom_front_cafe_lit_p0.jpg", t:L("0단계 · 1.36 m", "Stage 0 · 1.36 m"), dump:"data/front_cafe_lit_p0.json"},
+    {f:"showroom_front_cafe_walk.jpg", t:L("1단계 · 0.98 m", "Stage 1 · 0.98 m"), dump:"data/front_cafe_base.json"},
+    {f:"showroom_front_cafe_lit_p2.jpg", t:L("2단계 · 0.60 m", "Stage 2 · 0.60 m"), dump:"data/front_cafe_lit_p2.json"},
+    {f:"showroom_front_cafe_lit_p3.jpg", t:L("3단계 · 0.22 m", "Stage 3 · 0.22 m"), dump:"data/front_cafe_lit_p3.json"}]},
+  {id:"lounge", key:492, el:L("스툴 테이블", "Stool table"), pat:"KRESLING", box:[21.5, 27.0, -6.7, -2.2, 0.0, 3.0], scenes:[
+    {f:"showroom_front_lounge_stool.jpg", t:L("높이 0.45 m · 스툴", "Height 0.45 m · stool"), dump:"data/front_lounge_stool.json"},
+    {f:"showroom_front_lounge_walk.jpg", t:L("높이 0.38 · 0.65 m · 테이블", "Height 0.38 · 0.65 m · tables"), dump:"data/front_lounge_base.json"},
+    {f:"showroom_front_lounge_plinth.jpg", t:L("높이 1.05 m · 좌대", "Height 1.05 m · plinth"), dump:"data/front_lounge_plinth.json"}]},
+  // the room's front half is left out: through its side doors (y -3.3..-0.1) the reading and lounge sets show
+  {id:"canopy", key:700, el:L("천장 캐노피", "Ceiling canopy"), pat:"YOSHIMURA", box:[15.6, 21.0, -0.1, 4.6, 0.0, 4.5], scenes:[
+    {f:"showroom_front_canopy_walk.jpg", t:L("120° · 한 장", "120° · single sheet"), dump:"data/front_canopy_base.json"},
+    {f:"showroom_front_canopy_tea.jpg", t:L("120° · 한 장 낮게 2.9 m", "120° · single sheet, lowered to 2.9 m"), dump:"data/front_canopy_tea.json"},
+    {f:"showroom_front_canopy_listen.jpg", t:L("90° · 여섯 장 계단식", "90° · six sheets, stepped"), dump:"data/front_canopy_listen.json"}]},
+  {id:"reading", key:891, el:L("곡면 파티션", "Curved partition"), pat:"YOSHIMURA", box:[8.4, 15.4, 2.2, 6.7, 0.0, 3.0], scenes:[
+    {f:"showroom_front_reading_walk.jpg", t:L("아치 140° · 4모듈 두 개", "Arch 140° · two 4-module walls"), dump:"data/front_reading_base.json"},
+    {f:"showroom_front_reading_studio.jpg", t:L("아치 120° · 6모듈 × 7단", "Arch 120° · 6 modules × 7 rows"), dump:"data/front_reading_studio.json"},
+    {f:"showroom_front_reading_social.jpg", t:L("아치 110° · 7모듈 × 4단", "Arch 110° · 7 modules × 4 rows"), dump:"data/front_reading_social.json"}]},
+  {id:"shop", key:1083, el:L("접이 선반", "Folding shelf"), pat:"KIRIGAMI", box:[3.2, 9.6, -6.7, -2.2, 0.0, 3.0], scenes:[
+    {f:"showroom_front_shop_walk.jpg", t:L("90° · 다 편 잠금", "90° · fully open, locked"), dump:"data/front_shop_base.json"},
+    {f:"showroom_front_shop_flowers.jpg", t:L("60° · 육각 칸", "60° · hexagonal cells"), dump:"data/front_shop_flowers.json"},
+    {f:"showroom_front_shop_popup.jpg", t:L("0° → 90° · 펼치는 중", "0° → 90° · opening"), dump:"data/front_shop_popup.json"}]},
+  {id:"exit", key:1170, el:L("외벽 루버", "Facade louver"), pat:"KIRIGAMI", box:[-0.7, 0.3, -5.2, 5.0, 0.0, 6.0], scenes:[
+    {f:"showroom_front_exit_walk.jpg", t:L("접힘 85 %", "Folded 85 %"), dump:"data/front_exit_f85.json"},
+    {f:"showroom_front_exit_noon_f55.jpg", t:L("접힘 55 %", "Folded 55 %"), dump:"data/front_exit_noon_f55.json"},
+    {f:"showroom_front_exit_dusk_f20.jpg", t:L("접힘 20 %", "Folded 20 %"), dump:"data/front_exit_dusk_f20.json"}]},
+];
+/* the walk ends in front of the identical next building (one period, 50 m, to the west): its facade opens the entrance */
+const ENTR = ROOMS[0], NEXT = Object.assign({}, ENTR, {key:1303, box:[ENTR.box[0] - 50, ENTR.box[1] - 50, ...ENTR.box.slice(2)]});
+const KEYED = [...ROOMS, NEXT];
+const MIN_AREA = 0.05;            // a room must cover 5 % of the screen to be picked
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(4, "0");
+const frameSrc = i => FRAME_DIR + "path_" + pad(i) + ".jpg";
+
+/* ---------- canvases ---------- */
+const cv = $("#stage"), cx = cv.getContext("2d"), ov = $("#overlay"), ox = ov.getContext("2d");
+let DPR = 1, BW = 0, BH = 0;                // CSS size of the shared box
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  // the spacer first: its scrollbar narrows the box, and the canvas must be measured after that
+  $("#spacer").style.height = (FRAME_COUNT - 1) * PX_PER_FRAME + innerHeight + "px";
+  const r = cv.getBoundingClientRect(); BW = r.width; BH = r.height;
+  for (const c of [cv, ov]){ c.width = Math.round(BW * DPR); c.height = Math.round(BH * DPR); }
+  drawn = -1;
+}
+// any later change of the box (scrollbar shown or hidden, zoom) redraws at the true size
+if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(cv);
+/* image pixel (1920 x 1080 frame) -> CSS pixel of the box, the same cover fit as drawImage and object-fit */
+function fit(){
+  const s = Math.max(BW / IMG_W, BH / IMG_H);
+  return {s, x0:(BW - IMG_W * s) / 2, y0:(BH - IMG_H * s) / 2};
+}
+
+/* ---------- frame cache ---------- */
+const cache = new Map();
+let loading = 0, dir = 1;
+const MAX_LOADING = 6, KEEP = 160;
+function request(i){
+  if (i < 0 || i >= FRAME_COUNT || cache.has(i)) return;
+  const img = new Image(), e = {img, ok:false};
+  cache.set(i, e); loading++;
+  img.onload = () => { (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ e.ok = true; loading--; }); };
+  img.onerror = () => { e.err = true; loading--; };
+  img.src = frameSrc(i);
+}
+function pump(){
+  const c = Math.round(cur);
+  for (let r = 0; r < 90 && loading < MAX_LOADING; r++){
+    const a = c + dir * r, b = c - dir * Math.floor(r / 3);
+    if (!cache.has(a)) request(a);
+    if (loading < MAX_LOADING && !cache.has(b)) request(b);
+  }
+  if (cache.size > KEEP){
+    const gap = k => { const g = Math.abs(k - c); return Math.min(g, FRAME_COUNT - g); };     // the walk loops: frame 0 is next to the last
+    const far = [...cache.keys()].sort((p, q) => gap(q) - gap(p));
+    for (const k of far.slice(0, cache.size - KEEP)){ const e = cache.get(k); if (e.ok || e.err){ e.img.src = ""; cache.delete(k); } }
+  }
+}
+function nearestLoaded(i){
+  for (let r = 0; r < 60; r++) for (const k of [i + r * dir, i - r * dir]){ const e = cache.get(k); if (e && e.ok) return k; }
+  return -1;
+}
+let drawn = -1;
+function draw(i){
+  const k = nearestLoaded(i);
+  if (k < 0 || k === drawn) return;
+  const img = cache.get(k).img, f = fit();
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.drawImage(img, f.x0, f.y0, IMG_W * f.s, IMG_H * f.s);
+  drawn = k;
+}
+
+/* ---------- rooms on screen: project each room's box through the frame's camera ---------- */
+function roomOfFrame(i){
+  // the room whose frontal hold [key, key + HOLD] is nearest this frame: only that one can be picked
+  let best = null, bd = 1e9;
+  for (const r of KEYED){ const d = i < r.key ? r.key - i : Math.max(0, i - r.key - HOLD); if (d < bd){ bd = d; best = r; } }
+  return best;
+}
+function project(i, box){
+  const [x, y, z, yaw, lens, sx, sy] = CAMS[i], a = yaw * Math.PI / 180;
+  const fx = Math.cos(a), fy = Math.sin(a), rx = Math.sin(a), ry = -Math.cos(a), k = lens / 36, NEAR = 0.1;
+  const cam = p => { const dx = p[0] - x, dy = p[1] - y; return [dx * rx + dy * ry, p[2] - z, dx * fx + dy * fy]; };
+  const [x0, x1, y0, y1, z0, z1] = box, C = [];
+  for (const X of [x0, x1]) for (const Y of [y0, y1]) for (const Z of [z0, z1]) C.push(cam([X, Y, Z]));
+  const E = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  const P = [];
+  for (const c of C) if (c[2] > NEAR) P.push(c);
+  for (const [p, q] of E){                     // edges crossing the near plane: keep the crossing point
+    const A = C[p], B = C[q];
+    if ((A[2] > NEAR) !== (B[2] > NEAR)){ const t = (NEAR - A[2]) / (B[2] - A[2]); P.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, NEAR]); }
+  }
+  if (P.length < 3) return null;
+  const f = fit();
+  const pts = P.map(([u, v, w]) => [f.x0 + (IMG_W / 2 + (k * u / w - sx) * IMG_W) * f.s,
+                                   f.y0 + (IMG_H / 2 - (k * v / w - sy) * IMG_W) * f.s]);
+  return hull(pts);
+}
+function hull(p){
+  p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p){ while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()){ while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function inside(pt, poly){
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function screenRect(poly){
+  let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+  for (const [x, y] of poly){ a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+  const m = 14;      // keep the brackets inside the screen
+  return [Math.max(m, a), Math.max(m, b), Math.min(BW - m, c), Math.min(BH - m, d)];
+}
+
+/* ---------- hover: corner brackets round the room, its name by the cursor ---------- */
+let mouse = null, hot = null, hotRect = null, glow = 0;
+addEventListener("pointermove", e => { mouse = [e.clientX, e.clientY]; const t = $("#tip"); t.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 14}px)`; });
+addEventListener("pointerleave", () => { mouse = null; });
+document.addEventListener("mouseleave", () => { mouse = null; });
+
+function hover(i){
+  hot = null;
+  if (viewerOpen || fly || !mouse) return;
+  const r = roomOfFrame(i), poly = r && project(i, r.box);
+  if (!poly) return;
+  const R = screenRect(poly);
+  if ((R[2] - R[0]) * (R[3] - R[1]) < MIN_AREA * BW * BH) return;
+  if (inside(mouse, poly)){ hot = r; hotRect = R; }
+}
+function drawBrackets(){
+  glow += ((hot ? 1 : 0) - glow) * 0.2;
+  ox.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ox.clearRect(0, 0, BW, BH);
+  if (glow < 0.02 || !hotRect) return;
+  const [a, b, c, d] = hotRect, L = Math.min(34, (c - a) * 0.12, (d - b) * 0.12);
+  ox.strokeStyle = `rgba(255,255,255,${0.9 * glow})`; ox.lineWidth = 1.5;
+  ox.shadowColor = "rgba(0,0,0,.45)"; ox.shadowBlur = 8;
+  ox.beginPath();
+  for (const [x, y, sx, sy] of [[a, b, 1, 1], [c, b, -1, 1], [a, d, 1, -1], [c, d, -1, -1]]){
+    ox.moveTo(x + sx * L, y); ox.lineTo(x, y); ox.lineTo(x, y + sy * L);
+  }
+  ox.stroke();
+}
+
+/* ---------- scroll -> frame ---------- */
+let cur = 0, target = 0, fly = null, seamReady = false;
+function onScroll(){
+  const t = Math.min(FRAME_COUNT - 1, Math.max(0, scrollY / PX_PER_FRAME));
+  if (t !== target) dir = t > target ? 1 : -1;
+  target = t;
+  if (scrollY > 4) document.body.classList.add("moved");
+}
+function tick(now){
+  if (fly){
+    const u = Math.min(1, (now - fly.t0) / fly.dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    window.scrollTo(0, fly.y0 + (fly.y1 - fly.y0) * e);
+    if (u >= 1){ const done = fly.done; fly = null; done && done(); }
+  }
+  if (glide) glideStep(now);
+  if (Math.abs(target - cur) > 60) cur = target;      // scrollbar drag or jump: cut, frames in between are not loaded
+  cur += (target - cur) * (fly ? 0.35 : 0.18);
+  if (Math.abs(target - cur) < 0.02) cur = target;
+  // the loop: the last frame stands at the identical next building, the same view as the first, so once the walk
+  // settles at the very end it carries on from frame 0 (the first frames are loaded on the way)
+  // (and the other way: scrolling up past frame 0 carries on from the last frame, see wrapBack)
+  if (cur > FRAME_COUNT - 80 && seamReady !== "end"){ seamReady = "end"; for (let k = 0; k < 12; k++) request(k); }
+  else if (cur < 80 && seamReady !== "start"){ seamReady = "start"; for (let k = 1; k <= 12; k++) request(FRAME_COUNT - k); }
+  else if (cur >= 80 && cur <= FRAME_COUNT - 80) seamReady = false;
+  if (!fly && !glide && !viewerOpen && !(window.SIM && SIM.active) && dir === 1 && cur === FRAME_COUNT - 1 && target === cur
+      && scrollY >= document.documentElement.scrollHeight - innerHeight - 1){
+    window.scrollTo(0, 0); target = cur = 0; dir = 1;
+  }
+  const f = Math.round(cur);
+  if (!glide) pump();
+  draw(f); hover(f); drawBrackets(); navTick();
+  if (window.SIM) SIM.tick(mouse, now);
+  const simHot = window.SIM && !SIM.active && SIM.hot;
+  document.body.classList.toggle("hot", !!hot || !!simHot);
+  if (hot) $("#tip").textContent = hot.el; else if (simHot) $("#tip").textContent = SIM.label();
+  requestAnimationFrame(tick);
+}
+function flyTo(frame, done){
+  const y1 = frame * PX_PER_FRAME, y0 = scrollY, n = Math.abs(y1 - y0) / PX_PER_FRAME;
+  fly = {y0, y1, t0: performance.now(), dur: Math.min(1800, 500 + n * 9), done};
+}
+
+/* ---------- scene view ---------- */
+let viewerOpen = false, vRoom = null, vIdx = 0, layer = 0, openedAt = 0;
+const vImgs = document.querySelectorAll("#viewer .img");
+function openRoom(r){
+  if (!r || viewerOpen || fly) return;
+  const f = r.key + Math.floor(HOLD / 2);
+  // preload the walkthrough's own view while the camera moves
+  const base = Math.max(0, r.scenes.findIndex(s => s.f.endsWith("_walk.jpg")));
+  const pre = new Image(); pre.src = SHOT_DIR + r.scenes[base].f;
+  flyTo(f, () => {
+    const go = () => {
+      vRoom = r; viewerOpen = true; openedAt = performance.now();
+      $("#panel .pat").textContent = r.pat;
+      $("#panel h2").textContent = r.el;
+      const ul = $("#panel ul"); ul.textContent = "";
+      r.scenes.forEach((s, i) => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.textContent = s.t; b.onclick = () => show(i);
+        li.appendChild(b); ul.appendChild(li);
+      });
+      show(base, true);
+      $("#viewer").classList.add("open"); $("#viewer").setAttribute("aria-hidden", "false");
+    };
+    (pre.decode ? pre.decode() : Promise.resolve()).then(go, go);
+  });
+}
+function show(i, first){
+  if (!vRoom) return;
+  vIdx = i;
+  const next = vImgs[first ? 0 : 1 - layer], prev = vImgs[first ? 1 : layer];
+  const swap = () => { next.classList.add("on"); prev.classList.remove("on"); layer = first ? 0 : 1 - layer; };
+  next.src = SHOT_DIR + vRoom.scenes[i].f;
+  if (window.SIM) SIM.setScene(vRoom, vRoom.scenes[i]);
+  next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
+  document.querySelectorAll("#panel li button").forEach((b, k) => b.classList.toggle("on", k === i));
+}
+function closeViewer(){
+  if (!viewerOpen || (window.SIM && SIM.active)) return;
+  viewerOpen = false;
+  if (window.SIM) SIM.setScene(null, null);
+  $("#viewer").classList.remove("open"); $("#viewer").setAttribute("aria-hidden", "true");
+  setTimeout(() => { if (!viewerOpen) vImgs.forEach(im => im.classList.remove("on")); }, 650);
+}
+
+/* at the very top, scrolling up carries on from the last frame (the same view as the first: the loop seam) */
+function wrapBack(){
+  if (fly || glide || viewerOpen || (window.SIM && SIM.active) || scrollY > 0 || cur !== 0) return false;
+  dir = -1; target = cur = FRAME_COUNT - 1;
+  window.scrollTo(0, document.documentElement.scrollHeight - innerHeight);
+  return true;
+}
+/* scrolling again leaves the scene view and walks on from the same spot */
+const SETTLE = 500;      // ignore the tail of the wheel spin that came with the click
+addEventListener("wheel", e => {
+  if (glide) glide = null;                        // a wheel turn takes the walk back from the glide
+  // in the simulator the right page scrolls on its own; nothing else may move the walk underneath
+  if (window.SIM && SIM.active){ if (!e.target.closest("#info")) e.preventDefault(); return; }
+  if (!viewerOpen && !fly){ if (e.deltaY < 0 && wrapBack()) e.preventDefault(); return; }
+  e.preventDefault();
+  if (viewerOpen && performance.now() - openedAt > SETTLE) closeViewer();
+}, {passive:false});
+let touchY = null;
+addEventListener("touchstart", e => { glide = null; touchY = e.touches[0].clientY; }, {passive:true});
+addEventListener("touchmove", e => {
+  if (!viewerOpen){ if (touchY !== null && e.touches[0].clientY - touchY > 24 && wrapBack()) touchY = null; return; }
+  e.preventDefault();
+  if (touchY !== null && Math.abs(e.touches[0].clientY - touchY) > 24) closeViewer();
+}, {passive:false});
+addEventListener("keydown", e => {
+  if (window.SIM && SIM.active){ if (e.key === "Escape"){ e.preventDefault(); SIM.close(); } return; }
+  if (viewerOpen){
+    if (e.key === "Escape" || ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(e.key)){ e.preventDefault(); closeViewer(); }
+    else if (e.key === "ArrowRight") show((vIdx + 1) % vRoom.scenes.length);
+    else if (e.key === "ArrowLeft") show((vIdx - 1 + vRoom.scenes.length) % vRoom.scenes.length);
+  } else if (e.key === "Enter" && hot) openRoom(hot);
+  else if (["ArrowUp", "PageUp"].includes(e.key) && wrapBack()) e.preventDefault();
+});
+cv.addEventListener("click", () => { if (hot) openRoom(hot); });
+// a click on an element in the scene lifts it into the simulator
+$("#viewer").addEventListener("click", e => { if (!e.target.closest("button") && window.SIM && SIM.hot) SIM.open(); });
+
+/* ---------- left rail: jump to a showroom ---------- */
+const NAV_NAME = {entrance:L("입구 · 외벽 루버", "Entrance · facade louver"), exit:L("출구 · 외벽 루버", "Exit · facade louver")};
+const navAt = f => f / (FRAME_COUNT - 1) * 100 + "%";
+const navBtns = ROOMS.map(r => {
+  const b = document.createElement("button"), s = document.createElement("span");
+  b.type = "button"; s.textContent = NAV_NAME[r.id] || r.el; b.appendChild(s); b.setAttribute("aria-label", L("이동: ", "Go to: ") + s.textContent);
+  b.style.top = navAt(r.key + Math.floor(HOLD / 2));
+  b.addEventListener("click", e => { e.stopPropagation(); jumpTo(r); });
+  $("#nav").appendChild(b); return b;
+});
+/* a glide along the walk to a room's front view, the short way round: the walk loops (its last frame is the first), so
+   from the shop the entrance lies ahead through the seam. Frames along the way are fetched sparsely up front; the
+   glide shows the nearest one in, and the room's own frames densely */
+let glide = null;
+function jumpTo(r){
+  if (window.SIM && SIM.active) return;
+  const f = r.key + Math.floor(HOLD / 2);
+  const go = () => {
+    fly = null;
+    const a = Math.round(cur), fwd = ((f - a) % FRAME_COUNT + FRAME_COUNT) % FRAME_COUNT, back = FRAME_COUNT - fwd;
+    const sg = fwd <= back ? 1 : -1, n = Math.min(fwd, back);
+    if (n === 0) return;
+    const wrap = k => ((k % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT, step = Math.max(1, Math.ceil(n / 70));
+    for (let k = 0; k <= 10; k++) request(wrap(f - sg * k));
+    const need = []; for (let k = step; k < n; k += step){ request(wrap(a + sg * k)); need.push(wrap(a + sg * k)); }
+    glide = {a, sg, n, need, t0:0, asked:performance.now(), dur:Math.min(2600, Math.max(700, 450 + n * 2.6))};
+  };
+  if (viewerOpen){ closeViewer(); setTimeout(go, 300); } else go();
+}
+function glideStep(now){
+  if (!glide.t0){                                  // start once most frames along the way are in (at most 0.6 s)
+    const got = glide.need.filter(k => { const e = cache.get(k); return e && (e.ok || e.err); }).length;
+    if (got < glide.need.length * 0.85 && now - glide.asked < 600) return;
+    glide.t0 = now;
+  }
+  const u = Math.min(1, (now - glide.t0) / glide.dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const fr = ((Math.round(glide.a + glide.sg * glide.n * e) % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
+  dir = glide.sg; cur = target = fr; window.scrollTo(0, fr * PX_PER_FRAME);
+  if (u >= 1) glide = null;
+}function navTick(){
+  $("#nav").classList.toggle("off", !!(window.SIM && SIM.active));
+  $("#nav .me").style.top = navAt(cur);
+  let best = null, bd = 60;                                   // "here": the room whose front view is within 60 frames
+  ROOMS.forEach((r, i) => { const d = Math.abs(cur - (r.key + HOLD / 2)); if (d < bd){ bd = d; best = i; } });
+  if (viewerOpen && vRoom) best = vRoom === NEXT ? 0 : ROOMS.indexOf(vRoom);
+  navBtns.forEach((b, i) => b.classList.toggle("here", i === best));
+}
+
+addEventListener("resize", resize);
+addEventListener("scroll", onScroll, {passive:true});
+resize();
+// after a language switch the page reloads at the same place in the walk
+try { const y0 = sessionStorage.getItem("fa-y"); if (y0 !== null){ sessionStorage.removeItem("fa-y"); window.scrollTo(0, +y0); } } catch (e) {}
+onScroll(); cur = target; request(Math.round(cur));
+requestAnimationFrame(tick);
+</script>
+<script src="simdata.js"></script>
+<script src="simdata_en.js"></script>
+<script src="atlas_parts.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>

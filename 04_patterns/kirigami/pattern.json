@@ -1,0 +1,26 @@
+{
+  "schema": "fold-atlas-pattern/1",
+  "id": "kirigami",
+  "name": "Kirigami",
+  "lead": "평행한 직선 칼집을 엇갈려 낸 판이다. 칼집과 수직으로 당기면 칼집 사이의 띠가 일제히 기울어 루버 날개가 되고, 놓으면 다시 평평한 판이 된다. 날개마다 축이 없고 당기는 동작 하나로 모든 날개가 같이 움직인다.",
+  "card": [
+    ["공간 유형", "스크린 (평평한 판이 한 방향으로 늘어남)"],
+    ["주름", "띠 사이의 칼집(연결점만 남김), 띠를 가로지르는 접는 선(산, 골 번갈아)"],
+    ["자유도", "1 · 날개 기울기 θ. 높이는 w / cos θ 배, 가로는 조금 줄어듦"],
+    ["접힘 범위", "0° (닫힌 평판) ~ 최대 기울기. 한계는 atan(날개 길이 / 띠 폭)"],
+    ["열림", "정면에서 sin²θ. θ보다 높은 해는 모두 막음"],
+    ["최대 변형률", "계산 모델에서는 0 (날개는 휘지 않고 연결점이 비틀림). 연결점의 실제 변형은 확인 전"],
+    ["두께 처리", "날개는 단단하게, 접는 선은 반 깊이 칼금, 연결점은 칼집 끝 사이에 남긴 10 mm"],
+    ["검증", "날개 크기와 연결점 맞물림을 계산으로 확인(오차 1e-16 m). 실제로 당긴 판과의 비교는 확인 전"]
+  ],
+  "params": [
+    {"key": "n", "label": "가로 날개 수", "unit": "", "min": 2, "max": 12, "step": 2, "default": 6, "reframe": true},
+    {"key": "m", "label": "띠 수", "unit": "", "min": 6, "max": 60, "step": 1, "default": 20, "reframe": true},
+    {"key": "w", "label": "띠 폭", "unit": " m", "min": 0.02, "max": 0.15, "step": 0.005, "default": 0.06, "reframe": true, "digits": 3},
+    {"key": "l", "label": "날개 길이 (칼집 반 주기)", "unit": " m", "min": 0.05, "max": 0.5, "step": 0.01, "default": 0.2, "reframe": true, "digits": 2},
+    {"key": "theta_max_deg", "label": "최대 기울기", "unit": "°", "min": 10, "max": 70, "step": 1, "default": 45, "reframe": true}
+  ],
+  "fold_meaning": "0%: 닫힌 평판. 100%: 날개가 최대 기울기. 날개 기울기는 접힘률에 비례하고, 높이는 1 / cos θ 배로 늘어난다",
+  "geometry": {"python": "foldatlas_core.build_kirigami", "js": "GEOMETRY:kirigami"},
+  "sources": ["02_research/kirigami_louver_설계.md", "02_research/패턴별_요소_배분.md"]
+}

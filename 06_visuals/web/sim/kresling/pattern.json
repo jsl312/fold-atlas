@@ -1,0 +1,26 @@
+{
+  "schema": "fold-atlas-pattern/1",
+  "id": "kresling",
+  "name": "Kresling",
+  "lead": "다각형 원통을 비틀며 접는다. 삼각 패널이 층마다 고리를 이루고, 한 층은 선 상태와 접힌 상태 두 곳에서 스스로 멈춘다. 층마다 따로 접히므로 층 수만큼 높이가 단계로 나뉜다.",
+  "card": [
+    ["공간 유형", "원통, 기둥 (한 축 방향 신축)"],
+    ["주름", "층 사이 고리(산), 비스듬한 옆선(산), 대각선(골)"],
+    ["자유도", "층마다 1 · 층 높이와 비틀림이 함께 바뀜"],
+    ["안정 상태", "층마다 2개 (쌍안정). 3층이면 높이 4단"],
+    ["최대 변형률", "약 4.4% (육각형, 펼침 비틀림 20°). 전환 중 판이 늘어나야 함"],
+    ["접는 비율", "펼친 높이의 약 1/6 (육각형, 반지름 1 m, 3층: 4.54 ↔ 0.75 m)"],
+    ["두께 처리", "강체 접힘이 아님. 종이, 타이벡, PP 시트처럼 얇고 질긴 면"],
+    ["검증", "두 상태 모두 Origami Simulator에서 변형률 0, 높이가 계산값과 일치 (02_research/검증_벽과_타워.md)"]
+  ],
+  "params": [
+    {"key": "n", "label": "다각형 변 수", "unit": "", "min": 5, "max": 10, "step": 1, "default": 6, "reframe": false},
+    {"key": "R", "label": "반지름", "unit": " m", "min": 0.15, "max": 1.0, "step": 0.05, "default": 0.5, "reframe": true, "digits": 2},
+    {"key": "layers", "label": "층 수", "unit": "", "min": 1, "max": 6, "step": 1, "default": 3, "reframe": true},
+    {"key": "phi1_deg", "label": "펼친 층의 비틀림", "unit": "°", "min": 5, "max": 40, "step": 1, "default": 20, "reframe": true},
+    {"key": "h0", "label": "접힌 층 높이", "unit": " m", "min": 0.02, "max": 0.3, "step": 0.005, "default": 0.125, "reframe": true, "digits": 3}
+  ],
+  "fold_meaning": "0%: 모든 층이 펼침. 100%: 모든 층이 접힘. 한 층씩 접히며(스툴은 아래층부터, 펜던트는 위층부터), 100 × k / 층 수 %에서 k개 층이 접힌 안정 상태",
+  "geometry": {"python": "foldatlas_core.build_kresling", "js": "GEOMETRY:kresling"},
+  "sources": ["02_research/검증_벽과_타워.md", "02_research/Kresling_활용_제안.md", "03_tools/kresling-tower-studio.html"]
+}

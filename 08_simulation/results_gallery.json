@@ -1,0 +1,3459 @@
+{
+ "note": "Synthetic personas and generated reactions. A design probe, not measured data.",
+ "scenario": "gallery_lounge",
+ "S_label": "일반 가구 (네 가지를 따로)",
+ "C_label": "Kresling 스툴 테이블",
+ "n": 150,
+ "emotions": [
+  "편안함",
+  "불안",
+  "호기심",
+  "답답함"
+ ],
+ "zones": {
+  "G0": "통로",
+  "G1": "창가 라운지",
+  "G2": "중앙 홀",
+  "G3": "벽 갤러리",
+  "G4": "보관"
+ },
+ "overall": {
+  "n": 150,
+  "S": [
+   3.28,
+   1.33,
+   1.44,
+   1.42
+  ],
+  "C": [
+   3.55,
+   1.25,
+   3.15,
+   1.21
+  ],
+  "delta": [
+   0.27,
+   -0.08,
+   1.71,
+   -0.21
+  ]
+ },
+ "by_group": {
+  "유아": {
+   "n": 15,
+   "S": [
+    2.93,
+    1.33,
+    2.13,
+    1.13
+   ],
+   "C": [
+    3.07,
+    1.47,
+    3.6,
+    1.2
+   ],
+   "delta": [
+    0.14,
+    0.14,
+    1.47,
+    0.07
+   ]
+  },
+  "초등생": {
+   "n": 15,
+   "S": [
+    3.0,
+    1.07,
+    1.73,
+    1.33
+   ],
+   "C": [
+    3.4,
+    1.27,
+    3.73,
+    1.27
+   ],
+   "delta": [
+    0.4,
+    0.2,
+    2.0,
+    -0.06
+   ]
+  },
+  "청소년": {
+   "n": 15,
+   "S": [
+    3.47,
+    1.13,
+    1.47,
+    1.4
+   ],
+   "C": [
+    3.33,
+    1.47,
+    3.4,
+    1.47
+   ],
+   "delta": [
+    -0.14,
+    0.34,
+    1.93,
+    0.07
+   ]
+  },
+  "대학생": {
+   "n": 30,
+   "S": [
+    3.5,
+    1.17,
+    1.57,
+    1.37
+   ],
+   "C": [
+    3.63,
+    1.27,
+    3.43,
+    1.23
+   ],
+   "delta": [
+    0.13,
+    0.1,
+    1.86,
+    -0.14
+   ]
+  },
+  "성인": {
+   "n": 45,
+   "S": [
+    3.44,
+    1.29,
+    1.18,
+    1.4
+   ],
+   "C": [
+    3.64,
+    1.18,
+    2.82,
+    1.22
+   ],
+   "delta": [
+    0.2,
+    -0.11,
+    1.64,
+    -0.18
+   ]
+  },
+  "노년": {
+   "n": 30,
+   "S": [
+    3.03,
+    1.8,
+    1.2,
+    1.7
+   ],
+   "C": [
+    3.73,
+    1.13,
+    2.7,
+    1.03
+   ],
+   "delta": [
+    0.7,
+    -0.67,
+    1.5,
+    -0.67
+   ]
+  }
+ },
+ "by_need": {
+  "휠체어": {
+   "n": 8,
+   "S": [
+    2.88,
+    1.5,
+    1.0,
+    2.0
+   ],
+   "C": [
+    3.75,
+    1.12,
+    2.5,
+    1.12
+   ],
+   "delta": [
+    0.87,
+    -0.38,
+    1.5,
+    -0.88
+   ]
+  },
+  "보행 보조": {
+   "n": 9,
+   "S": [
+    2.56,
+    2.22,
+    1.22,
+    2.11
+   ],
+   "C": [
+    3.67,
+    1.22,
+    2.56,
+    1.11
+   ],
+   "delta": [
+    1.11,
+    -1.0,
+    1.34,
+    -1.0
+   ]
+  },
+  "유모차": {
+   "n": 6,
+   "S": [
+    3.33,
+    1.5,
+    1.17,
+    1.67
+   ],
+   "C": [
+    3.67,
+    1.0,
+    2.67,
+    1.17
+   ],
+   "delta": [
+    0.34,
+    -0.5,
+    1.5,
+    -0.5
+   ]
+  },
+  "저시력": {
+   "n": 6,
+   "S": [
+    2.67,
+    2.17,
+    1.0,
+    2.17
+   ],
+   "C": [
+    3.83,
+    1.17,
+    2.33,
+    1.17
+   ],
+   "delta": [
+    1.16,
+    -1.0,
+    1.33,
+    -1.0
+   ]
+  },
+  "난청": {
+   "n": 6,
+   "S": [
+    3.17,
+    1.67,
+    1.0,
+    1.83
+   ],
+   "C": [
+    4.0,
+    1.0,
+    2.33,
+    1.0
+   ],
+   "delta": [
+    0.83,
+    -0.67,
+    1.33,
+    -0.83
+   ]
+  },
+  "감각 민감": {
+   "n": 10,
+   "S": [
+    3.5,
+    1.4,
+    1.3,
+    1.3
+   ],
+   "C": [
+    2.4,
+    2.6,
+    1.8,
+    2.3
+   ],
+   "delta": [
+    -1.1,
+    1.2,
+    0.5,
+    1.0
+   ]
+  },
+  "산만": {
+   "n": 10,
+   "S": [
+    3.3,
+    1.2,
+    2.2,
+    1.4
+   ],
+   "C": [
+    3.1,
+    1.9,
+    4.1,
+    1.8
+   ],
+   "delta": [
+    -0.2,
+    0.7,
+    1.9,
+    0.4
+   ]
+  },
+  "불안": {
+   "n": 12,
+   "S": [
+    2.75,
+    2.25,
+    1.08,
+    1.92
+   ],
+   "C": [
+    3.17,
+    1.92,
+    2.5,
+    1.33
+   ],
+   "delta": [
+    0.42,
+    -0.33,
+    1.42,
+    -0.59
+   ]
+  },
+  "외국인": {
+   "n": 8,
+   "S": [
+    3.38,
+    1.38,
+    1.5,
+    1.5
+   ],
+   "C": [
+    3.88,
+    1.0,
+    3.75,
+    1.0
+   ],
+   "delta": [
+    0.5,
+    -0.38,
+    2.25,
+    -0.5
+   ]
+  },
+  "해당 없음": {
+   "n": 87,
+   "S": [
+    3.4,
+    1.11,
+    1.53,
+    1.23
+   ],
+   "C": [
+    3.66,
+    1.03,
+    3.4,
+    1.07
+   ],
+   "delta": [
+    0.26,
+    -0.08,
+    1.87,
+    -0.16
+   ]
+  }
+ },
+ "by_mode": {
+  "daily": {
+   "n": 71,
+   "S": [
+    3.55,
+    1.21,
+    1.25,
+    1.42
+   ],
+   "C": [
+    3.62,
+    1.3,
+    3.0,
+    1.32
+   ],
+   "delta": [
+    0.07,
+    0.09,
+    1.75,
+    -0.1
+   ]
+  },
+  "exhibit": {
+   "n": 53,
+   "S": [
+    3.06,
+    1.32,
+    1.6,
+    1.21
+   ],
+   "C": [
+    3.36,
+    1.23,
+    3.23,
+    1.09
+   ],
+   "delta": [
+    0.3,
+    -0.09,
+    1.63,
+    -0.12
+   ]
+  },
+  "reception": {
+   "n": 26,
+   "S": [
+    3.0,
+    1.69,
+    1.62,
+    1.85
+   ],
+   "C": [
+    3.73,
+    1.19,
+    3.38,
+    1.15
+   ],
+   "delta": [
+    0.73,
+    -0.5,
+    1.76,
+    -0.7
+   ]
+  }
+ },
+ "mode_n": {
+  "daily": 71,
+  "exhibit": 53,
+  "reception": 26
+ },
+ "better": 59,
+ "worse": 26,
+ "same": 65,
+ "acts": {
+  "S": {
+   "sit": 75,
+   "put": 49,
+   "stay": 38,
+   "move": 13,
+   "look": 42,
+   "touch": 7,
+   "pass": 18,
+   "ask": 3,
+   "climb": 2,
+   "play": 6,
+   "lean": 18,
+   "photo": 3
+  },
+  "C": {
+   "sit": 79,
+   "put": 46,
+   "stay": 45,
+   "touch": 49,
+   "play": 22,
+   "move": 9,
+   "ask": 11,
+   "look": 36,
+   "pass": 12,
+   "photo": 17,
+   "adjust": 36,
+   "climb": 2,
+   "lean": 17
+  }
+ },
+ "acts_by_mode": {
+  "daily": {
+   "S": {
+    "sit": 67,
+    "put": 35,
+    "stay": 29,
+    "move": 11,
+    "ask": 3,
+    "pass": 1
+   },
+   "C": {
+    "sit": 67,
+    "put": 28,
+    "stay": 34,
+    "touch": 17,
+    "play": 3,
+    "move": 9,
+    "ask": 5,
+    "photo": 4,
+    "adjust": 26
+   }
+  },
+  "exhibit": {
+   "S": {
+    "look": 35,
+    "touch": 7,
+    "stay": 2,
+    "pass": 16,
+    "climb": 2,
+    "play": 6,
+    "move": 1,
+    "sit": 6,
+    "photo": 2
+   },
+   "C": {
+    "look": 35,
+    "touch": 30,
+    "play": 15,
+    "stay": 3,
+    "pass": 12,
+    "climb": 2,
+    "adjust": 5,
+    "sit": 6,
+    "ask": 3,
+    "photo": 4
+   }
+  },
+  "reception": {
+   "S": {
+    "lean": 18,
+    "stay": 7,
+    "put": 14,
+    "look": 7,
+    "move": 1,
+    "photo": 1,
+    "pass": 1,
+    "sit": 2
+   },
+   "C": {
+    "sit": 6,
+    "lean": 17,
+    "stay": 8,
+    "put": 18,
+    "photo": 9,
+    "touch": 2,
+    "adjust": 5,
+    "play": 4,
+    "ask": 3,
+    "look": 1
+   }
+  }
+ },
+ "risk": {
+  "S": {
+   "tip": {
+    "n": 28,
+    "sev": 34
+   },
+   "drop": {
+    "n": 0,
+    "sev": 0
+   },
+   "pinch": {
+    "n": 0,
+    "sev": 0
+   },
+   "click": {
+    "n": 0,
+    "sev": 0
+   },
+   "spill": {
+    "n": 0,
+    "sev": 0
+   },
+   "heavy": {
+    "n": 0,
+    "sev": 0
+   },
+   "mismatch": {
+    "n": 24,
+    "sev": 27
+   },
+   "clutter": {
+    "n": 8,
+    "sev": 9
+   },
+   "overstim": {
+    "n": 0,
+    "sev": 0
+   },
+   "confuse": {
+    "n": 0,
+    "sev": 0
+   }
+  },
+  "C": {
+   "tip": {
+    "n": 0,
+    "sev": 0
+   },
+   "drop": {
+    "n": 3,
+    "sev": 3
+   },
+   "pinch": {
+    "n": 8,
+    "sev": 10
+   },
+   "click": {
+    "n": 13,
+    "sev": 18
+   },
+   "spill": {
+    "n": 7,
+    "sev": 9
+   },
+   "heavy": {
+    "n": 9,
+    "sev": 11
+   },
+   "mismatch": {
+    "n": 1,
+    "sev": 1
+   },
+   "clutter": {
+    "n": 0,
+    "sev": 0
+   },
+   "overstim": {
+    "n": 7,
+    "sev": 8
+   },
+   "confuse": {
+    "n": 5,
+    "sev": 5
+   }
+  }
+ },
+ "risk_by_mode": {
+  "S": {
+   "daily": {
+    "mismatch": 16,
+    "clutter": 1,
+    "tip": 6
+   },
+   "exhibit": {
+    "clutter": 6,
+    "tip": 9,
+    "mismatch": 1
+   },
+   "reception": {
+    "tip": 13,
+    "mismatch": 7,
+    "clutter": 1
+   }
+  },
+  "C": {
+   "daily": {
+    "heavy": 9,
+    "click": 7,
+    "drop": 3,
+    "spill": 2,
+    "overstim": 4,
+    "mismatch": 1,
+    "confuse": 2
+   },
+   "exhibit": {
+    "pinch": 6,
+    "overstim": 3,
+    "click": 3,
+    "spill": 3,
+    "confuse": 2
+   },
+   "reception": {
+    "click": 3,
+    "pinch": 2,
+    "confuse": 1,
+    "spill": 2
+   }
+  }
+ },
+ "zone_use": {
+  "S": {
+   "G1": 50,
+   "G2": 68,
+   "G3": 17,
+   "G0": 15
+  },
+  "C": {
+   "G1": 58,
+   "G2": 60,
+   "G3": 21,
+   "G0": 8,
+   "G4": 3
+  }
+ },
+ "physics": {
+  "tipping": [
+   {
+    "kind": "stool",
+    "label": "스툴",
+    "height": 0.45,
+    "S_mass": 4.0,
+    "S_N": 14,
+    "C_mass": 25.4,
+    "C_N": 138,
+    "ratio": 9.9
+   },
+   {
+    "kind": "side",
+    "label": "사이드 테이블",
+    "height": 0.65,
+    "S_mass": 6.0,
+    "S_N": 16,
+    "C_mass": 25.4,
+    "C_N": 96,
+    "ratio": 6.0
+   },
+   {
+    "kind": "plinth",
+    "label": "전시 좌대",
+    "height": 0.85,
+    "S_mass": 18.0,
+    "S_N": 42,
+    "C_mass": 25.4,
+    "C_N": 73,
+    "ratio": 1.7
+   },
+   {
+    "kind": "high",
+    "label": "하이 테이블",
+    "height": 1.05,
+    "S_mass": 14.0,
+    "S_N": 33,
+    "C_mass": 25.4,
+    "C_N": 59,
+    "ratio": 1.8
+   }
+  ],
+  "tip_events": {
+   "S": {
+    "exhibit": 9,
+    "reception": 13,
+    "daily": 6
+   },
+   "C": {}
+  },
+  "modes": [
+   {
+    "id": "daily",
+    "name": "평소",
+    "title": "카페 라운지",
+    "units": 18,
+    "use": {
+     "사이드 테이블": 6,
+     "스툴": 12
+    },
+    "S_stored": 22,
+    "C_stored": 0
+   },
+   {
+    "id": "exhibit",
+    "name": "전시",
+    "title": "도자기 전시",
+    "units": 18,
+    "use": {
+     "사이드 테이블": 1,
+     "전시 좌대": 10,
+     "하이 테이블": 1,
+     "스툴": 6
+    },
+    "S_stored": 22,
+    "C_stored": 0
+   },
+   {
+    "id": "reception",
+    "name": "리셉션",
+    "title": "전시 오프닝",
+    "units": 18,
+    "use": {
+     "하이 테이블": 12,
+     "스툴": 6
+    },
+    "S_stored": 22,
+    "C_stored": 0
+   }
+  ],
+  "store": {
+   "area": 12.2,
+   "S_total": 40,
+   "C_total": 18,
+   "needed": {
+    "stool": 12,
+    "side": 6,
+    "plinth": 10,
+    "high": 12
+   }
+  },
+  "moves": [
+   {
+    "from": "daily",
+    "to": "exhibit",
+    "S_pieces": 29,
+    "S_stored": 22,
+    "S_kg": 278.0,
+    "C_pieces": 18,
+    "C_kg": 457.2,
+    "C_clicks": 18
+   },
+   {
+    "from": "exhibit",
+    "to": "reception",
+    "S_pieces": 29,
+    "S_stored": 22,
+    "S_kg": 378.0,
+    "C_pieces": 18,
+    "C_kg": 457.2,
+    "C_clicks": 12
+   },
+   {
+    "from": "reception",
+    "to": "daily",
+    "S_pieces": 30,
+    "S_stored": 24,
+    "S_kg": 252.0,
+    "C_pieces": 18,
+    "C_kg": 457.2,
+    "C_clicks": 30
+   }
+  ],
+  "week": {
+   "S_pieces": 88,
+   "S_stored": 68,
+   "C_pieces": 54,
+   "C_clicks": 60,
+   "S_kg": 908,
+   "C_kg": 1372
+  },
+  "heights": [
+   0.45,
+   0.65,
+   0.85,
+   1.05
+  ],
+  "uses": [
+   "스툴",
+   "사이드 테이블",
+   "전시 좌대",
+   "하이 테이블"
+  ],
+  "eyes": [
+   {
+    "who": "유아 (1.00 m) 서서",
+    "eye": 0.9,
+    "margin": [
+     0.45,
+     0.25,
+     0.05,
+     -0.15
+    ]
+   },
+   {
+    "who": "초등생 1학년 (1.20 m) 서서",
+    "eye": 1.1,
+    "margin": [
+     0.65,
+     0.45,
+     0.25,
+     0.05
+    ]
+   },
+   {
+    "who": "초등생 (1.40 m) 서서",
+    "eye": 1.3,
+    "margin": [
+     0.85,
+     0.65,
+     0.45,
+     0.25
+    ]
+   },
+   {
+    "who": "휠체어 사용자 (앉은 눈)",
+    "eye": 1.2,
+    "margin": [
+     0.75,
+     0.55,
+     0.35,
+     0.15
+    ]
+   },
+   {
+    "who": "스툴에 앉은 어른",
+    "eye": 1.22,
+    "margin": [
+     0.77,
+     0.57,
+     0.37,
+     0.17
+    ]
+   },
+   {
+    "who": "서 있는 어른 (1.70 m)",
+    "eye": 1.58,
+    "margin": [
+     1.13,
+     0.93,
+     0.73,
+     0.53
+    ]
+   }
+  ],
+  "heavy_events_C": {
+   "daily": 9
+  },
+  "adjusters_C": 36
+ },
+ "cards": [
+  {
+   "id": "P056",
+   "name": "유준",
+   "age": 28,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "purpose": "노트북 작업 · 평소",
+   "S": {
+    "zone": "G2",
+    "first": "테이블에 휠체어로 붙기 어렵다",
+    "emo": [
+     3,
+     1,
+     1,
+     2
+    ],
+    "acts": [
+     "put",
+     "ask"
+    ],
+    "risk": "mismatch",
+    "sev": 2,
+    "quote": "노트북 놓을 높이가 아니에요. 높은 테이블은 창고에 있대요"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "직원이 테이블을 0.85 m로 올려 줬다",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "put",
+     "ask",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "무릎이 들어가진 않지만 옆으로 붙으니 노트북 쓸 만해요"
+   }
+  },
+  {
+   "id": "P123",
+   "name": "은정",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "휠체어",
+    "보행 보조",
+    "난청"
+   ],
+   "purpose": "행사 참여 · 리셉션",
+   "S": {
+    "zone": "G2",
+    "first": "하이 테이블이 휠체어에선 턱 높이",
+    "emo": [
+     2,
+     2,
+     1,
+     3
+    ],
+    "acts": [
+     "look"
+    ],
+    "risk": "mismatch",
+    "sev": 2,
+    "quote": "테이블 위가 안 보이고 잔을 못 놓아"
+   },
+   "C": {
+    "zone": "G3",
+    "first": "직원이 테이블 하나를 0.85 m로 내렸다",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "put",
+     "ask",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "내 자리에 맞춰 테이블을 내려 주니 대화에 낄 수 있었어"
+   }
+  },
+  {
+   "id": "P027",
+   "name": "동수",
+   "age": 49,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "purpose": "아이 돌보기 · 전시",
+   "S": {
+    "zone": "G2",
+    "first": "좌대 높이가 앉은 눈보다 높다",
+    "emo": [
+     3,
+     1,
+     1,
+     2
+    ],
+    "acts": [
+     "look"
+    ],
+    "risk": "mismatch",
+    "sev": 1,
+    "quote": "0.85 m 좌대 위 도자기는 휠체어에선 밑바닥만 보여요"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "쇼윈도 진열은 낮은 것부터 높은 것까지 있다",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "look",
+     "ask"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "직원이 하나 내려 줘서 아이랑 같은 높이로 봤어요"
+   }
+  },
+  {
+   "id": "P053",
+   "name": "영호",
+   "age": 67,
+   "group": "노년",
+   "needs": [
+    "저시력"
+   ],
+   "purpose": "행사 참여 · 리셉션",
+   "S": {
+    "zone": "G2",
+    "first": "하이 테이블 가장자리가 잘 안 보인다",
+    "emo": [
+     2,
+     2,
+     1,
+     2
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "tip",
+    "sev": 2,
+    "quote": "테이블 끝을 짚었는데 기울어서 잔을 쏟을 뻔"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "나무 테두리가 있는 육각 하이 테이블",
+    "emo": [
+     4,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "위판 테두리가 밝은 나무라 끝이 잘 보이고, 짚어도 안 흔들려요"
+   }
+  },
+  {
+   "id": "P042",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "purpose": "조별 모임 · 평소",
+   "S": {
+    "zone": "G1",
+    "first": "스툴을 끌어 모아 조별 모임",
+    "emo": [
+     4,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "sit",
+     "move",
+     "put"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "스툴 가벼워서 다섯이 금방 모였어요"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "스툴을 모으려니 무겁다",
+    "emo": [
+     3,
+     2,
+     4,
+     2
+    ],
+    "acts": [
+     "sit",
+     "move",
+     "adjust"
+    ],
+    "risk": "heavy",
+    "sev": 2,
+    "quote": "하나 옮기는 데 둘이 붙었어요. 그 대신 테이블 높이는 맞췄음"
+   }
+  },
+  {
+   "id": "P052",
+   "name": "도윤",
+   "age": 42,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "purpose": "쉬기 · 평소",
+   "S": {
+    "zone": "G1",
+    "first": "익숙한 스툴, 조용함",
+    "emo": [
+     4,
+     1,
+     1,
+     1
+    ],
+    "acts": [
+     "sit",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "이런 게 편해요"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "면이 반짝이고 가끔 딸깍",
+    "emo": [
+     2,
+     3,
+     1,
+     3
+    ],
+    "acts": [
+     "sit"
+    ],
+    "risk": "click",
+    "sev": 2,
+    "quote": "딸깍 소리가 날 때마다 몸이 굳어요. 일찍 나왔어요"
+   }
+  },
+  {
+   "id": "P082",
+   "name": "Mateo",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "purpose": "행사 참여 · 리셉션",
+   "S": {
+    "zone": "G2",
+    "first": "Standing tables, a bit wobbly",
+    "emo": [
+     3,
+     2,
+     2,
+     2
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "tip",
+    "sev": 1,
+    "quote": "I leaned and my wine almost fell."
+   },
+   "C": {
+    "zone": "G2",
+    "first": "Solid hexagon tables",
+    "emo": [
+     4,
+     1,
+     4,
+     1
+    ],
+    "acts": [
+     "lean",
+     "put",
+     "photo"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "Steady, even when four people lean. And it is the stool from the morning!"
+   }
+  },
+  {
+   "id": "P109",
+   "name": "수아",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "산만"
+   ],
+   "purpose": "놀 곳을 찾음 · 전시",
+   "S": {
+    "zone": "G1",
+    "first": "가벼운 스툴로 놀기",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "play",
+     "climb"
+    ],
+    "risk": "tip",
+    "sev": 2,
+    "quote": "스툴 위에서 넘어졌어"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "돌아가는 기둥",
+    "emo": [
+     3,
+     2,
+     5,
+     2
+    ],
+    "acts": [
+     "play",
+     "adjust",
+     "touch"
+    ],
+    "risk": "pinch",
+    "sev": 2,
+    "quote": "돌리다 손가락이 껴서 울었어"
+   }
+  },
+  {
+   "id": "P031",
+   "name": "채원",
+   "age": 13,
+   "group": "청소년",
+   "needs": [],
+   "purpose": "그냥 지나감 · 전시",
+   "S": {
+    "zone": "G0",
+    "first": "좌대 위 도자기를 지나치며",
+    "emo": [
+     3,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "pass",
+     "look"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "그냥 전시"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "쇼윈도 진열 기둥이 돌아간다는 안내",
+    "emo": [
+     3,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "adjust",
+     "play",
+     "photo"
+    ],
+    "risk": "spill",
+    "sev": 2,
+    "quote": "돌려 봤는데 위 도자기가 같이 돌아서 직원이 달려왔어요"
+   }
+  },
+  {
+   "id": "P060",
+   "name": "지호",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "purpose": "그냥 지나감 · 전시",
+   "S": {
+    "zone": "G2",
+    "first": "좌대 전시",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "look",
+     "photo"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "깔끔한 전시"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "좌대가 작품 같다",
+    "emo": [
+     4,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "look",
+     "photo",
+     "touch",
+     "ask"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "이게 평일엔 카페 의자라고요? 다시 와 봐야겠다"
+   }
+  },
+  {
+   "id": "P100",
+   "name": "서연",
+   "age": 16,
+   "group": "청소년",
+   "needs": [
+    "휠체어"
+   ],
+   "purpose": "공부할 자리 찾기 · 평소",
+   "S": {
+    "zone": "G2",
+    "first": "테이블이 낮아 공부하기 힘듦",
+    "emo": [
+     3,
+     2,
+     1,
+     2
+    ],
+    "acts": [
+     "put",
+     "ask"
+    ],
+    "risk": "mismatch",
+    "sev": 2,
+    "quote": "0.65 m는 휠체어 무릎 높이라 책을 못 펴요"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "직원이 0.85 m로 올려 줌",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "put",
+     "ask",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "옆으로 붙어 책을 펼 수 있었어요"
+   }
+  },
+  {
+   "id": "P142",
+   "name": "도윤",
+   "age": 20,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "purpose": "행사 참여 · 리셉션",
+   "S": {
+    "zone": "G2",
+    "first": "북적이는 오프닝, 흔들리는 테이블",
+    "emo": [
+     2,
+     3,
+     1,
+     2
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "tip",
+    "sev": 2,
+    "quote": "테이블이 기울어 잔이 넘어졌어요. 너무 민망했어요"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "북적이는 오프닝",
+    "emo": [
+     3,
+     2,
+     3,
+     1
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "click",
+    "sev": 1,
+    "quote": "누가 옆 테이블 높이를 바꿀 때 소리에 놀랐어요"
+   }
+  },
+  {
+   "id": "P137",
+   "name": "현우",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "저시력"
+   ],
+   "purpose": "행사 참여 · 리셉션",
+   "S": {
+    "zone": "G2",
+    "first": "유모차로 붐비는 오프닝",
+    "emo": [
+     2,
+     3,
+     1,
+     3
+    ],
+    "acts": [
+     "lean"
+    ],
+    "risk": "clutter",
+    "sev": 2,
+    "quote": "보관 구석 의자 더미에 유모차가 걸렸어요"
+   },
+   "C": {
+    "zone": "G4",
+    "first": "유모차를 빈 구석에",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "lean",
+     "put"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "구석이 비어 있어 유모차 대고 편하게 있었어요"
+   }
+  },
+  {
+   "id": "P129",
+   "name": "Sofia",
+   "age": 86,
+   "group": "노년",
+   "needs": [
+    "외국인"
+   ],
+   "purpose": "약속 기다림 · 평소",
+   "S": {
+    "zone": "G1",
+    "first": "Simple stool by the window",
+    "emo": [
+     3,
+     2,
+     1,
+     2
+    ],
+    "acts": [
+     "sit"
+    ],
+    "risk": "tip",
+    "sev": 1,
+    "quote": "The stool slid when I sat. Careful."
+   },
+   "C": {
+    "zone": "G1",
+    "first": "Heavy folded stool",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "sit",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "Solid. I can sit without fear."
+   }
+  },
+  {
+   "id": "P104",
+   "name": "재석",
+   "age": 59,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "purpose": "쉬기 · 평소",
+   "S": {
+    "zone": "G1",
+    "first": "가벼운 스툴, 등받이 없음",
+    "emo": [
+     3,
+     2,
+     1,
+     2
+    ],
+    "acts": [
+     "sit"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "좀 불안하지만 괜찮아요"
+   },
+   "C": {
+    "zone": "G1",
+    "first": "묵직한 스툴",
+    "emo": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "sit",
+     "stay",
+     "touch"
+    ],
+    "risk": "drop",
+    "sev": 1,
+    "quote": "앉았는데 툭 내려가서 심장이 철렁. 그 다음엔 괜찮았어요"
+   }
+  },
+  {
+   "id": "P086",
+   "name": "건우",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "불안"
+   ],
+   "purpose": "통화 · 평소",
+   "S": {
+    "zone": "G2",
+    "first": "테이블이 낮아 휠체어로 쓰기 애매",
+    "emo": [
+     3,
+     2,
+     1,
+     2
+    ],
+    "acts": [
+     "put"
+    ],
+    "risk": "mismatch",
+    "sev": 1,
+    "quote": "휴대폰 놓기에도 너무 낮아요"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "높이를 바꾸고 싶은데 내 손으로는 위판을 들기 어렵다",
+    "emo": [
+     3,
+     2,
+     2,
+     2
+    ],
+    "acts": [
+     "put",
+     "ask"
+    ],
+    "risk": "mismatch",
+    "sev": 1,
+    "quote": "앉아서는 돌리며 들어 올리기가 힘들어 직원을 불렀어요"
+   }
+  },
+  {
+   "id": "P092",
+   "name": "서연",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감",
+    "산만"
+   ],
+   "purpose": "보호자를 따라 옴 · 전시",
+   "S": {
+    "zone": "G3",
+    "first": "엄마 옆",
+    "emo": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "acts": [
+     "look"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "(조용히 봄)"
+   },
+   "C": {
+    "zone": "G3",
+    "first": "반짝이는 기둥과 소리",
+    "emo": [
+     2,
+     3,
+     2,
+     2
+    ],
+    "acts": [
+     "look",
+     "touch"
+    ],
+    "risk": "click",
+    "sev": 2,
+    "quote": "(딸깍 소리에 귀를 막음)"
+   }
+  },
+  {
+   "id": "P026",
+   "name": "도윤",
+   "age": 34,
+   "group": "성인",
+   "needs": [],
+   "purpose": "노트북 작업 · 평소",
+   "S": {
+    "zone": "G2",
+    "first": "혼자 앉기 좋은 테이블 한 쌍",
+    "emo": [
+     4,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "sit",
+     "put",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "무난해요"
+   },
+   "C": {
+    "zone": "G2",
+    "first": "가구가 접히는 구조라니",
+    "emo": [
+     4,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "sit",
+     "put",
+     "adjust",
+     "touch",
+     "photo"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "테이블 한 칸, 스툴 두 칸 올려서 스탠딩 데스크처럼 썼어요. 재밌네"
+   }
+  }
+ ],
+ "risk_list": [
+  {
+   "cond": "C",
+   "id": "P017",
+   "name": "도윤",
+   "age": 17,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "overstim",
+   "sev": 2,
+   "quote": "면이 번쩍거리고 딸깍 소리가 신경 쓰여서 오래 못 있겠어",
+   "first": "면마다 밝기가 다르고 가끔 딸깍 소리가 난다"
+  },
+  {
+   "cond": "C",
+   "id": "P022",
+   "name": "지안",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "pinch",
+   "sev": 2,
+   "quote": "돌렸는데 손가락 꼈어 아파",
+   "first": "돌아가는 기둥"
+  },
+  {
+   "cond": "C",
+   "id": "P025",
+   "name": "Arjun",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "외국인"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 2,
+   "quote": "Too heavy to move next to my stroller. I had to roll it on the edge.",
+   "first": "Same object as stool and table"
+  },
+  {
+   "cond": "C",
+   "id": "P031",
+   "name": "채원",
+   "age": 13,
+   "group": "청소년",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "spill",
+   "sev": 2,
+   "quote": "돌려 봤는데 위 도자기가 같이 돌아서 직원이 달려왔어요",
+   "first": "쇼윈도 진열 기둥이 돌아간다는 안내"
+  },
+  {
+   "cond": "C",
+   "id": "P042",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 2,
+   "quote": "하나 옮기는 데 둘이 붙었어요. 그 대신 테이블 높이는 맞췄음",
+   "first": "스툴을 모으려니 무겁다"
+  },
+  {
+   "cond": "C",
+   "id": "P052",
+   "name": "도윤",
+   "age": 42,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 2,
+   "quote": "딸깍 소리가 날 때마다 몸이 굳어요. 일찍 나왔어요",
+   "first": "면이 반짝이고 가끔 딸깍"
+  },
+  {
+   "cond": "C",
+   "id": "P066",
+   "name": "도윤",
+   "age": 18,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 2,
+   "quote": "친구가 딸깍딸깍해서 그만하라고 했어",
+   "first": "친구가 높이를 자꾸 바꾼다"
+  },
+  {
+   "cond": "C",
+   "id": "P072",
+   "name": "소율",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "click",
+   "sev": 2,
+   "quote": "(소리에 울음)",
+   "first": "반짝이는 기둥, 딸깍 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P091",
+   "name": "주원",
+   "age": 11,
+   "group": "초등생",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "spill",
+   "sev": 2,
+   "quote": "돌렸더니 위에 도자기가 같이 돌아서 혼났어",
+   "first": "돌아가는 기둥"
+  },
+  {
+   "cond": "C",
+   "id": "P092",
+   "name": "서연",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감",
+    "산만"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "click",
+   "sev": 2,
+   "quote": "(딸깍 소리에 귀를 막음)",
+   "first": "반짝이는 기둥과 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P107",
+   "name": "도윤",
+   "age": 10,
+   "group": "초등생",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "reception",
+   "zone": "G3",
+   "risk": "click",
+   "sev": 2,
+   "quote": "누가 테이블 높이 바꿀 때마다 딸깍 소리가 싫었어",
+   "first": "벽 쪽 스툴, 테이블 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P109",
+   "name": "수아",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "산만"
+   ],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "pinch",
+   "sev": 2,
+   "quote": "돌리다 손가락이 껴서 울었어",
+   "first": "돌아가는 기둥"
+  },
+  {
+   "cond": "S",
+   "id": "P016",
+   "name": "건우",
+   "age": 6,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "스툴에 올라가다 기우뚱 넘어질 뻔",
+   "first": "가벼운 스툴"
+  },
+  {
+   "cond": "S",
+   "id": "P023",
+   "name": "경자",
+   "age": 79,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "테이블에 기댔더니 기우뚱해서 깜짝 놀랐어",
+   "first": "서서 마시는 하이 테이블, 보행기로는 힘들다"
+  },
+  {
+   "cond": "S",
+   "id": "P053",
+   "name": "영호",
+   "age": 67,
+   "group": "노년",
+   "needs": [
+    "저시력"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "테이블 끝을 짚었는데 기울어서 잔을 쏟을 뻔",
+   "first": "하이 테이블 가장자리가 잘 안 보인다"
+  },
+  {
+   "cond": "S",
+   "id": "P056",
+   "name": "유준",
+   "age": 28,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 2,
+   "quote": "노트북 놓을 높이가 아니에요. 높은 테이블은 창고에 있대요",
+   "first": "테이블에 휠체어로 붙기 어렵다"
+  },
+  {
+   "cond": "S",
+   "id": "P083",
+   "name": "순자",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "짚고 앉는데 스툴이 미끄러져서 엉덩방아 찧을 뻔했어",
+   "first": "스툴이 가벼워 앉기 불안"
+  },
+  {
+   "cond": "S",
+   "id": "P100",
+   "name": "서연",
+   "age": 16,
+   "group": "청소년",
+   "needs": [
+    "휠체어"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 2,
+   "quote": "0.65 m는 휠체어 무릎 높이라 책을 못 펴요",
+   "first": "테이블이 낮아 공부하기 힘듦"
+  },
+  {
+   "cond": "S",
+   "id": "P109",
+   "name": "수아",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "산만"
+   ],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "스툴 위에서 넘어졌어",
+   "first": "가벼운 스툴로 놀기"
+  },
+  {
+   "cond": "S",
+   "id": "P123",
+   "name": "은정",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "휠체어",
+    "보행 보조",
+    "난청"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 2,
+   "quote": "테이블 위가 안 보이고 잔을 못 놓아",
+   "first": "하이 테이블이 휠체어에선 턱 높이"
+  },
+  {
+   "cond": "S",
+   "id": "P137",
+   "name": "현우",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "저시력"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "clutter",
+   "sev": 2,
+   "quote": "보관 구석 의자 더미에 유모차가 걸렸어요",
+   "first": "유모차로 붐비는 오프닝"
+  },
+  {
+   "cond": "S",
+   "id": "P142",
+   "name": "도윤",
+   "age": 20,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 2,
+   "quote": "테이블이 기울어 잔이 넘어졌어요. 너무 민망했어요",
+   "first": "북적이는 오프닝, 흔들리는 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P002",
+   "name": "수아",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "친구 옆으로 끌고 오려다 너무 무거워서 포기",
+   "first": "접힌 종이 같은 의자, 신기하다"
+  },
+  {
+   "cond": "C",
+   "id": "P004",
+   "name": "채원",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "돌려 보다가 손가락이 살짝 껴서 놀랐어",
+   "first": "받침이 꼬인 종이 탑 같다"
+  },
+  {
+   "cond": "C",
+   "id": "P005",
+   "name": "채원",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 1,
+   "quote": "통화 중에 옆에서 딸깍해서 깜짝 놀랐어요",
+   "first": "다른 손님이 높이를 바꾸는 딸깍 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P009",
+   "name": "주원",
+   "age": 41,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "저시력",
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G0",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "진열대 면이 반짝반짝 결이 져서 눈이 좀 피곤해요",
+   "first": "통로가 넓고 구석이 비어 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P010",
+   "name": "Arjun",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "외국인"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "drop",
+   "sev": 1,
+   "quote": "I tried to make it taller, sat, and it sank one step. Surprise!",
+   "first": "Folded paper stools, very interesting"
+  },
+  {
+   "cond": "C",
+   "id": "P012",
+   "name": "윤서",
+   "age": 37,
+   "group": "성인",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "spill",
+   "sev": 1,
+   "quote": "돌려서 올리는데 컵이 같이 돌아서 잡았어요",
+   "first": "테이블을 한 칸 올리면 서서도 쓸 수 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P015",
+   "name": "지유",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "click",
+   "sev": 1,
+   "quote": "직원이 높이 바꾸는 소리에 엄마 뒤로 숨었어",
+   "first": "반짝이는 기둥 사이"
+  },
+  {
+   "cond": "C",
+   "id": "P028",
+   "name": "정희",
+   "age": 45,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 1,
+   "quote": "옆 테이블에서 딸깍할 때마다 움찔해요",
+   "first": "조용한 구석, 가끔 딸깍"
+  },
+  {
+   "cond": "C",
+   "id": "P032",
+   "name": "윤서",
+   "age": 9,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "올라가려다 고리 사이에 손이 끼었어",
+   "first": "주름 기둥을 두드리며"
+  },
+  {
+   "cond": "C",
+   "id": "P040",
+   "name": "영호",
+   "age": 88,
+   "group": "노년",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "받침 결이 반짝여서 도자기에 눈이 잘 안 가오",
+   "first": "받침이 특이한 도자기 전시"
+  },
+  {
+   "cond": "C",
+   "id": "P041",
+   "name": "유준",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "click",
+   "sev": 1,
+   "quote": "딸깍해서 놀랐는데 이제 과자가 보여",
+   "first": "엄마가 테이블 하나를 내려 줌"
+  },
+  {
+   "cond": "C",
+   "id": "P044",
+   "name": "은정",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "drop",
+   "sev": 1,
+   "quote": "앉았더니 한 번 툭 내려앉아서 놀랐는데, 직원이 걸쇠를 다시 걸어 줬어",
+   "first": "무거운 스툴이라 앉을 때 안 밀린다"
+  },
+  {
+   "cond": "C",
+   "id": "P046",
+   "name": "민준",
+   "age": 24,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "굴려서 옮기는 요령 배웠어요. 가구 자체는 멋짐",
+   "first": "다섯이 모이기엔 무겁다"
+  },
+  {
+   "cond": "C",
+   "id": "P054",
+   "name": "지안",
+   "age": 41,
+   "group": "성인",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "spill",
+   "sev": 1,
+   "quote": "테이블 올리다가 커피가 찰랑했어요",
+   "first": "미팅용 테이블 한 쌍"
+  },
+  {
+   "cond": "C",
+   "id": "P061",
+   "name": "상철",
+   "age": 46,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "의자 면이 빛을 받아 얼룩덜룩해서 눈을 피했어요",
+   "first": "면이 번쩍거린다"
+  },
+  {
+   "cond": "C",
+   "id": "P062",
+   "name": "영숙",
+   "age": 64,
+   "group": "성인",
+   "needs": [
+    "보행 보조",
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "click",
+   "sev": 1,
+   "quote": "앉기는 든든한데 딸깍 소리는 싫어요",
+   "first": "무거운 스툴, 가끔 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P065",
+   "name": "병철",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "confuse",
+   "sev": 1,
+   "quote": "이게 의자인지 탁자인지 몰라서 물어봤소",
+   "first": "창가 스툴에서 쉬었다"
+  },
+  {
+   "cond": "C",
+   "id": "P071",
+   "name": "지호",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "같이 돌리다 손이 살짝 꼈어",
+   "first": "엄마가 테이블을 낮췄다"
+  },
+  {
+   "cond": "C",
+   "id": "P075",
+   "name": "윤서",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "높이는 맞췄는데 면 반짝임이 눈에 걸려요",
+   "first": "면이 번쩍이지만 높이는 맞춤"
+  },
+  {
+   "cond": "C",
+   "id": "P077",
+   "name": "서연",
+   "age": 34,
+   "group": "성인",
+   "needs": [
+    "유모차"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "유모차 옆으로 당기려다 못 했어요. 대신 유모차를 옮겼죠",
+   "first": "유모차 옆 스툴이 무겁다"
+  },
+  {
+   "cond": "C",
+   "id": "P081",
+   "name": "정희",
+   "age": 56,
+   "group": "성인",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "confuse",
+   "sev": 1,
+   "quote": "하이 테이블 아래에 접힌 층이 보여서 의자인 줄 알고 컵 놓을 데를 찾았네",
+   "first": "오프닝 인파"
+  },
+  {
+   "cond": "C",
+   "id": "P086",
+   "name": "건우",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "앉아서는 돌리며 들어 올리기가 힘들어 직원을 불렀어요",
+   "first": "높이를 바꾸고 싶은데 내 손으로는 위판을 들기 어렵다"
+  },
+  {
+   "cond": "C",
+   "id": "P087",
+   "name": "정희",
+   "age": 51,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "빛이 면마다 달라서 눈이 자꾸 가요",
+   "first": "면 결이 신경 쓰인다"
+  },
+  {
+   "cond": "C",
+   "id": "P089",
+   "name": "윤서",
+   "age": 15,
+   "group": "청소년",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G1",
+   "risk": "spill",
+   "sev": 1,
+   "quote": "높이 바꾸는 거 해 보다 음료가 출렁했어요",
+   "first": "오프닝 하이 테이블이 낮엔 의자"
+  },
+  {
+   "cond": "C",
+   "id": "P094",
+   "name": "수아",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "(고리 사이에 손을 넣다가 움찔)",
+   "first": "주름 기둥"
+  },
+  {
+   "cond": "C",
+   "id": "P095",
+   "name": "예준",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "모이는 데 오래 걸렸는데 각자 높이 맞추는 건 재밌었어요",
+   "first": "무거운 스툴, 높이 조절은 재밌음"
+  },
+  {
+   "cond": "C",
+   "id": "P099",
+   "name": "영숙",
+   "age": 83,
+   "group": "노년",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "confuse",
+   "sev": 1,
+   "quote": "이게 탁자인 줄 알고 가방을 올렸는데 의자였네",
+   "first": "창가에서 기다림"
+  },
+  {
+   "cond": "C",
+   "id": "P102",
+   "name": "소율",
+   "age": 12,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "spill",
+   "sev": 1,
+   "quote": "돌렸더니 남의 잔이 흔들려서 혼났어",
+   "first": "하이 테이블을 돌려 보고 싶다"
+  },
+  {
+   "cond": "C",
+   "id": "P103",
+   "name": "다은",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 1,
+   "quote": "옆에서 딸깍해서 친구랑 같이 놀랐어",
+   "first": "창가 스툴, 다른 사람이 높이를 바꾸는 소리"
+  },
+  {
+   "cond": "C",
+   "id": "P104",
+   "name": "재석",
+   "age": 59,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "drop",
+   "sev": 1,
+   "quote": "앉았는데 툭 내려가서 심장이 철렁. 그 다음엔 괜찮았어요",
+   "first": "묵직한 스툴"
+  },
+  {
+   "cond": "C",
+   "id": "P105",
+   "name": "건우",
+   "age": 13,
+   "group": "청소년",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "스툴 옮기려다 못 들어서 그냥 서 있었어요",
+   "first": "친구와 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P114",
+   "name": "순자",
+   "age": 85,
+   "group": "노년",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "손주 손이 층 사이에 들어가서 얼른 뺐어",
+   "first": "손주가 기둥을 돌리려 한다"
+  },
+  {
+   "cond": "C",
+   "id": "P120",
+   "name": "혜진",
+   "age": 61,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "confuse",
+   "sev": 1,
+   "quote": "테이블이랑 의자가 똑같이 생겨서 어디 앉아야 할지 헷갈렸어요",
+   "first": "밝은 나무 테두리가 보인다"
+  },
+  {
+   "cond": "C",
+   "id": "P124",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "click",
+   "sev": 1,
+   "quote": "공부보다 높이 바꾸기를 더 했어요. 옆 사람이 쳐다봄",
+   "first": "높이를 바꾸며 놂"
+  },
+  {
+   "cond": "C",
+   "id": "P125",
+   "name": "다은",
+   "age": 19,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "굴려서 옮기는 데 시간이 걸렸지만 다들 높이 맞추는 건 좋아함",
+   "first": "무거운 스툴"
+  },
+  {
+   "cond": "C",
+   "id": "P133",
+   "name": "예준",
+   "age": 10,
+   "group": "초등생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "pinch",
+   "sev": 1,
+   "quote": "돌리다 손이 낄 뻔했어",
+   "first": "돌아가는 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P139",
+   "name": "정희",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "confuse",
+   "sev": 1,
+   "quote": "높이가 다 달라서 어느 게 앉는 건지 물어봤어",
+   "first": "쉬는 스툴이 든든"
+  },
+  {
+   "cond": "C",
+   "id": "P142",
+   "name": "도윤",
+   "age": 20,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "click",
+   "sev": 1,
+   "quote": "누가 옆 테이블 높이를 바꿀 때 소리에 놀랐어요",
+   "first": "북적이는 오프닝"
+  },
+  {
+   "cond": "C",
+   "id": "P143",
+   "name": "순자",
+   "age": 62,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "면 반짝임 때문에 도자기 윤곽이 더 안 보여요",
+   "first": "아이와 전시"
+  },
+  {
+   "cond": "C",
+   "id": "P147",
+   "name": "건우",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "heavy",
+   "sev": 1,
+   "quote": "옮기는 건 힘든데 테이블 높이 맞추니 노트북 다섯 대 펼치기 좋았어요",
+   "first": "스툴이 무거워 모이기 힘듦"
+  },
+  {
+   "cond": "C",
+   "id": "P149",
+   "name": "민준",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "spill",
+   "sev": 1,
+   "quote": "(돌리다 위의 도자기가 흔들려 엄마가 잡음)",
+   "first": "돌아가는 기둥"
+  },
+  {
+   "cond": "S",
+   "id": "P003",
+   "name": "성훈",
+   "age": 87,
+   "group": "노년",
+   "needs": [
+    "휠체어"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "0.65 m 테이블은 무릎 위라 컵 놓기가 불편해",
+   "first": "테이블이 낮아 휠체어로 붙기 애매하다"
+  },
+  {
+   "cond": "S",
+   "id": "P009",
+   "name": "주원",
+   "age": 41,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "저시력",
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G0",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "구석에 의자가 잔뜩 쌓여 있어서 좀 어수선해 보여요",
+   "first": "유모차로 통로를 지나며 쇼윈도 진열을 봄"
+  },
+  {
+   "cond": "S",
+   "id": "P012",
+   "name": "윤서",
+   "age": 37,
+   "group": "성인",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "좀 높은 테이블 없냐고 물었더니 창고에 있대요",
+   "first": "사이드 테이블이 작아 서류 펴기 빠듯"
+  },
+  {
+   "cond": "S",
+   "id": "P018",
+   "name": "서연",
+   "age": 20,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "0.65 m는 책 보기엔 너무 낮아요",
+   "first": "공부하기엔 테이블이 낮다"
+  },
+  {
+   "cond": "S",
+   "id": "P019",
+   "name": "정희",
+   "age": 45,
+   "group": "성인",
+   "needs": [
+    "유모차"
+   ],
+   "mode": "daily",
+   "zone": "G0",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "구석은 의자 창고라 유모차를 통로에 뒀어요",
+   "first": "유모차 세울 자리가 마땅치 않다"
+  },
+  {
+   "cond": "S",
+   "id": "P022",
+   "name": "지안",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "스툴 밀었더니 쓰러졌어",
+   "first": "가벼운 스툴을 밀고 다님"
+  },
+  {
+   "cond": "S",
+   "id": "P027",
+   "name": "동수",
+   "age": 49,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "0.85 m 좌대 위 도자기는 휠체어에선 밑바닥만 보여요",
+   "first": "좌대 높이가 앉은 눈보다 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P029",
+   "name": "건우",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "팔 얹었더니 테이블이 흔들려서 잔이 출렁",
+   "first": "붐비는 오프닝, 작은 하이 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P032",
+   "name": "윤서",
+   "age": 9,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "좌대에 부딪혀서 도자기가 흔들렸어",
+   "first": "하얀 좌대 사이를 뛰어다님"
+  },
+  {
+   "cond": "S",
+   "id": "P033",
+   "name": "주원",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G3",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "엄마 컵이 안 보여",
+   "first": "하이 테이블이 머리보다 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P038",
+   "name": "예준",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "넷이 한 테이블에 기대니 좀 흔들리긴 함",
+   "first": "하이 테이블에 친구들이 모였다"
+  },
+  {
+   "cond": "S",
+   "id": "P039",
+   "name": "영숙",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "한쪽에 의자를 쌓아 둬서 돌아가야 했어요",
+   "first": "보행기로 좌대 사이를 지나기 빠듯"
+  },
+  {
+   "cond": "S",
+   "id": "P041",
+   "name": "유준",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "과자 접시가 안 보여",
+   "first": "어른들 테이블이 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P044",
+   "name": "은정",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "앉다가 스툴이 살짝 밀려서 겁났어",
+   "first": "등받이 없는 스툴이 불안하다"
+  },
+  {
+   "cond": "S",
+   "id": "P049",
+   "name": "Mateo",
+   "age": 58,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "Table too low for papers.",
+   "first": "Small side tables for a meeting"
+  },
+  {
+   "cond": "S",
+   "id": "P057",
+   "name": "다은",
+   "age": 24,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "책 보려면 허리를 숙여야 해요",
+   "first": "공부하기엔 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P058",
+   "name": "경자",
+   "age": 74,
+   "group": "노년",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "하이 테이블에 기댔다가 흔들려서 얼른 손을 뗐어",
+   "first": "서 있는 오프닝, 앉을 데가 부족"
+  },
+  {
+   "cond": "S",
+   "id": "P062",
+   "name": "영숙",
+   "age": 64,
+   "group": "성인",
+   "needs": [
+    "보행 보조",
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "짚고 앉는데 스툴이 밀려서 아찔했어요",
+   "first": "가벼운 스툴이 앉을 때 밀린다"
+  },
+  {
+   "cond": "S",
+   "id": "P065",
+   "name": "병철",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G0",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "구석에 의자 더미가 있어 정신없구먼",
+   "first": "보관 구석에 의자가 잔뜩"
+  },
+  {
+   "cond": "S",
+   "id": "P070",
+   "name": "순자",
+   "age": 68,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "의자 더미 때문에 북쪽 끝까지 못 갔어",
+   "first": "보행기로 그림 보기"
+  },
+  {
+   "cond": "S",
+   "id": "P071",
+   "name": "지호",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "테이블이 너무 높아",
+   "first": "어른들 무릎 사이"
+  },
+  {
+   "cond": "S",
+   "id": "P074",
+   "name": "소율",
+   "age": 15,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "테이블 끌다가 잔이 쓰러질 뻔",
+   "first": "붐비는 오프닝"
+  },
+  {
+   "cond": "S",
+   "id": "P075",
+   "name": "윤서",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "책상이 너무 낮아요",
+   "first": "공부할 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P076",
+   "name": "경자",
+   "age": 50,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "난청"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "한쪽에 의자 더미가 있어 돌아 나오기 힘들었어요",
+   "first": "좌대 사이가 휠체어로 빠듯"
+  },
+  {
+   "cond": "S",
+   "id": "P078",
+   "name": "도윤",
+   "age": 25,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "허리 아파요",
+   "first": "공부하기 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P080",
+   "name": "경자",
+   "age": 66,
+   "group": "노년",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "팔을 얹으니 출렁해서 무서웠어",
+   "first": "오프닝, 하이 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P082",
+   "name": "Mateo",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "I leaned and my wine almost fell.",
+   "first": "Standing tables, a bit wobbly"
+  },
+  {
+   "cond": "S",
+   "id": "P086",
+   "name": "건우",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "불안"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "휴대폰 놓기에도 너무 낮아요",
+   "first": "테이블이 낮아 휠체어로 쓰기 애매"
+  },
+  {
+   "cond": "S",
+   "id": "P088",
+   "name": "은정",
+   "age": 85,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "일어날 때 스툴이 뒤로 밀렸어",
+   "first": "창가 스툴, 보행기를 옆에"
+  },
+  {
+   "cond": "S",
+   "id": "P090",
+   "name": "건우",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "0.65 m는 너무 낮다",
+   "first": "공부하기 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P091",
+   "name": "주원",
+   "age": 11,
+   "group": "초등생",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "좌대에 기댔는데 흔들렸어",
+   "first": "하얀 좌대"
+  },
+  {
+   "cond": "S",
+   "id": "P098",
+   "name": "Omar",
+   "age": 86,
+   "group": "노년",
+   "needs": [
+    "외국인"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "Too light for an old man to lean on.",
+   "first": "Wobbly standing tables"
+  },
+  {
+   "cond": "S",
+   "id": "P101",
+   "name": "지호",
+   "age": 14,
+   "group": "청소년",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "책상 높이가 아니네",
+   "first": "공부할 자리, 테이블이 낮다"
+  },
+  {
+   "cond": "S",
+   "id": "P102",
+   "name": "소율",
+   "age": 12,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "음료 놓을 데가 없어",
+   "first": "어른들 테이블이 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P111",
+   "name": "영호",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "난청"
+   ],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "보행기 놓고 앉다 스툴이 밀렸어",
+   "first": "가벼운 스툴이 짚을 때 밀린다"
+  },
+  {
+   "cond": "S",
+   "id": "P117",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "낮아서 노트 쓰기 불편",
+   "first": "혼자 공부하기 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P122",
+   "name": "지호",
+   "age": 40,
+   "group": "성인",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "아이가 좌대를 밀어서 도자기가 흔들렸어요",
+   "first": "아이가 좌대에 부딪힐까"
+  },
+  {
+   "cond": "S",
+   "id": "P124",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "높은 데로 옮기고 싶은데 없음",
+   "first": "공부하기 낮은 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P127",
+   "name": "소율",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "안 보여요",
+   "first": "어른 테이블이 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P129",
+   "name": "Sofia",
+   "age": 86,
+   "group": "노년",
+   "needs": [
+    "외국인"
+   ],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "The stool slid when I sat. Careful.",
+   "first": "Simple stool by the window"
+  },
+  {
+   "cond": "S",
+   "id": "P132",
+   "name": "미경",
+   "age": 80,
+   "group": "노년",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G0",
+   "risk": "clutter",
+   "sev": 1,
+   "quote": "뒤쪽에 의자가 쌓여서 어수선해",
+   "first": "의자 더미가 보이는 전시장"
+  },
+  {
+   "cond": "S",
+   "id": "P133",
+   "name": "예준",
+   "age": 10,
+   "group": "초등생",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "너무 높아",
+   "first": "어른들 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P134",
+   "name": "윤서",
+   "age": 18,
+   "group": "청소년",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "기대니 흔들",
+   "first": "오프닝"
+  },
+  {
+   "cond": "S",
+   "id": "P138",
+   "name": "순자",
+   "age": 66,
+   "group": "노년",
+   "needs": [
+    "난청"
+   ],
+   "mode": "reception",
+   "zone": "G1",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "기댔는데 흔들려서 놀랐어",
+   "first": "오프닝 하이 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P139",
+   "name": "정희",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "불안"
+   ],
+   "mode": "exhibit",
+   "zone": "G3",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "쉬는 스툴이 짚을 때 밀려서 겁났어",
+   "first": "보행기로 전시"
+  },
+  {
+   "cond": "S",
+   "id": "P140",
+   "name": "건우",
+   "age": 15,
+   "group": "청소년",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G1",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "책상이 낮음",
+   "first": "공부할 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P143",
+   "name": "순자",
+   "age": 62,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "아이가 좌대를 짚어서 흔들렸어요",
+   "first": "아이와 전시, 좌대 모서리"
+  },
+  {
+   "cond": "S",
+   "id": "P148",
+   "name": "영호",
+   "age": 74,
+   "group": "노년",
+   "needs": [],
+   "mode": "reception",
+   "zone": "G3",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "하이 테이블에 기댔다가 흔들려 바로 앉았지",
+   "first": "오프닝, 벽 쪽"
+  },
+  {
+   "cond": "S",
+   "id": "P149",
+   "name": "민준",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "mode": "exhibit",
+   "zone": "G2",
+   "risk": "tip",
+   "sev": 1,
+   "quote": "(상자를 밀어 흔듦)",
+   "first": "하얀 상자"
+  },
+  {
+   "cond": "S",
+   "id": "P150",
+   "name": "채원",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "mode": "daily",
+   "zone": "G2",
+   "risk": "mismatch",
+   "sev": 1,
+   "quote": "낮아요",
+   "first": "공부하기 낮은 테이블"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+# --- too large for GitHub (100 MB per file) or rebuilt from scripts ---
+*.blend
+*.blend1
+*.zip
+node_modules/
+09_video/.remotion/
+09_video/public/cap/
+09_video/out/*_draft.mp4
+
+# --- third-party assets: RenderPeople models may not be redistributed; Poly Haven models are re-downloadable (CC0) ---
+05_models/assets/
+05_models/downloads/
+
+# --- folder links (junctions) inside the video project: the same images already live in 06_visuals and 07_site ---
+09_video/public/walk
+09_video/public/shots
+09_video/public/renders
+
+# --- earlier walkthrough passes and paused scenario frames; the showroom uses walkthrough/final ---
+06_visuals/walkthrough/*
+!06_visuals/walkthrough/final/
+06_visuals/walkthrough/final/*.mp4
+06_visuals/canopy_hall/
+06_visuals/gallery_lounge/
+06_visuals/lounge/
+06_visuals/pendant_hall/
+
+# --- local machine files ---
+*.log
+__pycache__/
+*.pyc
+.claude/
+Thumbs.db
+.DS_Store

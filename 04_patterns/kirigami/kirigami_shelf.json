@@ -1,0 +1,12 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "kirigami",
+  "element": "shelf",
+  "pose": "shelf",
+  "geometry": "honeycomb",
+  "units": "m",
+  "params": { "F": 7, "N": 6, "a": 0.25, "b": 0.15, "d": 0.30, "phi_max_deg": 90 },
+  "state": { "fold_percent": 100, "phi_deg": 90.0 },
+  "derived": { "width": 1.75, "height": 0.9, "depth": 0.3, "closed_length": 2.95, "flat_width": 2.95, "flat_height": 1.8, "cells": 18 },
+  "build": { "system": "pp_sheet_honeycomb_boards_pinned", "sheet_thickness": 0.006, "board_thickness": 0.018 }
+}

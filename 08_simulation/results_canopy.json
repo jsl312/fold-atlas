@@ -1,0 +1,3527 @@
+{
+ "note": "Synthetic personas and generated reactions. A design probe, not measured data.",
+ "scenario": "canopy_hall",
+ "S_label": "일반 캐노피 (패브릭 돛)",
+ "C_label": "Yoshimura 천장 캐노피",
+ "n": 150,
+ "emotions": [
+  "편안함",
+  "불안",
+  "호기심",
+  "답답함"
+ ],
+ "zones": {
+  "H1": "입구 길잡이",
+  "H2": "카페",
+  "H3": "소파 라운지",
+  "H4": "작은 무대",
+  "H5": "창가 바"
+ },
+ "overall": {
+  "n": 150,
+  "S": [
+   3.0,
+   1.3,
+   1.71,
+   1.04
+  ],
+  "C": [
+   3.51,
+   1.22,
+   3.03,
+   1.1
+  ],
+  "delta": [
+   0.51,
+   -0.08,
+   1.32,
+   0.06
+  ]
+ },
+ "by_group": {
+  "유아": {
+   "n": 15,
+   "S": [
+    2.93,
+    1.27,
+    2.27,
+    1.07
+   ],
+   "C": [
+    3.2,
+    1.4,
+    3.6,
+    1.0
+   ],
+   "delta": [
+    0.27,
+    0.13,
+    1.33,
+    -0.07
+   ]
+  },
+  "초등생": {
+   "n": 15,
+   "S": [
+    2.93,
+    1.27,
+    1.53,
+    1.07
+   ],
+   "C": [
+    3.4,
+    1.27,
+    3.33,
+    1.07
+   ],
+   "delta": [
+    0.47,
+    0.0,
+    1.8,
+    0.0
+   ]
+  },
+  "청소년": {
+   "n": 15,
+   "S": [
+    2.8,
+    1.6,
+    1.6,
+    1.13
+   ],
+   "C": [
+    3.33,
+    1.27,
+    3.13,
+    1.07
+   ],
+   "delta": [
+    0.53,
+    -0.33,
+    1.53,
+    -0.06
+   ]
+  },
+  "대학생": {
+   "n": 30,
+   "S": [
+    3.07,
+    1.2,
+    1.77,
+    1.0
+   ],
+   "C": [
+    3.57,
+    1.1,
+    3.17,
+    1.13
+   ],
+   "delta": [
+    0.5,
+    -0.1,
+    1.4,
+    0.13
+   ]
+  },
+  "성인": {
+   "n": 45,
+   "S": [
+    3.04,
+    1.27,
+    1.64,
+    1.04
+   ],
+   "C": [
+    3.6,
+    1.22,
+    2.71,
+    1.2
+   ],
+   "delta": [
+    0.56,
+    -0.05,
+    1.07,
+    0.16
+   ]
+  },
+  "노년": {
+   "n": 30,
+   "S": [
+    3.03,
+    1.33,
+    1.63,
+    1.0
+   ],
+   "C": [
+    3.6,
+    1.2,
+    2.9,
+    1.0
+   ],
+   "delta": [
+    0.57,
+    -0.13,
+    1.27,
+    0.0
+   ]
+  }
+ },
+ "by_need": {
+  "휠체어": {
+   "n": 8,
+   "S": [
+    2.88,
+    1.38,
+    1.5,
+    1.0
+   ],
+   "C": [
+    3.62,
+    1.12,
+    2.88,
+    1.25
+   ],
+   "delta": [
+    0.74,
+    -0.26,
+    1.38,
+    0.25
+   ]
+  },
+  "보행 보조": {
+   "n": 9,
+   "S": [
+    2.67,
+    1.78,
+    1.67,
+    1.11
+   ],
+   "C": [
+    3.44,
+    1.22,
+    3.22,
+    1.11
+   ],
+   "delta": [
+    0.77,
+    -0.56,
+    1.55,
+    0.0
+   ]
+  },
+  "유모차": {
+   "n": 6,
+   "S": [
+    3.33,
+    1.33,
+    1.83,
+    1.0
+   ],
+   "C": [
+    3.83,
+    1.17,
+    3.17,
+    1.0
+   ],
+   "delta": [
+    0.5,
+    -0.16,
+    1.34,
+    0.0
+   ]
+  },
+  "저시력": {
+   "n": 6,
+   "S": [
+    3.17,
+    1.33,
+    1.67,
+    1.0
+   ],
+   "C": [
+    3.17,
+    1.5,
+    2.67,
+    1.0
+   ],
+   "delta": [
+    0.0,
+    0.17,
+    1.0,
+    0.0
+   ]
+  },
+  "난청": {
+   "n": 6,
+   "S": [
+    2.5,
+    1.5,
+    1.33,
+    1.0
+   ],
+   "C": [
+    3.67,
+    1.0,
+    2.67,
+    1.0
+   ],
+   "delta": [
+    1.17,
+    -0.5,
+    1.34,
+    0.0
+   ]
+  },
+  "감각 민감": {
+   "n": 10,
+   "S": [
+    2.5,
+    2.3,
+    1.3,
+    1.6
+   ],
+   "C": [
+    3.1,
+    1.8,
+    2.4,
+    1.4
+   ],
+   "delta": [
+    0.6,
+    -0.5,
+    1.1,
+    -0.2
+   ]
+  },
+  "산만": {
+   "n": 10,
+   "S": [
+    3.0,
+    1.1,
+    1.9,
+    1.0
+   ],
+   "C": [
+    3.0,
+    1.2,
+    4.1,
+    1.0
+   ],
+   "delta": [
+    0.0,
+    0.1,
+    2.2,
+    0.0
+   ]
+  },
+  "불안": {
+   "n": 12,
+   "S": [
+    2.92,
+    2.08,
+    1.58,
+    1.0
+   ],
+   "C": [
+    3.17,
+    2.08,
+    2.58,
+    1.17
+   ],
+   "delta": [
+    0.25,
+    0.0,
+    1.0,
+    0.17
+   ]
+  },
+  "외국인": {
+   "n": 8,
+   "S": [
+    3.0,
+    1.25,
+    1.88,
+    1.0
+   ],
+   "C": [
+    3.88,
+    1.0,
+    3.25,
+    1.0
+   ],
+   "delta": [
+    0.88,
+    -0.25,
+    1.37,
+    0.0
+   ]
+  },
+  "해당 없음": {
+   "n": 87,
+   "S": [
+    3.06,
+    1.1,
+    1.76,
+    1.0
+   ],
+   "C": [
+    3.57,
+    1.1,
+    3.05,
+    1.09
+   ],
+   "delta": [
+    0.51,
+    0.0,
+    1.29,
+    0.09
+   ]
+  }
+ },
+ "better": 80,
+ "worse": 15,
+ "same": 55,
+ "acts": {
+  "S": {
+   "sit_under": 30,
+   "stay": 89,
+   "meet": 16,
+   "pass": 26,
+   "play": 13,
+   "look_up": 8,
+   "point": 3,
+   "follow": 2,
+   "lost": 2
+  },
+  "C": {
+   "sit_under": 72,
+   "stay": 90,
+   "look_up": 48,
+   "follow": 13,
+   "meet": 16,
+   "play": 15,
+   "jump": 10,
+   "point": 14,
+   "pass": 17,
+   "photo": 17,
+   "avoid": 4
+  }
+ },
+ "acts_by_group": {
+  "유아": {
+   "S": {
+    "look_up": 7,
+    "point": 3,
+    "follow": 2,
+    "stay": 3,
+    "play": 5
+   },
+   "C": {
+    "look_up": 10,
+    "point": 4,
+    "sit_under": 4,
+    "stay": 2,
+    "follow": 3,
+    "play": 8,
+    "jump": 3
+   }
+  },
+  "초등생": {
+   "S": {
+    "play": 8,
+    "stay": 7
+   },
+   "C": {
+    "play": 7,
+    "look_up": 4,
+    "jump": 5,
+    "sit_under": 4,
+    "stay": 7,
+    "point": 1,
+    "avoid": 1
+   }
+  },
+  "청소년": {
+   "S": {
+    "meet": 5,
+    "pass": 3,
+    "stay": 8,
+    "sit_under": 4,
+    "lost": 1
+   },
+   "C": {
+    "follow": 2,
+    "look_up": 4,
+    "meet": 5,
+    "stay": 8,
+    "photo": 4,
+    "jump": 2,
+    "pass": 1,
+    "sit_under": 6
+   }
+  },
+  "대학생": {
+   "S": {
+    "stay": 18,
+    "pass": 7,
+    "sit_under": 11,
+    "meet": 5,
+    "look_up": 1
+   },
+   "C": {
+    "stay": 18,
+    "sit_under": 13,
+    "photo": 9,
+    "pass": 4,
+    "follow": 4,
+    "look_up": 11,
+    "meet": 5,
+    "point": 2
+   }
+  },
+  "성인": {
+   "S": {
+    "sit_under": 15,
+    "stay": 32,
+    "meet": 6,
+    "pass": 7,
+    "lost": 1
+   },
+   "C": {
+    "sit_under": 29,
+    "stay": 31,
+    "look_up": 8,
+    "meet": 6,
+    "point": 4,
+    "pass": 7,
+    "follow": 2,
+    "photo": 4,
+    "avoid": 2
+   }
+  },
+  "노년": {
+   "S": {
+    "stay": 21,
+    "pass": 9
+   },
+   "C": {
+    "sit_under": 16,
+    "stay": 24,
+    "look_up": 11,
+    "point": 3,
+    "pass": 5,
+    "follow": 2,
+    "avoid": 1
+   }
+  }
+ },
+ "risk": {
+  "S": {
+   "reach": {
+    "n": 0,
+    "sev": 0
+   },
+   "overhead": {
+    "n": 0,
+    "sev": 0
+   },
+   "overstim": {
+    "n": 0,
+    "sev": 0
+   },
+   "echo": {
+    "n": 77,
+    "sev": 88
+   },
+   "dim": {
+    "n": 0,
+    "sev": 0
+   },
+   "sway": {
+    "n": 8,
+    "sev": 8
+   }
+  },
+  "C": {
+   "reach": {
+    "n": 12,
+    "sev": 14
+   },
+   "overhead": {
+    "n": 14,
+    "sev": 16
+   },
+   "overstim": {
+    "n": 16,
+    "sev": 17
+   },
+   "echo": {
+    "n": 2,
+    "sev": 2
+   },
+   "dim": {
+    "n": 10,
+    "sev": 12
+   },
+   "sway": {
+    "n": 0,
+    "sev": 0
+   }
+  }
+ },
+ "risk_by_zone": {
+  "S": {
+   "H1": {
+    "echo": 12,
+    "sway": 2
+   },
+   "H2": {
+    "echo": 21,
+    "sway": 1
+   },
+   "H3": {
+    "echo": 18,
+    "sway": 5
+   },
+   "H4": {
+    "echo": 17
+   },
+   "H5": {
+    "echo": 9
+   }
+  },
+  "C": {
+   "H1": {
+    "overstim": 1,
+    "reach": 2,
+    "overhead": 3
+   },
+   "H2": {
+    "dim": 6,
+    "overstim": 7
+   },
+   "H3": {
+    "reach": 4,
+    "overhead": 9,
+    "overstim": 5,
+    "dim": 3
+   },
+   "H4": {
+    "reach": 6,
+    "dim": 1,
+    "overstim": 2,
+    "overhead": 2
+   },
+   "H5": {
+    "overstim": 1,
+    "echo": 2
+   }
+  }
+ },
+ "zone_use": {
+  "S": {
+   "H2": 31,
+   "H1": 39,
+   "H3": 41,
+   "H5": 13,
+   "H4": 26
+  },
+  "C": {
+   "H2": 34,
+   "H1": 27,
+   "H3": 47,
+   "H5": 12,
+   "H4": 30
+  }
+ },
+ "physics": {
+  "lowest": {
+   "strip": {
+    "label": "띠 캐노피",
+    "lowest": 3.77,
+    "clear": 3.775,
+    "reach_events_C": 2
+   },
+   "cafe": {
+    "label": "카페 캐노피",
+    "lowest": 3.0,
+    "clear": 3.001,
+    "reach_events_C": 0
+   },
+   "lounge": {
+    "label": "라운지 캐노피",
+    "lowest": 3.0,
+    "clear": 3.002,
+    "reach_events_C": 4
+   },
+   "stage": {
+    "label": "무대 캐노피",
+    "lowest": 3.2,
+    "clear": 2.902,
+    "reach_events_C": 6
+   }
+  },
+  "sail_lowest": 3.8,
+  "reach": [
+   {
+    "who": "유아 (1.10 m) 점프",
+    "reach": 1.61,
+    "margin": {
+     "strip": 2.17,
+     "cafe": 1.39,
+     "lounge": 1.39,
+     "stage": 1.29
+    },
+    "margin_sail": 2.19
+   },
+   {
+    "who": "초등생 (1.50 m) 점프",
+    "reach": 2.29,
+    "margin": {
+     "strip": 1.48,
+     "cafe": 0.71,
+     "lounge": 0.71,
+     "stage": 0.61
+    },
+    "margin_sail": 1.51
+   },
+   {
+    "who": "키 큰 어른·청소년 (1.85 m) 점프",
+    "reach": 2.86,
+    "margin": {
+     "strip": 0.92,
+     "cafe": 0.14,
+     "lounge": 0.14,
+     "stage": 0.04
+    },
+    "margin_sail": 0.94
+   },
+   {
+    "who": "의자 위에 선 어른 (1.85 m + 0.45)",
+    "reach": 2.91,
+    "margin": {
+     "strip": 0.86,
+     "cafe": 0.09,
+     "lounge": 0.09,
+     "stage": -0.01
+    },
+    "margin_sail": 0.89
+   },
+   {
+    "who": "목마 탄 청소년 (1.85 m 어른 어깨 위, 1.65 m)",
+    "reach": 2.79,
+    "margin": {
+     "strip": 0.98,
+     "cafe": 0.21,
+     "lounge": 0.21,
+     "stage": 0.11
+    },
+    "margin_sail": 1.01
+   }
+  ],
+  "echo": {
+   "volume": 1260,
+   "sheet_area": 86.5,
+   "plan_area": 75.9,
+   "rt": {
+    "none": 2.75,
+    "S": 2.49,
+    "C": 1.51
+   }
+  },
+  "wire": {
+   "strip": {
+    "label": "띠 캐노피",
+    "count": 3,
+    "mass": 15.1,
+    "N_per_wire": 25,
+    "sail_mass": 1.9,
+    "sail_N_per_wire": 5
+   },
+   "cafe": {
+    "label": "카페 캐노피",
+    "count": 2,
+    "mass": 21.8,
+    "N_per_wire": 36,
+    "sail_mass": 2.5,
+    "sail_N_per_wire": 6
+   },
+   "lounge": {
+    "label": "라운지 캐노피",
+    "count": 1,
+    "mass": 39.5,
+    "N_per_wire": 65,
+    "sail_mass": 4.8,
+    "sail_N_per_wire": 12
+   },
+   "stage": {
+    "label": "무대 캐노피",
+    "count": 1,
+    "mass": 27.2,
+    "N_per_wire": 44,
+    "sail_mass": 3.5,
+    "sail_N_per_wire": 9
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "P022",
+   "name": "지안",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "purpose": "놀 곳을 찾음",
+   "S": {
+    "zone": "H3",
+    "first": "천이 펄럭인다",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "play",
+     "look_up",
+     "point"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "천이 펄럭펄럭!"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위에 커다란 초록 주름",
+    "emo": [
+     4,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "play",
+     "look_up",
+     "jump"
+    ],
+    "risk": "reach",
+    "sev": 1,
+    "quote": "소파 위에서 뛰면 닿아?"
+   }
+  },
+  {
+   "id": "P149",
+   "name": "민준",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "purpose": "보호자를 따라 옴",
+   "S": {
+    "zone": "H1",
+    "first": "천이 날아다니는 것 같다",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "look_up",
+     "point"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "천 날아간다!"
+   },
+   "C": {
+    "zone": "H4",
+    "first": "무대 위 주황 지붕",
+    "emo": [
+     3,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "look_up",
+     "point",
+     "play"
+    ],
+    "risk": "reach",
+    "sev": 1,
+    "quote": "아빠 목마 타고 무대 위에서 만져 볼래!"
+   }
+  },
+  {
+   "id": "P091",
+   "name": "주원",
+   "age": 11,
+   "group": "초등생",
+   "needs": [],
+   "purpose": "친구와 놀러 옴",
+   "S": {
+    "zone": "H1",
+    "first": "할 게 없는 홀",
+    "emo": [
+     3,
+     1,
+     1,
+     1
+    ],
+    "acts": [
+     "play"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "할 게 없다"
+   },
+   "C": {
+    "zone": "H4",
+    "first": "무대 위 지붕",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "play",
+     "jump"
+    ],
+    "risk": "reach",
+    "sev": 2,
+    "quote": "무대 위에서 의자 밟고 뛰면 닿겠다"
+   }
+  },
+  {
+   "id": "P134",
+   "name": "윤서",
+   "age": 18,
+   "group": "청소년",
+   "needs": [],
+   "purpose": "행사 참여",
+   "S": {
+    "zone": "H4",
+    "first": "무대 앞, 울린다",
+    "emo": [
+     3,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "echo",
+    "sev": 1,
+    "quote": "울림이 심하다"
+   },
+   "C": {
+    "zone": "H4",
+    "first": "무대 위 주름 지붕",
+    "emo": [
+     4,
+     1,
+     4,
+     1
+    ],
+    "acts": [
+     "stay",
+     "jump",
+     "photo"
+    ],
+    "risk": "reach",
+    "sev": 2,
+    "quote": "무대에서 친구 목마 타고 손 뻗으니 거의 닿을 뻔"
+   }
+  },
+  {
+   "id": "P063",
+   "name": "시우",
+   "age": 8,
+   "group": "초등생",
+   "needs": [],
+   "purpose": "보호자를 기다림",
+   "S": {
+    "zone": "H3",
+    "first": "기다리는 소파",
+    "emo": [
+     3,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "기다리기 지루해"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위 삼각형 지붕",
+    "emo": [
+     4,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay",
+     "look_up",
+     "point"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "삼각형이 몇 개게? 세면서 기다렸다"
+   }
+  },
+  {
+   "id": "P103",
+   "name": "다은",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "불안"
+   ],
+   "purpose": "친구와 만남",
+   "S": {
+    "zone": "H1",
+    "first": "시끄럽고 다 비슷하다",
+    "emo": [
+     2,
+     3,
+     2,
+     1
+    ],
+    "acts": [
+     "meet",
+     "lost"
+    ],
+    "risk": "echo",
+    "sev": 1,
+    "quote": "어디서 만나기로 했지, 시끄럽고 다 비슷해"
+   },
+   "C": {
+    "zone": "H2",
+    "first": "빨간 지붕 테이블",
+    "emo": [
+     3,
+     2,
+     3,
+     1
+    ],
+    "acts": [
+     "meet",
+     "sit_under"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "빨간 지붕 아래 자리라 해서 바로 찾았다"
+   }
+  },
+  {
+   "id": "P035",
+   "name": "Aiko",
+   "age": 56,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "purpose": "그냥 지나감",
+   "S": {
+    "zone": "H1",
+    "first": "하얗고 비슷비슷한 홀",
+    "emo": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "acts": [
+     "pass",
+     "lost"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "Where is the bar? Everything looks the same."
+   },
+   "C": {
+    "zone": "H1",
+    "first": "천장에 주름 띠가 이어진다",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "pass",
+     "follow",
+     "look_up"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "Follow the line on the ceiling. Easy."
+   }
+  },
+  {
+   "id": "P060",
+   "name": "지호",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "purpose": "그냥 지나감",
+   "S": {
+    "zone": "H1",
+    "first": "천이 빛을 살짝 비춘다",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "pass",
+     "look_up"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "천이 살짝 비친다, 예쁘네"
+   },
+   "C": {
+    "zone": "H1",
+    "first": "볼록한 주름 띠가 입구에서 안쪽으로 이어진다",
+    "emo": [
+     4,
+     1,
+     5,
+     1
+    ],
+    "acts": [
+     "follow",
+     "look_up",
+     "photo",
+     "point"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "저거 접혀서 볼록한 거 봐. 들어오는 길을 위에서 알려 주네"
+   }
+  },
+  {
+   "id": "P104",
+   "name": "재석",
+   "age": 59,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "purpose": "쉬기",
+   "S": {
+    "zone": "H3",
+    "first": "밝고 탁 트였다",
+    "emo": [
+     4,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "밝고 탁 트였네"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "두꺼운 판이 소파 위로 내려와 있다",
+    "emo": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "acts": [
+     "sit_under",
+     "stay"
+    ],
+    "risk": "overhead",
+    "sev": 2,
+    "quote": "두껍고 큰 게 바로 위에 떠 있으니 계속 쳐다보게 된다. 자리를 옮길까"
+   }
+  },
+  {
+   "id": "P044",
+   "name": "은정",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "purpose": "쉬기",
+   "S": {
+    "zone": "H3",
+    "first": "천이 흔들린다",
+    "emo": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "sway",
+    "sev": 1,
+    "quote": "천이 흔들거려서 어지럽다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위로 크게 내려온 지붕",
+    "emo": [
+     3,
+     2,
+     4,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay",
+     "look_up"
+    ],
+    "risk": "overhead",
+    "sev": 2,
+    "quote": "곱긴 한데 저 큰 게 머리 위에 있으니 마음이 안 놓여"
+   }
+  },
+  {
+   "id": "P052",
+   "name": "도윤",
+   "age": 42,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "purpose": "쉬기",
+   "S": {
+    "zone": "H3",
+    "first": "한산하고 밝다",
+    "emo": [
+     4,
+     1,
+     1,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "sway",
+    "sev": 1,
+    "quote": "천 가장자리가 흔들리는 게 눈에 걸린다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위에 삼각형 명암이 가득하다",
+    "emo": [
+     3,
+     2,
+     2,
+     2
+    ],
+    "acts": [
+     "stay",
+     "avoid"
+    ],
+    "risk": "overstim",
+    "sev": 2,
+    "quote": "조용한 건 좋은데 위 삼각형 명암이 너무 많다. 창가로 옮겼다"
+   }
+  },
+  {
+   "id": "P062",
+   "name": "영숙",
+   "age": 64,
+   "group": "성인",
+   "needs": [
+    "보행 보조",
+    "감각 민감"
+   ],
+   "purpose": "짧은 미팅",
+   "S": {
+    "zone": "H2",
+    "first": "붐비고 소리가 울리는 카페",
+    "emo": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "acts": [
+     "sit_under",
+     "meet"
+    ],
+    "risk": "echo",
+    "sev": 2,
+    "quote": "사람 많을 때 소리가 너무 울려서 힘들다"
+   },
+   "C": {
+    "zone": "H2",
+    "first": "테이블 위 주름 판",
+    "emo": [
+     3,
+     2,
+     4,
+     2
+    ],
+    "acts": [
+     "sit_under",
+     "meet",
+     "look_up"
+    ],
+    "risk": "overstim",
+    "sev": 1,
+    "quote": "소리가 줄어서 살겠다. 위 무늬가 좀 바쁘긴 해"
+   }
+  },
+  {
+   "id": "P120",
+   "name": "혜진",
+   "age": 61,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "purpose": "통화",
+   "S": {
+    "zone": "H5",
+    "first": "밝은 창가",
+    "emo": [
+     3,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "밝아서 잘 보인다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위 지붕 아래",
+    "emo": [
+     3,
+     2,
+     3,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay"
+    ],
+    "risk": "dim",
+    "sev": 2,
+    "quote": "지붕 아래가 어두워서 탁자 모서리가 안 보여"
+   }
+  },
+  {
+   "id": "P143",
+   "name": "순자",
+   "age": 62,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "purpose": "아이 돌보기",
+   "S": {
+    "zone": "H3",
+    "first": "밝은 소파 자리",
+    "emo": [
+     4,
+     1,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "밝아서 아이가 잘 보인다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위 지붕 아래",
+    "emo": [
+     3,
+     2,
+     2,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay"
+    ],
+    "risk": "dim",
+    "sev": 2,
+    "quote": "지붕 밑이 어둑해서 아이 표정이 잘 안 보인다"
+   }
+  },
+  {
+   "id": "P111",
+   "name": "영호",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "난청"
+   ],
+   "purpose": "약속 기다림",
+   "S": {
+    "zone": "H3",
+    "first": "소리가 뭉개진다",
+    "emo": [
+     2,
+     2,
+     1,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "echo",
+    "sev": 2,
+    "quote": "옆 사람 말이 하나도 안 들려"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 위 지붕",
+    "emo": [
+     3,
+     1,
+     3,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "이제 좀 들리네"
+   }
+  },
+  {
+   "id": "P123",
+   "name": "은정",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "휠체어",
+    "보행 보조",
+    "난청"
+   ],
+   "purpose": "행사 참여",
+   "S": {
+    "zone": "H4",
+    "first": "마이크 소리가 울린다",
+    "emo": [
+     2,
+     2,
+     2,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "echo",
+    "sev": 2,
+    "quote": "마이크 소리가 울려서 하나도 못 알아듣겠다"
+   },
+   "C": {
+    "zone": "H4",
+    "first": "무대 위 지붕",
+    "emo": [
+     3,
+     1,
+     4,
+     1
+    ],
+    "acts": [
+     "stay",
+     "look_up"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "말이 조금 더 잘 들린다"
+   }
+  },
+  {
+   "id": "P007",
+   "name": "정희",
+   "age": 70,
+   "group": "노년",
+   "needs": [],
+   "purpose": "손주 돌보기",
+   "S": {
+    "zone": "H3",
+    "first": "밝고 넓은 홀",
+    "emo": [
+     3,
+     2,
+     3,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "애 보기엔 다 트여서 좋다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "초록 지붕 아래 소파가 아늑하다",
+    "emo": [
+     4,
+     1,
+     4,
+     1
+    ],
+    "acts": [
+     "sit_under",
+     "stay",
+     "look_up",
+     "point"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "저것 좀 봐라, 종이접기 같지? 손주한테 보여줘야겠다"
+   }
+  },
+  {
+   "id": "P086",
+   "name": "건우",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "불안"
+   ],
+   "purpose": "통화",
+   "S": {
+    "zone": "H5",
+    "first": "창가",
+    "emo": [
+     3,
+     2,
+     1,
+     1
+    ],
+    "acts": [
+     "stay"
+    ],
+    "risk": "none",
+    "sev": 0,
+    "quote": "그냥 괜찮다"
+   },
+   "C": {
+    "zone": "H3",
+    "first": "소파 쪽 큰 지붕 아래",
+    "emo": [
+     3,
+     2,
+     2,
+     2
+    ],
+    "acts": [
+     "sit_under",
+     "avoid"
+    ],
+    "risk": "overhead",
+    "sev": 1,
+    "quote": "조용해서 왔는데 머리 위가 묵직해서 금방 나왔다"
+   }
+  }
+ ],
+ "risk_list": [
+  {
+   "cond": "C",
+   "id": "P044",
+   "name": "은정",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 2,
+   "quote": "곱긴 한데 저 큰 게 머리 위에 있으니 마음이 안 놓여",
+   "first": "소파 위로 크게 내려온 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P052",
+   "name": "도윤",
+   "age": 42,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "overstim",
+   "sev": 2,
+   "quote": "조용한 건 좋은데 위 삼각형 명암이 너무 많다. 창가로 옮겼다",
+   "first": "소파 위에 삼각형 명암이 가득하다"
+  },
+  {
+   "cond": "C",
+   "id": "P091",
+   "name": "주원",
+   "age": 11,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 2,
+   "quote": "무대 위에서 의자 밟고 뛰면 닿겠다",
+   "first": "무대 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P104",
+   "name": "재석",
+   "age": 59,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 2,
+   "quote": "두껍고 큰 게 바로 위에 떠 있으니 계속 쳐다보게 된다. 자리를 옮길까",
+   "first": "두꺼운 판이 소파 위로 내려와 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P120",
+   "name": "혜진",
+   "age": 61,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H3",
+   "risk": "dim",
+   "sev": 2,
+   "quote": "지붕 아래가 어두워서 탁자 모서리가 안 보여",
+   "first": "소파 위 지붕 아래"
+  },
+  {
+   "cond": "C",
+   "id": "P134",
+   "name": "윤서",
+   "age": 18,
+   "group": "청소년",
+   "needs": [],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 2,
+   "quote": "무대에서 친구 목마 타고 손 뻗으니 거의 닿을 뻔",
+   "first": "무대 위 주름 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P143",
+   "name": "순자",
+   "age": 62,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H3",
+   "risk": "dim",
+   "sev": 2,
+   "quote": "지붕 밑이 어둑해서 아이 표정이 잘 안 보인다",
+   "first": "소파 위 지붕 아래"
+  },
+  {
+   "cond": "S",
+   "id": "P017",
+   "name": "도윤",
+   "age": 17,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "사람 소리가 울려서 머리가 아프다",
+   "first": "사람 소리가 사방에서 들린다"
+  },
+  {
+   "cond": "S",
+   "id": "P023",
+   "name": "경자",
+   "age": 79,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "마이크 소리가 울려서 말이 뭉개진다",
+   "first": "무대 앞, 사람이 많다"
+  },
+  {
+   "cond": "S",
+   "id": "P028",
+   "name": "정희",
+   "age": 45,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "울려서 상대가 계속 뭐라고 되묻는다",
+   "first": "창가, 사람 소리가 크다"
+  },
+  {
+   "cond": "S",
+   "id": "P061",
+   "name": "상철",
+   "age": 46,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "소리가 너무 울린다",
+   "first": "소리가 크게 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P062",
+   "name": "영숙",
+   "age": 64,
+   "group": "성인",
+   "needs": [
+    "보행 보조",
+    "감각 민감"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "사람 많을 때 소리가 너무 울려서 힘들다",
+   "first": "붐비고 소리가 울리는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P066",
+   "name": "도윤",
+   "age": 18,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "소리가 사방에서 와서 친구를 못 찾겠다",
+   "first": "소리가 사방에서 온다"
+  },
+  {
+   "cond": "S",
+   "id": "P072",
+   "name": "소율",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "(소리에 울음을 터뜨림)",
+   "first": "소리가 크다"
+  },
+  {
+   "cond": "S",
+   "id": "P076",
+   "name": "경자",
+   "age": 50,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "난청"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "보청기에 소리가 다 섞여 들어온다",
+   "first": "소리가 섞여 들린다"
+  },
+  {
+   "cond": "S",
+   "id": "P107",
+   "name": "도윤",
+   "age": 10,
+   "group": "초등생",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "(마이크 소리가 울려 귀를 막음)",
+   "first": "마이크 소리가 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P111",
+   "name": "영호",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "난청"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "옆 사람 말이 하나도 안 들려",
+   "first": "소리가 뭉개진다"
+  },
+  {
+   "cond": "S",
+   "id": "P123",
+   "name": "은정",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "휠체어",
+    "보행 보조",
+    "난청"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 2,
+   "quote": "마이크 소리가 울려서 하나도 못 알아듣겠다",
+   "first": "마이크 소리가 울린다"
+  },
+  {
+   "cond": "C",
+   "id": "P002",
+   "name": "수아",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H1",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "주름 따라 걷다 보니 바 쪽까지 왔네. 근데 자꾸 위를 보게 돼",
+   "first": "입구 위로 주름 띠가 길게 이어진다"
+  },
+  {
+   "cond": "C",
+   "id": "P004",
+   "name": "채원",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "점프하면 닿을 것 같아! …안 닿네",
+   "first": "머리 위에 커다란 접힌 종이 같은 게 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P008",
+   "name": "도윤",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "저거 떨어져? …안 떨어진대",
+   "first": "위에 큰 게 내려와 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P014",
+   "name": "서연",
+   "age": 42,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "아늑한데 화면 쪽이 조금 어둑하네",
+   "first": "자리 위가 덮여 아늑하다"
+  },
+  {
+   "cond": "C",
+   "id": "P015",
+   "name": "지유",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "지붕 밑이 좋아… 근데 무거워 보여",
+   "first": "소파 위에 지붕이 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P017",
+   "name": "도윤",
+   "age": 17,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H5",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "소리는 덜 울리는데 무대 쪽 주름 무늬는 오래 보기 힘들다",
+   "first": "창가 위에 띠, 소리가 덜 퍼진다"
+  },
+  {
+   "cond": "C",
+   "id": "P022",
+   "name": "지안",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "zone": "H3",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "소파 위에서 뛰면 닿아?",
+   "first": "소파 위에 커다란 초록 주름"
+  },
+  {
+   "cond": "C",
+   "id": "P028",
+   "name": "정희",
+   "age": 45,
+   "group": "성인",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "아까보단 낫지만 바 쪽은 아직 좀 울린다",
+   "first": "창가 위에 띠"
+  },
+  {
+   "cond": "C",
+   "id": "P031",
+   "name": "채원",
+   "age": 13,
+   "group": "청소년",
+   "needs": [],
+   "zone": "H1",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "점프! 아 안 닿네. 사진이나 찍자",
+   "first": "위에 볼록한 주름 띠"
+  },
+  {
+   "cond": "C",
+   "id": "P032",
+   "name": "윤서",
+   "age": 9,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "무대 위에서 점프하면 닿을 것 같아!",
+   "first": "무대 위에 주황 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P037",
+   "name": "채원",
+   "age": 8,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "안쪽은 포근한데 위에 뭐가 있으니까 좀 무서워",
+   "first": "소파 위에 큰 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P040",
+   "name": "영호",
+   "age": 88,
+   "group": "노년",
+   "needs": [],
+   "zone": "H1",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "저 위에 매단 거 튼튼한가",
+   "first": "위에 매단 것들이 있다"
+  },
+  {
+   "cond": "C",
+   "id": "P042",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "위에 삼각형 세다가 회의 흐름을 놓쳤다",
+   "first": "테이블 위 삼각형 무늬"
+  },
+  {
+   "cond": "C",
+   "id": "P047",
+   "name": "주원",
+   "age": 9,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "무대 위에서 손 뻗으면 닿을까",
+   "first": "무대 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P053",
+   "name": "영호",
+   "age": 67,
+   "group": "노년",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H4",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "소리는 잘 들리는데 무대 밑이 좀 어둡다",
+   "first": "무대 위 지붕 아래"
+  },
+  {
+   "cond": "C",
+   "id": "P056",
+   "name": "유준",
+   "age": 28,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "덮여서 조용한데 화면 밝기를 올렸다",
+   "first": "덮인 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P061",
+   "name": "상철",
+   "age": 46,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "덜 울리긴 하는데 바 쪽은 사람 많으면 아직 시끄럽다",
+   "first": "덜 울린다"
+  },
+  {
+   "cond": "C",
+   "id": "P062",
+   "name": "영숙",
+   "age": 64,
+   "group": "성인",
+   "needs": [
+    "보행 보조",
+    "감각 민감"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "소리가 줄어서 살겠다. 위 무늬가 좀 바쁘긴 해",
+   "first": "테이블 위 주름 판"
+  },
+  {
+   "cond": "C",
+   "id": "P065",
+   "name": "병철",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H1",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "위에 뭐가 많이 달렸다",
+   "first": "위에 뭐가 많이 달렸다"
+  },
+  {
+   "cond": "C",
+   "id": "P066",
+   "name": "도윤",
+   "age": 18,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "덜 시끄럽다. 무늬는 쳐다보면 계속 보게 돼서 일부러 안 본다",
+   "first": "덜 시끄러운 카페 자리"
+  },
+  {
+   "cond": "C",
+   "id": "P067",
+   "name": "지호",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "zone": "H1",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "위에 길 따라 점프!",
+   "first": "위에 긴 띠"
+  },
+  {
+   "cond": "C",
+   "id": "P072",
+   "name": "소율",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "(지붕 아래에서 조금 진정하고 위를 오래 쳐다봄)",
+   "first": "지붕 아래 소파"
+  },
+  {
+   "cond": "C",
+   "id": "P073",
+   "name": "혜진",
+   "age": 56,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "조용해서 좋은데 테이블이 약간 그늘진다",
+   "first": "덮인 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P074",
+   "name": "소율",
+   "age": 15,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H4",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "소리는 잘 들리는데 지붕 무늬만 쳐다봤다",
+   "first": "무대 위 주름 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P075",
+   "name": "윤서",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "안 흔들리고 조용하다. 위 무늬는 안 보면 된다",
+   "first": "흔들리지 않는 지붕 아래"
+  },
+  {
+   "cond": "C",
+   "id": "P078",
+   "name": "도윤",
+   "age": 25,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "책 위가 살짝 어둑하다",
+   "first": "덮인 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P086",
+   "name": "건우",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "휠체어",
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "조용해서 왔는데 머리 위가 묵직해서 금방 나왔다",
+   "first": "소파 쪽 큰 지붕 아래"
+  },
+  {
+   "cond": "C",
+   "id": "P087",
+   "name": "정희",
+   "age": 51,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "소리는 편한데 무늬가 많다",
+   "first": "소파 위 주름 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P092",
+   "name": "서연",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감",
+    "산만"
+   ],
+   "zone": "H3",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "(무늬를 한참 보다가 칭얼댐)",
+   "first": "소파 위 무늬 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P095",
+   "name": "예준",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "회의보다 천장 구경을 더 했다",
+   "first": "테이블 위 주름 판"
+  },
+  {
+   "cond": "C",
+   "id": "P099",
+   "name": "영숙",
+   "age": 83,
+   "group": "노년",
+   "needs": [],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "아늑한데 바로 위가 좀 내려와 있어 신경 쓰이네",
+   "first": "소파 위로 내려온 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P102",
+   "name": "소율",
+   "age": 12,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "무대에서 점프해서 지붕 치기 내기하자",
+   "first": "무대 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P107",
+   "name": "도윤",
+   "age": 10,
+   "group": "초등생",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H4",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "소리는 괜찮아. 무늬는 눈 감고 들었어",
+   "first": "무대 위 주름 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P109",
+   "name": "수아",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H3",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "(위를 보며 빙빙 돈다)",
+   "first": "소파 위 무늬 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P114",
+   "name": "순자",
+   "age": 85,
+   "group": "노년",
+   "needs": [],
+   "zone": "H3",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "지붕 아래는 아늑한데 좀 어두워서 애가 잘 안 보인다",
+   "first": "소파 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P122",
+   "name": "지호",
+   "age": 40,
+   "group": "성인",
+   "needs": [],
+   "zone": "H3",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "애가 소파 위에서 뛰면서 지붕 잡겠다고 한다. 안 닿는다",
+   "first": "소파 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P124",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "공부는 안 하고 삼각형만 셌다",
+   "first": "테이블 위 삼각형 무늬"
+  },
+  {
+   "cond": "C",
+   "id": "P127",
+   "name": "소율",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "무대 위 지붕이 내려올 것 같아",
+   "first": "무대 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P131",
+   "name": "예준",
+   "age": 8,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "저 큰 거 밑엔 가기 싫어",
+   "first": "소파 위 큰 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P136",
+   "name": "동수",
+   "age": 49,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "잘 들리긴 하는데 상대 얼굴이 그늘진다",
+   "first": "덮인 테이블"
+  },
+  {
+   "cond": "C",
+   "id": "P139",
+   "name": "정희",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "불안"
+   ],
+   "zone": "H1",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "주름 띠가 무거워 보여서 가장자리로 걸었다",
+   "first": "통로 위 주름 띠"
+  },
+  {
+   "cond": "C",
+   "id": "P142",
+   "name": "도윤",
+   "age": 20,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H4",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "멋있는데 저 위에 있는 게 진짜 안전한 건지 자꾸 궁금하다",
+   "first": "무대 위 주름 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P145",
+   "name": "주원",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "zone": "H3",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "닿을 거야! (안 닿음)",
+   "first": "소파 위 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P146",
+   "name": "하은",
+   "age": 4,
+   "group": "유아",
+   "needs": [],
+   "zone": "H3",
+   "risk": "overhead",
+   "sev": 1,
+   "quote": "엄마, 저거 무거워?",
+   "first": "소파 위 큰 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P147",
+   "name": "건우",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "overstim",
+   "sev": 1,
+   "quote": "얘기 중에 자꾸 위를 보게 된다",
+   "first": "테이블 위 주름 판"
+  },
+  {
+   "cond": "C",
+   "id": "P149",
+   "name": "민준",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "zone": "H4",
+   "risk": "reach",
+   "sev": 1,
+   "quote": "아빠 목마 타고 무대 위에서 만져 볼래!",
+   "first": "무대 위 주황 지붕"
+  },
+  {
+   "cond": "C",
+   "id": "P150",
+   "name": "채원",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "dim",
+   "sev": 1,
+   "quote": "아늑하고 조용한데 노트 위가 살짝 어둡다",
+   "first": "덮인 테이블"
+  },
+  {
+   "cond": "S",
+   "id": "P001",
+   "name": "경자",
+   "age": 63,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "사람이 많으니 말소리가 웅웅 울려서 우리끼리 얘기가 잘 안 들리네",
+   "first": "천장이 높고 밝은 카페, 위에 천이 떠 있다"
+  },
+  {
+   "cond": "S",
+   "id": "P002",
+   "name": "수아",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워서 친구 부르는 소리가 묻혀",
+   "first": "넓고 하얀 홀, 위에 천이 몇 장 떠 있다"
+  },
+  {
+   "cond": "S",
+   "id": "P005",
+   "name": "채원",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "통화하는데 내 목소리가 울려서 신경 쓰여",
+   "first": "창가 바, 밝고 트였다"
+  },
+  {
+   "cond": "S",
+   "id": "P012",
+   "name": "윤서",
+   "age": 37,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "사람 많으니까 상대 목소리가 잘 안 들려",
+   "first": "카페 자리, 천장이 높다"
+  },
+  {
+   "cond": "S",
+   "id": "P013",
+   "name": "지유",
+   "age": 3,
+   "group": "유아",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "(시끄러워서 엄마 손을 꼭 잡음)",
+   "first": "크고 시끄러운 방"
+  },
+  {
+   "cond": "S",
+   "id": "P015",
+   "name": "지유",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워 (귀를 막음)",
+   "first": "사람이 많고 시끄럽다"
+  },
+  {
+   "cond": "S",
+   "id": "P018",
+   "name": "서연",
+   "age": 20,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "옆 테이블 수다가 다 들린다",
+   "first": "옆 테이블과 소리가 섞이는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P024",
+   "name": "수아",
+   "age": 8,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "시끄럽고 넓다"
+  },
+  {
+   "cond": "S",
+   "id": "P025",
+   "name": "Arjun",
+   "age": 27,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "외국인"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "Loud in here when it's busy.",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P026",
+   "name": "도윤",
+   "age": 34,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "회의 소리가 다 섞인다",
+   "first": "천장 높은 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P030",
+   "name": "하은",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워, 밖에 나가서 받을까",
+   "first": "붐비는 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P032",
+   "name": "윤서",
+   "age": 9,
+   "group": "초등생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다!",
+   "first": "왁자지껄한 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P034",
+   "name": "상철",
+   "age": 74,
+   "group": "노년",
+   "needs": [
+    "난청"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "한산한데도 소리가 좀 웅웅거린다",
+   "first": "한산한 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P036",
+   "name": "병철",
+   "age": 51,
+   "group": "성인",
+   "needs": [],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워서 전화가 안 들려",
+   "first": "붐비는 창가"
+  },
+  {
+   "cond": "S",
+   "id": "P037",
+   "name": "채원",
+   "age": 8,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "사람 많고 시끄러워",
+   "first": "사람 많고 시끄럽다"
+  },
+  {
+   "cond": "S",
+   "id": "P038",
+   "name": "예준",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "발표가 잘 안 들린다",
+   "first": "무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P039",
+   "name": "영숙",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "붐비는 통로"
+  },
+  {
+   "cond": "S",
+   "id": "P043",
+   "name": "유준",
+   "age": 24,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울린다",
+   "first": "붐비는 창가"
+  },
+  {
+   "cond": "S",
+   "id": "P044",
+   "name": "은정",
+   "age": 84,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H3",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "천이 흔들거려서 어지럽다",
+   "first": "천이 흔들린다"
+  },
+  {
+   "cond": "S",
+   "id": "P045",
+   "name": "재석",
+   "age": 57,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "왁자지껄하네",
+   "first": "왁자지껄한 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P046",
+   "name": "민준",
+   "age": 24,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "팀원들 말소리가 안 들려",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P048",
+   "name": "재석",
+   "age": 73,
+   "group": "노년",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽구먼",
+   "first": "시끄러운 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P049",
+   "name": "Mateo",
+   "age": 58,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "Hard to hear my colleague.",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P050",
+   "name": "지안",
+   "age": 32,
+   "group": "성인",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "사람 소리가 계속 울린다",
+   "first": "소리가 울리는 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P052",
+   "name": "도윤",
+   "age": 42,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "천 가장자리가 흔들리는 게 눈에 걸린다",
+   "first": "한산하고 밝다"
+  },
+  {
+   "cond": "S",
+   "id": "P053",
+   "name": "영호",
+   "age": 67,
+   "group": "노년",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "목소리가 울려서 무슨 말인지",
+   "first": "무대 앞, 소리가 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P054",
+   "name": "지안",
+   "age": 41,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P056",
+   "name": "유준",
+   "age": 28,
+   "group": "성인",
+   "needs": [
+    "휠체어"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워서 이어폰 낀다",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P057",
+   "name": "다은",
+   "age": 24,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "공부하기엔 울린다",
+   "first": "창가 바"
+  },
+  {
+   "cond": "S",
+   "id": "P065",
+   "name": "병철",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H1",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "저 천은 왜 움직이나",
+   "first": "천이 움직인다"
+  },
+  {
+   "cond": "S",
+   "id": "P068",
+   "name": "하은",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러",
+   "first": "붐비는 창가"
+  },
+  {
+   "cond": "S",
+   "id": "P070",
+   "name": "순자",
+   "age": 68,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "북적북적 울려",
+   "first": "북적이는 통로"
+  },
+  {
+   "cond": "S",
+   "id": "P071",
+   "name": "지호",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워",
+   "first": "무대 앞, 시끄럽다"
+  },
+  {
+   "cond": "S",
+   "id": "P073",
+   "name": "혜진",
+   "age": 56,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "시끄러운 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P074",
+   "name": "소율",
+   "age": 15,
+   "group": "청소년",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "발표가 잘 안 들려서 폰만 봤다",
+   "first": "무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P075",
+   "name": "윤서",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H2",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "위에 천 흔들리는 게 거슬린다",
+   "first": "천이 흔들리는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P081",
+   "name": "정희",
+   "age": 56,
+   "group": "성인",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "말소리가 울린다",
+   "first": "무대 앞, 붐빈다"
+  },
+  {
+   "cond": "S",
+   "id": "P082",
+   "name": "Mateo",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "Echo makes Korean even harder.",
+   "first": "무대 앞, 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P083",
+   "name": "순자",
+   "age": 88,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워서 얘기를 못 하겠네",
+   "first": "시끄러운 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P084",
+   "name": "병철",
+   "age": 82,
+   "group": "노년",
+   "needs": [
+    "난청"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "웅웅거린다",
+   "first": "웅웅거리는 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P087",
+   "name": "정희",
+   "age": 51,
+   "group": "성인",
+   "needs": [
+    "감각 민감"
+   ],
+   "zone": "H3",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "천이 움직여서 자꾸 눈이 간다",
+   "first": "천이 움직인다"
+  },
+  {
+   "cond": "S",
+   "id": "P088",
+   "name": "은정",
+   "age": 85,
+   "group": "노년",
+   "needs": [
+    "보행 보조"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워",
+   "first": "시끄러운 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P089",
+   "name": "윤서",
+   "age": 15,
+   "group": "청소년",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "잘 안 들려",
+   "first": "무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P092",
+   "name": "서연",
+   "age": 3,
+   "group": "유아",
+   "needs": [
+    "감각 민감",
+    "산만"
+   ],
+   "zone": "H3",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "(흔들리는 천을 계속 봄)",
+   "first": "흔들리는 천"
+  },
+  {
+   "cond": "S",
+   "id": "P097",
+   "name": "상철",
+   "age": 60,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "우리끼리 얘기가 안 들린다",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P098",
+   "name": "Omar",
+   "age": 86,
+   "group": "노년",
+   "needs": [
+    "외국인"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "Too much echo.",
+   "first": "무대 앞, 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P100",
+   "name": "서연",
+   "age": 16,
+   "group": "청소년",
+   "needs": [
+    "휠체어"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P103",
+   "name": "다은",
+   "age": 14,
+   "group": "청소년",
+   "needs": [
+    "불안"
+   ],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "어디서 만나기로 했지, 시끄럽고 다 비슷해",
+   "first": "시끄럽고 다 비슷하다"
+  },
+  {
+   "cond": "S",
+   "id": "P106",
+   "name": "혜진",
+   "age": 60,
+   "group": "성인",
+   "needs": [],
+   "zone": "H5",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울려",
+   "first": "붐비는 창가"
+  },
+  {
+   "cond": "S",
+   "id": "P108",
+   "name": "예준",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러운 로비네",
+   "first": "시끄러운 로비"
+  },
+  {
+   "cond": "S",
+   "id": "P109",
+   "name": "수아",
+   "age": 5,
+   "group": "유아",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H3",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "천 흔들려",
+   "first": "천이 흔들린다"
+  },
+  {
+   "cond": "S",
+   "id": "P112",
+   "name": "도윤",
+   "age": 33,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "시끄러운 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P113",
+   "name": "Omar",
+   "age": 32,
+   "group": "성인",
+   "needs": [
+    "외국인"
+   ],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "So loud.",
+   "first": "시끄러운 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P116",
+   "name": "재석",
+   "age": 48,
+   "group": "성인",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "왁자지껄하네",
+   "first": "왁자지껄한 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P118",
+   "name": "시우",
+   "age": 17,
+   "group": "청소년",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽",
+   "first": "시끄러운 입구"
+  },
+  {
+   "cond": "S",
+   "id": "P122",
+   "name": "지호",
+   "age": 40,
+   "group": "성인",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "시끄러운 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P124",
+   "name": "예준",
+   "age": 22,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러",
+   "first": "시끄러운 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P125",
+   "name": "다은",
+   "age": 19,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "팀원 목소리가 안 들림",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P126",
+   "name": "건우",
+   "age": 22,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울린다",
+   "first": "울리는 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P127",
+   "name": "소율",
+   "age": 7,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워",
+   "first": "시끄러운 무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P128",
+   "name": "동수",
+   "age": 47,
+   "group": "성인",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽다",
+   "first": "시끄러운 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P132",
+   "name": "미경",
+   "age": 80,
+   "group": "노년",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "북적이네",
+   "first": "북적이는 통로"
+  },
+  {
+   "cond": "S",
+   "id": "P133",
+   "name": "예준",
+   "age": 10,
+   "group": "초등생",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "잘 안 들려",
+   "first": "무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P134",
+   "name": "윤서",
+   "age": 18,
+   "group": "청소년",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울림이 심하다",
+   "first": "무대 앞, 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P135",
+   "name": "예준",
+   "age": 19,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러",
+   "first": "시끄러운 홀"
+  },
+  {
+   "cond": "S",
+   "id": "P136",
+   "name": "동수",
+   "age": 49,
+   "group": "성인",
+   "needs": [
+    "저시력"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "잘 안 들린다",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P137",
+   "name": "현우",
+   "age": 30,
+   "group": "성인",
+   "needs": [
+    "유모차",
+    "저시력"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "애가 소리에 놀란다",
+   "first": "무대 앞, 시끄럽다"
+  },
+  {
+   "cond": "S",
+   "id": "P138",
+   "name": "순자",
+   "age": 66,
+   "group": "노년",
+   "needs": [
+    "난청"
+   ],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울려서 말이 뭉개진다",
+   "first": "울리는 무대 앞"
+  },
+  {
+   "cond": "S",
+   "id": "P139",
+   "name": "정희",
+   "age": 80,
+   "group": "노년",
+   "needs": [
+    "보행 보조",
+    "불안"
+   ],
+   "zone": "H1",
+   "risk": "sway",
+   "sev": 1,
+   "quote": "천 흔들리는 게 어지럽다",
+   "first": "천이 흔들린다"
+  },
+  {
+   "cond": "S",
+   "id": "P141",
+   "name": "동수",
+   "age": 87,
+   "group": "노년",
+   "needs": [],
+   "zone": "H1",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄럽구먼",
+   "first": "시끄러운 통로"
+  },
+  {
+   "cond": "S",
+   "id": "P145",
+   "name": "주원",
+   "age": 5,
+   "group": "유아",
+   "needs": [],
+   "zone": "H3",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러",
+   "first": "시끄러운 소파 자리"
+  },
+  {
+   "cond": "S",
+   "id": "P147",
+   "name": "건우",
+   "age": 21,
+   "group": "대학생",
+   "needs": [
+    "산만"
+   ],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "안 들려",
+   "first": "붐비는 카페"
+  },
+  {
+   "cond": "S",
+   "id": "P148",
+   "name": "영호",
+   "age": 74,
+   "group": "노년",
+   "needs": [],
+   "zone": "H4",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "울려",
+   "first": "무대 앞, 울린다"
+  },
+  {
+   "cond": "S",
+   "id": "P150",
+   "name": "채원",
+   "age": 23,
+   "group": "대학생",
+   "needs": [],
+   "zone": "H2",
+   "risk": "echo",
+   "sev": 1,
+   "quote": "시끄러워",
+   "first": "붐비는 카페"
+  }
+ ]
+}

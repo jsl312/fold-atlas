@@ -1,0 +1,69 @@
+{
+  "schema": "fold-atlas-element/1",
+  "pattern": "yoshimura",
+  "id": "partition",
+  "name": "곡면 파티션",
+  "tag": "세움",
+  "pose": "wall",
+  "fold": 78,
+  "params": {"n": 8, "m": 6, "a": 1.0, "alpha_deg": 35, "arch_max_deg": 180},
+  "level": "full",
+  "params_file": "yoshimura_partition.json",
+  "design_doc": "02_research/곡면파티션_설계.md",
+  "lead": "판을 세우면 스스로 서는 곡면 벽. 오목한 쪽이 모이는 자리가 된다. 실내용.",
+  "chips": [
+    ["6.17 × 2.09", "m", "가로 × 높이"],
+    ["12", "mm", "PET 펠트 판 두께"],
+    ["15.3", "°", "대각선 주름의 접힘각"],
+    ["2.8", "mm", "홈 폭"],
+    ["4", "조각", "각 2.0 × 2.1 m, 같은 크기"],
+    ["10 / 40", "kg", "조각 하나 / 전체"],
+    ["143", "N", "이 힘으로 밀면 넘어감"]
+  ],
+  "materials": [
+    {"img": "renders/mat_felt.jpg", "part": "판과 힌지", "name": "PET 펠트 12 mm", "note": "약 2.4 kg/m². 소리를 흡수한다. 힌지는 홈 아래에 남긴 같은 펠트 1.5 mm"},
+    {"img": "renders/mat_steel.jpg", "part": "바닥 띠", "name": "강철 U자 띠, 검정 분체도장", "note": "폭 60 mm. 판을 끼워 자세를 잡고, 무게로 넘어짐을 막는다"},
+    {"img": "renders/mat_aluminium.jpg", "part": "덮개 띠", "name": "알루미늄 U자 띠", "note": "폭 24 mm. 윗 가장자리의 접힘각을 잡는다. 가볍다"},
+    {"img": "renders/mat_magnet.jpg", "part": "이음 (겉에서 안 보임)", "name": "네오디뮴 자석과 알루미늄 날개판", "note": "판 두께 안에 심는다. 자석 지름 8 mm, 날개판 두께 2 mm. 자석이 당겨 붙이고 날개판이 꺾임을 막는다"}
+  ],
+  "materials_caption": "견본 이미지는 Blender로 만든 것이며 실물 사진이 아니다.",
+  "structure": {
+    "caption": "홈 하나가 힌지와 멈춤을 겸한다",
+    "diagrams": ["yoshimura_groove_section", "yoshimura_four_pieces"],
+    "notes": [
+      ["작동", "대각선 주름을 15.3°로 접으면 전체가 잠긴다. 수평 주름은 저절로 12.5°로 따라온다 (시뮬레이터로 확인)"],
+      ["멈춤", "홈이 닫히면 더 접히지 않는다. 홈 폭은 산접기 2.8 mm, 골접기 2.3 mm"],
+      ["고정", "아래에 바닥 띠, 위에 덮개 띠를 끼워 자세를 붙잡는다"],
+      ["이음", "수직선으로 나눈 네 조각을 판 두께 안의 날개판과 자석으로 맞댄다"]
+    ]
+  },
+  "performance": [
+    ["무게", "약 40 kg (펠트 2.4 kg/m² 가정)"],
+    ["넘어뜨리는 힘", "윗 가장자리에서 약 143 N. 바닥 띠에 20 kg을 더하면 약 214 N"],
+    ["보관", "네 조각을 펼쳐 겹치면 2.0 × 2.1 × 0.05 m. 설치했을 때 외곽 부피의 약 0.7%"],
+    ["쓰는 접힘 구간", "아치 각도 100~180°. 깊게 감을수록 잘 선다"]
+  ],
+  "checks": ["2.1 m 높이에서의 처짐", "힌지 수명", "홈을 판 뒤의 방염", "자석 이음의 붙는 힘"],
+  "renders": [
+    ["renders/partition_hero.jpg", "오목한 쪽에서 본 모습. 사람 키 1.7 m"],
+    ["renders/partition_top.jpg", "위에서 본 모습. 가로 6.17 m, 깊이 2.17 m"],
+    ["renders/partition_detail.jpg", "가장자리의 판 두께 12 mm와 바닥 띠"],
+    ["renders/partition_pieces.jpg", "같은 크기의 네 조각으로 벌린 모습"],
+    ["renders/partition_joint.jpg", "이음을 벌린 모습. 가장자리 안의 날개판과 자석"]
+  ],
+  "bim": {
+    "title": "Revit 패밀리",
+    "caption": "같은 파라미터 파일로 일반 모델 패밀리를 만든다",
+    "steps": [
+      "아래의 <b>파라미터 저장</b>을 누르면 <b>yoshimura_partition.json</b> 파일로 저장된다",
+      "Revit의 FoldAtlas 탭에서 <b>Partition Family</b>를 누르고 그 파일을 고른다",
+      "패밀리 <b>FoldAtlas Partition 01</b>이 만들어져 놓인다. .rfa 파일도 함께 저장된다"
+    ],
+    "params": [
+      ["바로 바뀜", "Thickness, Panel/Shoe/Cap Material, Show Floor Shoe, Show Top Cap"],
+      ["Update Family로 바뀜", "Arch Angle, Modules, Rows, Module Width, Panel Base Angle, Pieces"],
+      ["계산값", "Span, Height, Plan Depth"]
+    ],
+    "note": "Revit 2027에서 두 버튼 모두 동작을 확인했다. 아치 각도 180°로 다시 만든 패밀리의 스팬이 웹의 값과 같았다 (5.1258 m)."
+  }
+}

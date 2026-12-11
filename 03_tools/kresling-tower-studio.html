@@ -1,0 +1,346 @@
+<title>Kresling Tower Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: same drafting-table tool as Yoshimura Vault Studio. Controls on the left rail; two states, strain curve and crease pattern on the right. */
+:root{
+  --bg:#edf1f4; --panel:#f9fbfc; --fg:#15202b; --muted:#5a6978; --line:#cbd4dc;
+  --accent:#0c6b6b; --mountain:#cf2e25; --valley:#1d5bd1; --shade-hi:#f4f7f9; --shade-lo:#8fa0af;
+  --display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --mountain:#ff6f62; --valley:#73a6ff; --shade-hi:#3a4a58; --shade-lo:#131b23; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --mountain:#ff6f62; --valley:#73a6ff; --shade-hi:#3a4a58; --shade-lo:#131b23; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.55;
+  padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-weight:600;font-size:26px;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label{font-weight:500}
+.ctl output{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.ctl small{color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure.wide{grid-column:1 / -1}
+figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+figcaption b{font-family:var(--display);font-weight:500;font-size:13px;color:var(--fg);letter-spacing:.04em;text-transform:uppercase}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg text.ink{fill:var(--fg)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:0}
+.stat{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat dt{font-size:12px;color:var(--muted)}
+.stat dd{margin:2px 0 0;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+.verdict{grid-column:1 / -1;margin:0;max-width:70ch}
+.export{grid-column:1 / -1;display:flex;flex-direction:column;gap:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:500;cursor:pointer;border-radius:4px;padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--bg)}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#msg{color:var(--muted);font-size:13px}
+ol.how{margin:0;padding-left:20px;color:var(--muted);max-width:70ch}
+ol.how b{color:var(--fg);font-weight:500}
+textarea{width:100%;height:120px;font-family:var(--mono);font-size:11px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:8px}
+details{font-size:12px;color:var(--muted)}
+details table{border-collapse:collapse;margin-top:6px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+details th,details td{padding:2px 12px 2px 0;text-align:right;font-weight:400}
+details th{color:var(--fg)}
+@media (max-width:820px){ .main{grid-template-columns:minmax(0,1fr)} .views{grid-template-columns:minmax(0,1fr)} }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Kresling Tower Studio</h1>
+    <p>납작하게 접혀 있다가 비틀며 서는 타워를 설계합니다. 접힌 상태와 선 상태 두 곳에서만 패널이 편안하고, 그 사이에서는 패널이 늘어나야 해서 한번 서면 스스로 버팁니다.</p>
+  </header>
+
+  <div class="main">
+    <div class="rail">
+      <div class="ctl">
+        <div class="row"><label for="n">다각형 변 수</label><output id="o-n"></output></div>
+        <input type="range" id="n" min="4" max="10" step="1" value="6">
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="R">반지름</label><output id="o-R"></output></div>
+        <input type="range" id="R" min="0.5" max="2" step="0.1" value="1">
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="layers">층 수</label><output id="o-layers"></output></div>
+        <input type="range" id="layers" min="1" max="5" step="1" value="3">
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="phi1">선 상태의 비틀림</label><output id="o-phi1"></output></div>
+        <input type="range" id="phi1" min="5" max="40" step="1" value="20">
+        <small>작을수록 곧게 서고 한 층이 높아짐</small>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="h0">접힌 한 층 높이</label><output id="o-h0"></output></div>
+        <input type="range" id="h0" min="0.05" max="0.6" step="0.05" value="0.25">
+        <small>패널 두께와 힌지가 들어갈 여유</small>
+      </div>
+    </div>
+
+    <div class="views">
+      <figure class="wide">
+        <figcaption><b>두 안정 상태</b><span>왼쪽 접힘, 오른쪽 펼침. 사람 키 1.7 m</span></figcaption>
+        <svg id="axon" viewBox="0 0 720 400" role="img" aria-label="접힌 타워와 선 타워"></svg>
+      </figure>
+      <figure>
+        <figcaption><b>전환 중 패널 변형률</b><span>한 층 높이에 따른 최대 모서리 변형률</span></figcaption>
+        <svg id="chart" viewBox="0 0 420 260" role="img" aria-label="한 층 높이에 따른 변형률 곡선"></svg>
+        <details><summary>표로 보기</summary><table id="tbl"></table></details>
+      </figure>
+      <figure>
+        <figcaption><b>전개도</b>
+          <span class="legend"><span><i style="border-color:var(--mountain)"></i>산접기</span><span><i style="border-color:var(--valley)"></i>골접기</span><span><i style="border-color:var(--fg)"></i>외곽</span></span>
+        </figcaption>
+        <svg id="pattern" viewBox="0 0 420 260" role="img" aria-label="띠 모양 전개도"></svg>
+      </figure>
+
+      <dl class="stats" id="stats"></dl>
+      <p class="verdict" id="verdict"></p>
+
+      <div class="export">
+        <div class="btns">
+          <button id="save-fold" hidden>시뮬레이터용 파일 저장</button>
+          <button id="save-svg" class="ghost" hidden>전개도 SVG 저장</button>
+          <button id="copy" class="ghost">시뮬레이터용 코드 복사</button>
+          <span id="msg" role="status"></span>
+        </div>
+        <textarea id="code" readonly hidden aria-label="FOLD 코드"></textarea>
+        <ol class="how">
+          <li>시뮬레이터용 파일은 선 상태의 입체 형상입니다. 저장한 뒤 확장자를 <b>.fold</b>로 바꿔 origamisimulator.org의 File → Import로 엽니다.</li>
+          <li><b>Fold Percent</b>를 올리면 타워가 접힙니다. 100%에서 접힌 상태에 도달합니다.</li>
+          <li>전개도 SVG는 종이 모형용입니다. 띠를 접은 뒤 양 끝을 붙여 통으로 만듭니다.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- geometry core (pure) ---------- */
+function sub(u,v){return [u[0]-v[0],u[1]-v[1],u[2]-v[2]]}
+function cross(u,v){return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]}
+function dot(u,v){return u[0]*v[0]+u[1]*v[1]+u[2]*v[2]}
+// Two rigid states of one layer share panel sides a,b,c. phi0 + phi1 = pi - 2pi/n.
+function kdesign(n,R,phi1,h0){
+  const phi0=Math.PI-2*Math.PI/n-phi1;
+  const b2=h0*h0+4*R*R*Math.sin(phi0/2)**2;
+  const h1=Math.sqrt(b2-4*R*R*Math.sin(phi1/2)**2);
+  return {n,R,a:2*R*Math.sin(Math.PI/n),b:Math.sqrt(b2),c:Math.sqrt(h1*h1+4*R*R*Math.sin(phi1/2+Math.PI/n)**2),phi0,phi1,h0,h1};
+}
+// Least-strain path between the two states.
+function kpath(d,steps){
+  const out=[];
+  for(let s=0;s<=steps;s++){
+    const h=d.h0+(d.h1-d.h0)*s/steps; let best=null;
+    for(let k=0;k<=600;k++){
+      const ph=d.phi1+(d.phi0-d.phi1)*k/600;
+      const lb=Math.sqrt(h*h+4*d.R*d.R*Math.sin(ph/2)**2), lc=Math.sqrt(h*h+4*d.R*d.R*Math.sin(ph/2+Math.PI/d.n)**2);
+      const eb=(lb-d.b)/d.b, ec=(lc-d.c)/d.c, E=eb*eb+ec*ec;
+      if(!best||E<best.E) best={E,h,ph,strain:Math.max(Math.abs(eb),Math.abs(ec))*100};
+    }
+    out.push(best);
+  }
+  out[0].strain=0; out[steps].strain=0;
+  return out;
+}
+function kres(n,R,h,phi,layers){
+  const V=[],F=[]; const id=(l,i)=>l*n+((i%n)+n)%n;
+  for(let l=0;l<=layers;l++) for(let i=0;i<n;i++){const a=2*Math.PI*i/n+l*phi; V.push([R*Math.cos(a),l*h,R*Math.sin(a)]);}
+  for(let l=0;l<layers;l++) for(let i=0;i<n;i++){F.push([id(l,i),id(l,i+1),id(l+1,i+1)]); F.push([id(l,i),id(l+1,i+1),id(l+1,i)]);}
+  const nrm=f=>cross(sub(V[f[1]],V[f[0]]),sub(V[f[2]],V[f[0]]));
+  for(const f of F){const cx=(V[f[0]][0]+V[f[1]][0]+V[f[2]][0])/3, cz=(V[f[0]][2]+V[f[1]][2]+V[f[2]][2])/3; const nn=nrm(f); if(nn[0]*cx+nn[2]*cz<0){const t=f[1];f[1]=f[2];f[2]=t;}}
+  const em=new Map();
+  F.forEach((f,fi)=>{for(let k=0;k<3;k++){const p=f[k],q=f[(k+1)%3],key=Math.min(p,q)+'_'+Math.max(p,q); if(!em.has(key))em.set(key,[]); em.get(key).push({fi,p,q});}});
+  const E=[],A=[],FA=[];
+  for(const [key,arr] of em){
+    const pq=key.split('_').map(Number); E.push(pq);
+    if(arr.length===1){A.push('B');FA.push(null);continue;}
+    const n1=nrm(F[arr[0].fi]), n2=nrm(F[arr[1].fi]);
+    const c=dot(n1,n2)/Math.sqrt(dot(n1,n1)*dot(n2,n2)), ang=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;
+    const convex=dot(cross(n1,n2),sub(V[arr[0].q],V[arr[0].p]))>0;
+    A.push(convex?'M':'V'); FA.push(convex?-ang:ang);
+  }
+  return {V,F,E,A,FA,id};
+}
+function toFOLD(d,layers){
+  const s1=kres(d.n,d.R,d.h1,d.phi1,layers), s0=kres(d.n,d.R,d.h0,d.phi0,layers);
+  return JSON.stringify({file_spec:1,file_creator:'Kresling Tower Studio',frame_attributes:['3D'],
+    vertices_coords:s1.V.map(v=>v.map(x=>+x.toFixed(5))),faces_vertices:s1.F,edges_vertices:s1.E,
+    edges_assignment:s0.A.map((x,i)=>s1.A[i]==='B'?'B':x),
+    edges_foldAngle:s0.FA.map(x=>x==null?null:+x.toFixed(3))});
+}
+function flatLines(d,layers){
+  const n=d.n,a=d.a, u=(d.c*d.c-d.b*d.b-a*a)/(2*a), v=Math.sqrt(d.b*d.b-u*u);
+  const s1=kres(n,d.R,d.h1,d.phi1,layers);
+  const fam=(p,q)=>{const i=s1.E.findIndex(e=>(e[0]===Math.min(p,q)&&e[1]===Math.max(p,q)));return i<0?'M':s1.A[i]};
+  const tb=fam(s1.id(0,0),s1.id(1,0)), tc=fam(s1.id(0,0),s1.id(1,1)), tr=layers>1?fam(s1.id(1,0),s1.id(1,1)):'M';
+  const P=(l,i)=>[i*a+l*u,l*v], lines=[];
+  for(let l=0;l<=layers;l++) for(let i=0;i<n;i++) lines.push({p:P(l,i),q:P(l,i+1),t:(l===0||l===layers)?'B':tr});
+  for(let l=0;l<layers;l++){
+    for(let i=0;i<=n;i++) lines.push({p:P(l,i),q:P(l+1,i),t:(i===0||i===n)?'B':tb});
+    for(let i=0;i<n;i++) lines.push({p:P(l,i),q:P(l+1,i+1),t:tc});
+  }
+  return lines;
+}
+function toSVG(lines){
+  let x0=1e9,x1=-1e9,y1=-1e9; for(const l of lines) for(const p of [l.p,l.q]){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}
+  const k=1000/20, f=v=>(v*k).toFixed(3), col={M:'#ff0000',V:'#0000ff',B:'#000000'}, w=(x1-x0), sw=(y1*k/300).toFixed(3);
+  let out='<?xml version="1.0" encoding="utf-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+f(w)+'mm" height="'+f(y1)+'mm" viewBox="0 0 '+f(w)+' '+f(y1)+'">\n';
+  for(const l of lines) out+='<line x1="'+f(l.p[0]-x0)+'" y1="'+f(l.p[1])+'" x2="'+f(l.q[0]-x0)+'" y2="'+f(l.q[1])+'" stroke="'+col[l.t]+'" stroke-width="'+sw+'" fill="none"/>\n';
+  return out+'</svg>\n';
+}
+
+/* ---------- drawing ---------- */
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function fit(pts,w,h,pad){
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  const sc=Math.min((w-2*pad)/Math.max(x1-x0,1e-6),(h-2*pad)/Math.max(y1-y0,1e-6));
+  const ox=(w-(x1-x0)*sc)/2-x0*sc, oy=(h-(y1-y0)*sc)/2-y0*sc;
+  return p=>[p[0]*sc+ox,p[1]*sc+oy];
+}
+const cls={M:'var(--mountain)',V:'var(--valley)',B:'var(--fg)'};
+
+function drawAxon(d,layers){
+  const svg=$('axon'); svg.replaceChildren();
+  const cz=0.35, cv=0.3, pr=P=>[P[0]+cz*P[2], -P[1]-cv*P[2]];
+  const off=d.R+1.1, fs=[];
+  [[kres(d.n,d.R,d.h0,d.phi0,layers),-off],[kres(d.n,d.R,d.h1,d.phi1,layers),off]].forEach(([s,dx])=>{
+    for(const f of s.F){
+      const P=f.map(i=>[s.V[i][0]+dx,s.V[i][1],s.V[i][2]]);
+      const cen=[0,1,2].map(k=>(P[0][k]+P[1][k]+P[2][k])/3);
+      const nn=cross(sub(P[1],P[0]),sub(P[2],P[0])), len=Math.sqrt(dot(nn,nn))||1;
+      fs.push({P,depth:-cz*cen[0]-cv*cen[1]+cen[2],lit:Math.abs(dot(nn,[0.5,0.45,-0.74]))/len});
+    }
+  });
+  fs.sort((u,v)=>v.depth-u.depth);
+  const all=[]; fs.forEach(f=>f.P.forEach(P=>all.push(pr(P))));
+  const gx=off+d.R+0.5, ground=[[-gx,0,-d.R-0.4],[gx,0,-d.R-0.4],[gx,0,d.R+0.4],[-gx,0,d.R+0.4]].map(pr);
+  const T=fit(all.concat(ground,[[0,-1.8]]),720,400,18);
+  svg.append(el('polygon',{points:ground.map(p=>T(p).join(',')).join(' '),fill:'none',stroke:'var(--line)','stroke-dasharray':'4 4'}));
+  for(const f of fs){
+    const poly=el('polygon',{points:f.P.map(P=>T(pr(P)).join(',')).join(' '),stroke:'var(--fg)','stroke-width':0.7,'stroke-linejoin':'round'});
+    poly.style.fill='color-mix(in srgb, var(--shade-hi) '+Math.round(20+f.lit*80)+'%, var(--shade-lo))';
+    svg.append(poly);
+  }
+  const seg=(x1,y1,x2,y2)=>{const u=T(pr([x1,y1,0])),v=T(pr([x2,y2,0]));svg.append(el('line',{x1:u[0],y1:u[1],x2:v[0],y2:v[1],stroke:'var(--fg)','stroke-width':1.5,'stroke-linecap':'round'}))};
+  seg(-0.14,0,0,0.86);seg(0.14,0,0,0.86);seg(0,0.86,0,1.42);seg(-0.24,1.02,0,1.36);seg(0.24,1.02,0,1.36);
+  const hc=T(pr([0,1.58,0])), hr=Math.abs(T([0.12,0])[0]-T([0,0])[0]);
+  svg.append(el('circle',{cx:hc[0],cy:hc[1],r:hr,fill:'var(--fg)'}));
+}
+
+let chartState=null;
+function drawChart(d,path){
+  const svg=$('chart'); svg.replaceChildren();
+  const m={l:44,r:16,t:22,b:34}, w=420-m.l-m.r, h=260-m.t-m.b;
+  const peak=path.reduce((a,p)=>p.strain>a.strain?p:a,path[0]);
+  const ymax=Math.max(1,Math.ceil(peak.strain*1.15));
+  const X=v=>m.l+(v-d.h0)/(d.h1-d.h0)*w, Y=v=>m.t+h-(v/ymax)*h;
+  const ticks=ymax<=4?ymax:4;
+  for(let i=0;i<=ticks;i++){const v=ymax*i/ticks,y=Y(v);
+    svg.append(el('line',{x1:m.l,y1:y,x2:m.l+w,y2:y,stroke:'var(--line)','stroke-width':i===0?1:0.6}));
+    svg.append(el('text',{x:m.l-6,y:y+4,'text-anchor':'end'},(Math.round(v*10)/10)+'%'));}
+  const pts=path.map(p=>X(p.h).toFixed(1)+','+Y(p.strain).toFixed(1)).join(' ');
+  const area=el('polygon',{points:X(d.h0)+','+Y(0)+' '+pts+' '+X(d.h1)+','+Y(0),stroke:'none'}); area.style.fill='color-mix(in srgb, var(--accent) 12%, transparent)'; svg.append(area);
+  svg.append(el('polyline',{points:pts,fill:'none',stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  [[d.h0,'접힘','start'],[d.h1,'펼침','end']].forEach(([v,t,anc])=>{
+    svg.append(el('circle',{cx:X(v),cy:Y(0),r:4.5,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':2}));
+    svg.append(el('text',{x:X(v),y:m.t+h+16,'text-anchor':anc,class:'ink'},t+' '+v.toFixed(2)+' m'));});
+  svg.append(el('text',{x:X(peak.h),y:Y(peak.strain)-8,'text-anchor':'middle',class:'ink'},'최대 '+peak.strain.toFixed(1)+'%'));
+  svg.append(el('text',{x:m.l+w/2,y:256,'text-anchor':'middle'},'한 층 높이'));
+  const cross_=el('line',{y1:m.t,y2:m.t+h,stroke:'var(--muted)','stroke-width':0.8,visibility:'hidden'});
+  const dotm=el('circle',{r:4.5,fill:'var(--accent)',stroke:'var(--panel)','stroke-width':2,visibility:'hidden'});
+  const tip=el('text',{x:m.l+4,y:14,class:'ink'},'');
+  const hit=el('rect',{x:m.l,y:m.t,width:w,height:h,fill:'transparent'});
+  svg.append(cross_,dotm,tip,hit);
+  const move=ev=>{const r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*420;
+    const i=Math.max(0,Math.min(path.length-1,Math.round((px-m.l)/w*(path.length-1)))), p=path[i];
+    cross_.setAttribute('x1',X(p.h));cross_.setAttribute('x2',X(p.h));cross_.setAttribute('visibility','visible');
+    dotm.setAttribute('cx',X(p.h));dotm.setAttribute('cy',Y(p.strain));dotm.setAttribute('visibility','visible');
+    tip.textContent='높이 '+p.h.toFixed(2)+' m · 변형률 '+p.strain.toFixed(2)+'% · 비틀림 '+(p.ph*180/Math.PI).toFixed(0)+'°';};
+  hit.addEventListener('pointermove',move); hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{cross_.setAttribute('visibility','hidden');dotm.setAttribute('visibility','hidden');tip.textContent='';});
+  const tbl=$('tbl'); tbl.replaceChildren();
+  const head=document.createElement('tr'); ['한 층 높이 (m)','비틀림 (°)','변형률 (%)'].forEach(t=>{const th=document.createElement('th');th.textContent=t;head.append(th)}); tbl.append(head);
+  for(let i=0;i<path.length;i+=Math.round((path.length-1)/8)){const p=path[i],tr=document.createElement('tr');
+    [p.h.toFixed(2),(p.ph*180/Math.PI).toFixed(0),p.strain.toFixed(2)].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)}); tbl.append(tr);}
+  return peak;
+}
+
+function drawPattern(lines){
+  const svg=$('pattern'); svg.replaceChildren();
+  const pts=[]; lines.forEach(l=>pts.push([l.p[0],-l.p[1]],[l.q[0],-l.q[1]]));
+  const T=fit(pts,420,260,22);
+  for(const l of lines){const p=T([l.p[0],-l.p[1]]),q=T([l.q[0],-l.q[1]]);
+    svg.append(el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:cls[l.t],'stroke-width':l.t==='B'?1.6:1.1}));}
+}
+
+function drawStats(d,layers,peak){
+  const deg=r=>(r*180/Math.PI).toFixed(0)+'°';
+  const rows=[
+    ['펼친 높이',(d.h1*layers).toFixed(2)+' m'],
+    ['접힌 높이',(d.h0*layers).toFixed(2)+' m'],
+    ['높이 비',(d.h1/d.h0).toFixed(1)+' 배'],
+    ['지름',(2*d.R).toFixed(1)+' m'],
+    ['전환 중 최대 변형률',peak.strain.toFixed(1)+'%'],
+    ['층당 비틀림',deg(d.phi1)+' → '+deg(d.phi0)],
+    ['패널 세 변',d.a.toFixed(2)+' / '+d.b.toFixed(2)+' / '+d.c.toFixed(2)+' m'],
+    ['패널 수',(2*d.n*layers)+' 장']
+  ];
+  $('stats').replaceChildren(...rows.map(r=>{const w=document.createElement('div');w.className='stat';
+    const dt=document.createElement('dt');dt.textContent=r[0];const dd=document.createElement('dd');dd.textContent=r[1];w.append(dt,dd);return w}));
+  const s=peak.strain;
+  $('verdict').textContent = s<0.5 ? '변형률이 0.5% 미만입니다. 딱딱한 패널로도 접히지만, 선 상태에서 스스로 버티는 힘이 약해 잠금 장치가 필요합니다.'
+    : s<2 ? '변형률이 '+s.toFixed(1)+'%입니다. 얇은 합판이나 플라스틱 시트가 살짝 휘며 넘어가는 범위이고, 선 상태에서 스스로 버팁니다.'
+    : '변형률이 '+s.toFixed(1)+'%입니다. 딱딱한 패널로는 넘어가지 못합니다. 천이나 얇은 시트를 쓰거나 주름에 칼집을 넣어야 합니다.';
+}
+
+/* ---------- state ---------- */
+const ids=['n','R','layers','phi1','h0'], unit={n:'',R:' m',layers:'',phi1:'°',h0:' m'};
+let design=null, layersN=3, lines=null;
+function read(){const p={};ids.forEach(k=>p[k]=parseFloat($(k).value));return p}
+function render(){
+  const p=read(); ids.forEach(k=>$('o-'+k).textContent=((k==='R')?p[k].toFixed(1):(k==='h0')?p[k].toFixed(2):p[k])+unit[k]);
+  design=kdesign(p.n,p.R,p.phi1*Math.PI/180,p.h0); layersN=p.layers;
+  const path=kpath(design,60); lines=flatLines(design,layersN);
+  drawAxon(design,layersN); const peak=drawChart(design,path); drawPattern(lines); drawStats(design,layersN,peak);
+  try{localStorage.setItem('kts',JSON.stringify(p))}catch(e){}
+}
+try{const sv=JSON.parse(localStorage.getItem('kts')||'null'); if(sv) ids.forEach(k=>{if(sv[k]!=null)$(k).value=sv[k]})}catch(e){}
+ids.forEach(k=>$(k).addEventListener('input',render));
+render();
+
+/* ---------- export ---------- */
+function base(){const p=read();return 'kresling_n'+p.n+'_L'+p.layers+'_phi'+p.phi1}
+let downloads=null;
+(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){} if(downloads){$('save-fold').hidden=false;$('save-svg').hidden=false}})();
+async function save(name,data){
+  try{await downloads.save({filename:name,data});$('msg').textContent=name+' 저장됨'}
+  catch(e){$('msg').textContent=(e&&e.code==='declined')?'저장을 취소했습니다.':'여기서는 저장할 수 없습니다. 코드 복사를 사용하세요.'}
+}
+$('save-fold').addEventListener('click',()=>save(base()+'.json',toFOLD(design,layersN)));
+$('save-svg').addEventListener('click',()=>save(base()+'.svg',toSVG(lines)));
+$('copy').addEventListener('click',async()=>{
+  const s=toFOLD(design,layersN), ta=$('code'); ta.value=s;
+  try{await navigator.clipboard.writeText(s);$('msg').textContent='복사됨. 메모장에 붙여 '+base()+'.fold 로 저장하세요.'}
+  catch(e){ta.hidden=false;ta.focus();ta.select();$('msg').textContent='아래 코드를 직접 복사해 .fold 파일로 저장하세요.'}
+});
+</script>

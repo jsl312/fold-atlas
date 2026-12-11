@@ -1,0 +1,11 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "kresling",
+  "element": "pendant",
+  "pose": "pendant",
+  "units": "m",
+  "params": { "n": 6, "R": 0.3, "layers": 3, "phi1_deg": 20, "h0": 0.075 },
+  "state": { "fold_percent": 0, "closed_layers": 0 },
+  "derived": { "height": 1.3617, "heights": [1.3617, 0.9827, 0.6038, 0.2249], "h_open": 0.4539, "phi_closed_deg": 100.0, "panel_sides": [0.3, 0.4657, 0.5956], "peak_strain": 0.044, "panels": 36 },
+  "build": { "system": "pp_sheet_rings", "skin_thickness": 0.00035, "ring": [0.015, 0.003], "rings": 4, "top_height": 3.0, "ceiling_height": 4.5, "wires": 3, "wire_diameter": 0.0015, "light": "led_in_top_ring" }
+}

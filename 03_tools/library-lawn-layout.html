@@ -1,0 +1,234 @@
+<title>도서관 잔디밭 배치도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a site drawing sheet. State switch on top, the lawn plan large, the campus key plan and the schedule of parts beside it. */
+:root{
+  --bg:#edf1f4; --panel:#f9fbfc; --fg:#15202b; --muted:#5a6978; --line:#cbd4dc;
+  --accent:#0c6b6b; --grass:#d5e5cf; --lawn:#bcd9b1; --bldg:#c2cbd3; --road:#e2e6e9; --wood:#b7cfae; --deck:#d9c3a0;
+  --display:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --grass:#1d2f25; --lawn:#27432f; --bldg:#2d3a46; --road:#1b242d; --wood:#22382a; --deck:#5a4a33; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f151b; --panel:#161f28; --fg:#e5ebf0; --muted:#93a2b0; --line:#2a3642;
+  --accent:#52c4b9; --grass:#1d2f25; --lawn:#27432f; --bldg:#2d3a46; --road:#1b242d; --wood:#22382a; --deck:#5a4a33; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.55;
+  padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-weight:600;font-size:26px;margin:0;letter-spacing:-0.01em;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.switch{display:inline-flex;border:1px solid var(--accent);border-radius:5px;overflow:hidden;align-self:flex-start}
+.switch button{font:inherit;font-weight:500;padding:8px 18px;border:0;background:transparent;color:var(--accent);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.switch button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+figcaption b{font-family:var(--display);font-weight:500;font-size:13px;color:var(--fg);letter-spacing:.04em;text-transform:uppercase}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg text.ink{fill:var(--fg)}
+svg text.name{font-family:var(--body);font-size:12px;fill:var(--fg)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.parts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.parts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.parts .num{font-family:var(--mono);width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:12px}
+.parts b{font-weight:500;display:block}
+.parts span{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:0}
+.stat{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat dt{font-size:12px;color:var(--muted)}
+.stat dd{margin:2px 0 0;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+.note{margin:0;color:var(--muted);font-size:13px;max-width:75ch}
+.note a{color:var(--accent)}
+@media (max-width:860px){ .main{grid-template-columns:minmax(0,1fr)} }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>도서관 잔디밭 배치도</h1>
+    <p>연세대학교 신촌캠퍼스 중앙도서관 앞 잔디밭. 평소에는 접이 구조물이 전시 벽으로 흩어져 서 있고, 행사 때는 한데 모여 볼트가 됩니다.</p>
+  </header>
+
+  <div class="switch" role="group" aria-label="상태">
+    <button id="st-day" aria-pressed="true">평소</button>
+    <button id="st-event" aria-pressed="false">행사</button>
+  </div>
+
+  <div class="main">
+    <figure>
+      <figcaption><b>잔디밭 배치</b><span id="cap">평소: 전시 벽 3장과 접힌 타워</span></figcaption>
+      <svg id="plan" viewBox="0 0 910 580" role="img" aria-label="잔디밭 배치 평면"></svg>
+    </figure>
+    <div class="side">
+      <figure>
+        <figcaption><b>위치</b><span>북쪽이 위</span></figcaption>
+        <svg id="key" viewBox="0 0 300 250" role="img" aria-label="캠퍼스 안의 위치"></svg>
+      </figure>
+      <ul class="parts" id="parts"></ul>
+    </div>
+  </div>
+
+  <dl class="stats" id="stats"></dl>
+  <p class="note">건물과 잔디의 윤곽은 OpenStreetMap 데이터에서 가져왔습니다 (© OpenStreetMap contributors). 수 m의 오차가 있을 수 있어 현장 실측으로 확인해야 합니다. 나무, 가로등, 경사, 지하 구조물은 이 도면에 없습니다.</p>
+</div>
+
+<script>
+/* ---------- site data: metres, origin at the library centroid, x east, y north (OpenStreetMap) ---------- */
+const P=s=>s.split(' ').map(q=>q.split(',').map(Number));
+const SITE={
+  bldg:[
+    ['중앙도서관','-11.7,40 -30.4,-30.8 -31.2,-34.3 10.7,-45.1 15.8,-25.7 20.4,-8 30.2,29.1 7.8,34.9'],
+    ['학술정보원','-42,48.3 -33.7,46.1 -11.7,40 -30.4,-30.8 -45.5,-26.7 -61,-22.8 -52.7,8.5'],
+    ['학생회관','128,24.8 125.3,12.7 124.7,10.3 121.8,-1.8 115.8,-26.8 114.4,-32.2 112.8,-38 111.2,-44 109.1,-52 106.6,-61.9 100.6,-85 130.8,-92.8 136.3,-71.8 144.6,-39.9 152.4,-10 159.6,16.7 144,20.7 131.3,23.9']
+  ],
+  quads:[
+    '31.4,-14.6 27,-31.3 46.4,-36.4 50.8,-19.6','54.5,-20.6 50.1,-37.2 69.8,-42.3 74.1,-25.7',
+    '36.8,8.2 32.6,-8.3 53.1,-13.5 57.4,3','60.3,2.2 56,-14.4 76.1,-19.5 80.3,-2.8'],
+  green:[
+    '38.1,42.9 34.2,28.6 48,24.8 44.3,11.3 81.2,1.3 88.9,29.2',
+    '26.3,-34.7 23.2,-46.4 26.6,-51.2 29.8,-55.8 31.4,-53.6 33,-51.9 35,-50.7 37.1,-49.9 39.5,-49.3 42.9,-48.8 45.5,-39.9',
+    '49.6,-41.2 47.3,-49.7 52.9,-51.8 56,-53.9 58.1,-56.4 65.6,-58.4 69,-45.9',
+    '84.4,45.2 92.4,73.4 78.8,77.3 72.8,57.8 60.4,61.1 58.2,52.5','41.6,57.1 55.6,53.2 58,61.9 44,65.8',
+    '19,-62.8 24.7,-63.5 25.3,-66.3 26.1,-68 27.2,-69.8 29.6,-72.4 32.8,-75 38.5,-77.5 43.1,-78.3 47.3,-77.8 50.2,-76.8 54.3,-74.4 55.9,-72.9 60.5,-77.2 58.7,-85.2 15.9,-74.4',
+    '110.3,77.4 130.6,72.9 122.4,42.3 121,39.9 118.7,33.4 116.4,26.1 113.3,21.3 109.8,19.3 107.5,17.8 105,18.2 105.5,21.5 102.2,22.1 99.9,11.5 93.9,13.1',
+    '92.6,8.5 103.9,6.1 101.6,-3.5 90.4,-0.8','55.8,45.6 78.6,39.7 79.4,42.6 56.6,48.5','38.9,49.7 54.3,45.6 55.2,48.9 39.8,53'
+  ],
+  wood:['13.7,74.2 37.7,67.2 34.8,58.4 11.2,65.2','7.4,59.3 6.5,55.7 33.4,51 33.7,52.5'],
+  road:'107.8,83 105.2,72.5 94.2,30.8 89.3,11.3 85.7,-2.5 80,-24 74.5,-45.4 69.9,-62.7 68.3,-68.8 65.5,-79.4'
+};
+/* lawn frame: u runs from the library toward Baekyang-ro, v runs along Baekyang-ro */
+const O=[27,-31.3], EU=[0.9671,-0.2542], EV=[0.2548,0.9670];
+const LAWN={u:44.5,v:40.9};   // four lawns of about 20.5 x 17.2 m, split by a 6.4 m and a 3.4 m path
+const toUV=p=>[(p[0]-O[0])*EU[0]+(p[1]-O[1])*EU[1], (p[0]-O[0])*EV[0]+(p[1]-O[1])*EV[1]];
+
+/* ---------- parts: positions in the lawn frame (metres) ---------- */
+const WALL={R:3.287,half:70*Math.PI/180,chord:6.18,depth:2.16,h:2.09}, DECK={w:6.3,d:2.3};
+const TOWER={u:40.5,v:36.5,r:1};
+const DAY=[{u:12.5,v:10.5,rot:136.5},{u:12.5,v:31,rot:42},{u:32,v:10.5,rot:-135}];
+const VAULT={u:34,v:20.5,len:6.27,span:6.18};
+function rot(p,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c]}
+function wallShapes(w){
+  const place=p=>{const q=rot([p[0],p[1]-1.08],w.rot);return [q[0]+w.u,q[1]+w.v]};
+  const deck=[[-DECK.w/2,-0.07],[DECK.w/2,-0.07],[DECK.w/2,DECK.d-0.07],[-DECK.w/2,DECK.d-0.07]].map(place);
+  const arc=[]; for(let i=0;i<=28;i++){const t=-WALL.half+2*WALL.half*i/28; arc.push(place([WALL.R*Math.sin(t),WALL.depth-WALL.R+WALL.R*Math.cos(t)]));}
+  return {deck,arc,label:place([0,1.0])};
+}
+
+/* ---------- drawing ---------- */
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+const pts=(arr,T)=>arr.map(p=>T(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+function badge(svg,xy,n){
+  svg.append(el('circle',{cx:xy[0],cy:xy[1],r:10,fill:'var(--panel)',stroke:'var(--accent)','stroke-width':1.5}));
+  const t=el('text',{x:xy[0],y:xy[1]+4,'text-anchor':'middle',class:'ink'},n); t.style.fill='var(--accent)'; svg.append(t);
+}
+
+function drawKey(){
+  const svg=$('key'); svg.replaceChildren();
+  const sc=1.55, T=p=>[(p[0]+45)*sc, 250-(p[1]+78)*sc];
+  svg.append(el('polyline',{points:pts(P(SITE.road),T),fill:'none',stroke:'var(--road)','stroke-width':11*sc,'stroke-linejoin':'round'}));
+  SITE.green.forEach(g=>svg.append(el('polygon',{points:pts(P(g),T),fill:'var(--grass)'})));
+  SITE.wood.forEach(g=>svg.append(el('polygon',{points:pts(P(g),T),fill:'var(--wood)'})));
+  SITE.quads.forEach(g=>svg.append(el('polygon',{points:pts(P(g),T),fill:'var(--lawn)',stroke:'var(--accent)','stroke-width':2})));
+  SITE.bldg.forEach(b=>svg.append(el('polygon',{points:pts(P(b[1]),T),fill:'var(--bldg)'})));
+  [['중앙도서관',[-2,-4]],['학술정보원',[-30,30]],['학생회관',[128,-40]]].forEach(([n,p])=>{const q=T(p);svg.append(el('text',{x:q[0],y:q[1],'text-anchor':'middle',class:'name'},n))});
+  const r=T([98,50]); svg.append(el('text',{x:r[0]+8,y:r[1],class:'name',transform:'rotate(75 '+(r[0]+8)+' '+r[1]+')'},'백양로'));
+  const n0=[272,40]; svg.append(el('line',{x1:n0[0],y1:n0[1],x2:n0[0],y2:n0[1]-24,stroke:'var(--fg)','stroke-width':1.5}));
+  svg.append(el('polygon',{points:(n0[0]-5)+','+(n0[1]-20)+' '+n0[0]+','+(n0[1]-30)+' '+(n0[0]+5)+','+(n0[1]-20),fill:'var(--fg)'}));
+  svg.append(el('text',{x:n0[0],y:n0[1]+12,'text-anchor':'middle',class:'ink'},'N'));
+  const s0=T([-40,-72]), s1=T([10,-72]);
+  svg.append(el('line',{x1:s0[0],y1:s0[1],x2:s1[0],y2:s1[1],stroke:'var(--fg)','stroke-width':1.5}));
+  svg.append(el('text',{x:s1[0]+5,y:s1[1]+4},'50 m'));
+}
+
+function drawPlan(state){
+  const svg=$('plan'); svg.replaceChildren();
+  const sc=11.4, T=p=>[(p[0]+20)*sc, 580-(p[1]+5)*sc], W=p=>T(toUV(p));
+  svg.append(el('polyline',{points:pts(P(SITE.road),W),fill:'none',stroke:'var(--road)','stroke-width':11*sc,'stroke-linejoin':'round'}));
+  SITE.green.forEach(g=>svg.append(el('polygon',{points:pts(P(g),W),fill:'var(--grass)'})));
+  SITE.wood.forEach(g=>svg.append(el('polygon',{points:pts(P(g),W),fill:'var(--wood)'})));
+  SITE.quads.forEach(g=>svg.append(el('polygon',{points:pts(P(g),W),fill:'var(--lawn)'})));
+  SITE.bldg.forEach(b=>svg.append(el('polygon',{points:pts(P(b[1]),W),fill:'var(--bldg)'})));
+  const lb=T([-16,20.5]); svg.append(el('text',{x:lb[0],y:lb[1],class:'name',transform:'rotate(-90 '+lb[0]+' '+lb[1]+')','text-anchor':'middle'},'중앙도서관'));
+  const rd=T([50,20.5]); svg.append(el('text',{x:rd[0],y:rd[1],class:'name',transform:'rotate(-90 '+rd[0]+' '+rd[1]+')','text-anchor':'middle'},'백양로'));
+  const q1=T([10.2,1.6]); svg.append(el('text',{x:q1[0],y:q1[1],'text-anchor':'middle'},'잔디 한 칸 20.5 × 17.2 m'));
+  const p1=T([8,22.4]); svg.append(el('text',{x:p1[0],y:p1[1]+4,'text-anchor':'middle'},'길 6.4 m'));
+  const p2=T([22,38.5]); svg.append(el('text',{x:p2[0],y:p2[1],'text-anchor':'middle',transform:'rotate(-90 '+p2[0]+' '+p2[1]+')'},'길 3.4 m'));
+  // lawn dimensions
+  const a=T([0,-2.2]), b=T([LAWN.u,-2.2]);
+  svg.append(el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--muted)','stroke-width':0.8}));
+  [a,b].forEach(q=>svg.append(el('line',{x1:q[0],y1:q[1]-5,x2:q[0],y2:q[1]+5,stroke:'var(--muted)','stroke-width':0.8})));
+  svg.append(el('text',{x:(a[0]+b[0])/2,y:a[1]+15,'text-anchor':'middle'},LAWN.u.toFixed(1)+' m'));
+  const c=T([-2.2,0]), d=T([-2.2,LAWN.v]);
+  svg.append(el('line',{x1:c[0],y1:c[1],x2:d[0],y2:d[1],stroke:'var(--muted)','stroke-width':0.8}));
+  [c,d].forEach(q=>svg.append(el('line',{x1:q[0]-5,y1:q[1],x2:q[0]+5,y2:q[1],stroke:'var(--muted)','stroke-width':0.8})));
+  const m=[c[0]-8,c[1]*0.25+d[1]*0.75]; svg.append(el('text',{x:m[0],y:m[1],'text-anchor':'middle',transform:'rotate(-90 '+m[0]+' '+m[1]+')'},LAWN.v.toFixed(1)+' m'));
+
+  const hex=(r,ph)=>{const o=[];for(let i=0;i<6;i++){const t=i*Math.PI/3+ph;o.push([TOWER.u+r*Math.cos(t),TOWER.v+r*Math.sin(t)])}return o};
+  if(state==='day'){
+    // visitor path meandering through the niches
+    svg.append(el('polyline',{points:pts([[-12,20.5],[49,20.5]],T),fill:'none',stroke:'var(--accent)','stroke-width':1.2,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+    DAY.forEach((w,i)=>{const s=wallShapes(w);
+      svg.append(el('polygon',{points:pts(s.deck,T),fill:'var(--deck)',stroke:'var(--fg)','stroke-width':0.6}));
+      svg.append(el('polyline',{points:pts(s.arc,T),fill:'none',stroke:'var(--accent)','stroke-width':4,'stroke-linecap':'round'}));
+      badge(svg,T(s.label),i+1);});
+    svg.append(el('polygon',{points:pts(hex(TOWER.r,0),T),fill:'var(--panel)',stroke:'var(--accent)','stroke-width':2}));
+    badge(svg,T([TOWER.u+2.2,TOWER.v]),4);
+  } else {
+    DAY.forEach(w=>svg.append(el('polygon',{points:pts(wallShapes(w).deck,T),fill:'var(--deck)',stroke:'var(--fg)','stroke-width':0.6})));
+    const u0=VAULT.u-VAULT.len/2, hs=VAULT.span/2;
+    const body=el('polygon',{points:pts([[u0,VAULT.v-hs],[u0+VAULT.len,VAULT.v-hs],[u0+VAULT.len,VAULT.v+hs],[u0,VAULT.v+hs]],T),stroke:'var(--accent)','stroke-width':3});
+    body.style.fill='color-mix(in srgb, var(--accent) 22%, transparent)'; svg.append(body);
+    for(let k=1;k<3;k++){const uu=u0+k*VAULT.len/3,p=T([uu,VAULT.v-hs]),q=T([uu,VAULT.v+hs]);svg.append(el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--accent)','stroke-width':1.2}));}
+    const r0=T([u0,VAULT.v]), r1=T([u0+VAULT.len,VAULT.v]); svg.append(el('line',{x1:r0[0],y1:r0[1],x2:r1[0],y2:r1[1],stroke:'var(--accent)','stroke-width':1,'stroke-dasharray':'6 4'}));
+    // approach arrows through the open ends
+    svg.append(el('polyline',{points:pts([[-12,VAULT.v],[u0-1,VAULT.v]],T),fill:'none',stroke:'var(--accent)','stroke-width':1.2,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+    svg.append(el('polyline',{points:pts([[u0+VAULT.len+1,VAULT.v],[49,VAULT.v]],T),fill:'none',stroke:'var(--accent)','stroke-width':1.2,'stroke-dasharray':'2 6','stroke-linecap':'round'}));
+    badge(svg,T([VAULT.u,VAULT.v+1.4]),1);
+    svg.append(el('polygon',{points:pts(hex(TOWER.r,0),T),fill:'var(--accent)',stroke:'var(--fg)','stroke-width':0.8}));
+    svg.append(el('polygon',{points:pts(hex(TOWER.r*0.55,0.6),T),fill:'var(--panel)',stroke:'var(--fg)','stroke-width':0.6}));
+    badge(svg,T([TOWER.u+2.2,TOWER.v]),2);
+  }
+  // scale bar and north
+  const s0=T([-18,-3]), s1=T([-8,-3]);
+  svg.append(el('line',{x1:s0[0],y1:s0[1],x2:s1[0],y2:s1[1],stroke:'var(--fg)','stroke-width':1.5}));
+  svg.append(el('text',{x:s1[0]+6,y:s1[1]+4,class:'ink'},'10 m'));
+  const n0=T([-14,41]), nd=[-0.2542*26,-0.967*26];
+  svg.append(el('line',{x1:n0[0],y1:n0[1],x2:n0[0]+nd[0],y2:n0[1]+nd[1],stroke:'var(--fg)','stroke-width':1.5}));
+  svg.append(el('circle',{cx:n0[0]+nd[0],cy:n0[1]+nd[1],r:3.5,fill:'var(--fg)'}));
+  svg.append(el('text',{x:n0[0]+nd[0]-4,y:n0[1]+nd[1]-8,'text-anchor':'middle',class:'ink'},'N'));
+}
+
+const TEXT={
+  day:{cap:'평소: 전시 벽 3장과 접힌 타워',
+    parts:[['1–3','전시 벽','볼트 조각을 세운 것. 가로 6.18 m, 높이 2.09 m. 잔디 세 칸에 한 장씩, 오목한 쪽이 가운데 교차점을 보게 놓는다.'],
+           ['4','접힌 타워','높이 0.75 m, 지름 2 m. 남은 한 칸의 백양로 쪽 모서리에서 앉는 자리로 쓴다.'],
+           ['','데크','벽마다 6.3 × 2.3 m 한 장. 잔디를 보호하고, 무게로 벽이 바람에 넘어가지 않게 잡는다.']],
+    stats:[['전시 벽','3 장'],['벽 한 장','6.18 × 2.09 m'],['전시 면 길이 (양면 합)','약 48 m'],['잔디 점유','43 m² (3%)'],['데크 한 장에 필요한 무게','약 400 kg'],['타워 높이','0.75 m']]},
+  event:{cap:'행사: 조각 셋을 이은 볼트와 선 타워',
+    parts:[['1','볼트','조각 셋을 이어 스팬 6.18 m, 길이 6.27 m. 도서관과 백양로를 잇는 6.4 m 폭의 길 위에 서서, 지나는 사람이 안을 통과한다.'],
+           ['2','선 타워','높이 4.54 m. 백양로 쪽 모서리에 서서 행사가 있음을 알린다.'],
+           ['','데크','벽이 떠난 자리에 남아 앉거나 올라서는 단이 된다.']],
+    stats:[['볼트 바닥','6.18 × 6.27 m'],['바닥 면적','39 m²'],['내부 높이','2.12 m'],['수용 인원 (서서)','약 35~40 명'],['잔디 점유','43 m² (3%)'],['타워 높이','4.54 m']]}
+};
+function render(state){
+  $('st-day').setAttribute('aria-pressed',state==='day'); $('st-event').setAttribute('aria-pressed',state==='event');
+  const t=TEXT[state]; $('cap').textContent=t.cap; drawPlan(state);
+  $('parts').replaceChildren(...t.parts.map(p=>{const li=document.createElement('li');
+    const n=document.createElement('div'); if(p[0]){n.className='num';n.textContent=p[0].length>1?p[0][0]:p[0];}
+    const body=document.createElement('div'), b=document.createElement('b'), s=document.createElement('span');
+    b.textContent=(p[0].length>1?p[0]+' ':'')+p[1]; s.textContent=p[2]; body.append(b,s); li.append(n,body); return li}));
+  $('stats').replaceChildren(...t.stats.map(r=>{const w=document.createElement('div');w.className='stat';
+    const dt=document.createElement('dt');dt.textContent=r[0];const dd=document.createElement('dd');dd.textContent=r[1];w.append(dt,dd);return w}));
+}
+$('st-day').addEventListener('click',()=>render('day'));
+$('st-event').addEventListener('click',()=>render('event'));
+drawKey(); render('day');
+</script>

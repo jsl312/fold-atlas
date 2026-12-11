@@ -1,0 +1,11 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "kresling",
+  "element": "column",
+  "pose": "column",
+  "units": "m",
+  "params": { "n": 6, "R": 0.2, "layers": 3, "phi1_deg": 17, "h0": 0.1367 },
+  "state": { "fold_percent": 100, "closed_layers": 3 },
+  "derived": { "height": 0.4101, "heights": [1.0092, 0.8095, 0.6098, 0.4101], "h_open": 0.3364, "phi_closed_deg": 103.0, "panel_sides": [0.2, 0.3416, 0.4186], "peak_strain": 0.0435, "panels": 36 },
+  "build": { "system": "pp_skin_steel_core", "skin_thickness": 0.001, "ring": [0.030, 0.012], "rings": 4, "base_plate": 0.015, "top_plate": 0.025, "core_tubes": [[0.038, 0.003], [0.031, 0.0025], [0.025, 0.003]], "core_segment": 0.41, "base_disc": [0.25, 0.012], "top_radius": 0.22 }
+}

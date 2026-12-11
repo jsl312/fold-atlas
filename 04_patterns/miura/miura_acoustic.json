@@ -1,0 +1,35 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "miura",
+  "element": "acoustic",
+  "pose": "curtain",
+  "units": "m",
+  "params": {
+    "n": 21,
+    "m": 12,
+    "a": 0.25,
+    "b": 0.25,
+    "gamma_deg": 45,
+    "theta_max_deg": 85
+  },
+  "state": {
+    "fold_percent": 54,
+    "theta_deg": 45.9
+  },
+  "derived": {
+    "width": 5.9977,
+    "height": 2.7896,
+    "depth": 0.1269,
+    "carrier_pitch": 0.2856,
+    "flat_width": 7.4246,
+    "flat_height": 3.1768,
+    "facets": 504
+  },
+  "build": {
+    "system": "pet_felt_tiles_fabric_hinge_ceiling_rail",
+    "felt_thickness": 0.009,
+    "wall_width": 6.0,
+    "felt_top": 2.94,
+    "rail_off_wall": 0.12
+  }
+}

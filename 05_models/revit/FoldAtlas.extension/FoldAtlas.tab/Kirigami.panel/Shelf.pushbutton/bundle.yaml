@@ -1,0 +1,3 @@
+title: "Shelf\nFamily"
+tooltip: "Make the Kirigami fold-out display shelf (one cut polypropylene sheet folded into a honeycomb of cells, top and base boards) as a Generic Model family from a Fold Atlas parameter file (kirigami_shelf.json), and place it on the level. Wall Angle sets how far it is opened: stored, opening, or locked at Max Wall Angle. Each press makes a new family."
+author: "Fold Atlas"

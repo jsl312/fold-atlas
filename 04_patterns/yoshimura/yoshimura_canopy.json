@@ -1,0 +1,11 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "yoshimura",
+  "element": "canopy",
+  "pose": "canopy",
+  "units": "m",
+  "params": { "n": 8, "m": 12, "a": 0.6, "alpha_deg": 35, "arch_max_deg": 120 },
+  "state": { "arch_deg": 120 },
+  "derived": { "sheet_w": 4.8, "span": 3.9846, "depth": 1.1495, "length": 2.5115, "edge_height": 4.15, "lowest": 3.0005, "panels": 216 },
+  "build": { "system": "felt_groove", "thickness": 0.009, "skin": 0.0015, "pieces": 2, "seams": "crown", "joint": "crown_plates_and_magnets", "edge_height": 4.15, "ceiling_height": 4.5, "wire_diameter": 0.0015, "hangers": { "edge_rows": [2, 6, 10] } }
+}

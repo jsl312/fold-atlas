@@ -1,0 +1,3 @@
+title: "Stool\nFamily"
+tooltip: "Make the Kresling stool table as a Generic Model family from a Fold Atlas parameter file (kresling_column.json), and place it on the level. Open Layers picks one of the resting heights: 0 = stool, all open = high table. Each press makes a new family."
+author: "Fold Atlas"

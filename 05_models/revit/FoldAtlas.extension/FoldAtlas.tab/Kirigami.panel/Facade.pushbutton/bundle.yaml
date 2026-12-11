@@ -1,0 +1,3 @@
+title: "Facade\nFamily"
+tooltip: "Make the Kirigami entrance facade (cut polycarbonate panels between fins, top bars rising) as a Generic Model family from a Fold Atlas parameter file (kirigami_louver.json), and place it on the level. Pattern picks how the panels are set: 0 same angle, 1 sun tracking, 2 wave, 3 toward door. Each press makes a new family."
+author: "Fold Atlas"

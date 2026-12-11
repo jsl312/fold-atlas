@@ -1,0 +1,11 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "yoshimura",
+  "element": "partition",
+  "pose": "wall",
+  "units": "m",
+  "params": { "n": 8, "m": 6, "a": 1.0, "alpha_deg": 35, "arch_max_deg": 180 },
+  "state": { "fold_percent": 78, "arch_deg": 140.4 },
+  "derived": { "sheet_w": 8.0, "sheet_l": 2.1006, "span": 6.1675, "rise": 2.167, "length": 2.088, "clear_height": 2.13, "panels": 102 },
+  "build": { "system": "felt_groove", "thickness": 0.012, "skin": 0.0015, "pieces": 4, "seams": "vertical", "joint": "hidden_tongue_and_magnets", "tongue": [0.028, 0.002], "magnet_diameter": 0.008, "shoe": [0.06, 0.03], "cap": [0.024, 0.016] }
+}

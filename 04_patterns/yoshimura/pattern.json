@@ -1,0 +1,26 @@
+{
+  "schema": "fold-atlas-pattern/1",
+  "id": "yoshimura",
+  "name": "Yoshimura",
+  "lead": "삼각 패널이 대각선 산접기와 수평 골접기로 이어진다. 주름이 조금만 접혀도 전체가 크게 휘어 한 방향 곡면(아치)이 된다. 단 수를 늘리면 길이가 얼마든지 늘어난다.",
+  "card": [
+    ["공간 유형", "볼트 (한 방향 곡면)"],
+    ["주름", "대각선 산접기 + 수평 골접기, 삼각 패널 반복"],
+    ["자유도", "1 · 아치 각도"],
+    ["접힘 범위", "아치 각도 0~180°"],
+    ["최대 변형률", "매우 낮음 (Origami Simulator)"],
+    ["60% 접힘 때 바닥", "펼친 면적의 77%"],
+    ["높이", "스팬의 35% (60% 접힘)"],
+    ["두께 처리", "한 점에 주름 6개가 모임. 홈 힌지(펠트) 또는 천 힌지"],
+    ["검증", "수식 형상이 Origami Simulator 수렴 결과와 0.5% 이내"]
+  ],
+  "params": [
+    {"key": "n", "label": "스팬 방향 모듈", "unit": "", "min": 4, "max": 14, "step": 1, "default": 8, "reframe": true},
+    {"key": "m", "label": "길이 방향 단", "unit": "", "min": 2, "max": 18, "step": 1, "default": 6, "reframe": true},
+    {"key": "a", "label": "모듈 폭", "unit": " m", "min": 0.3, "max": 2, "step": 0.1, "default": 1, "reframe": true, "digits": 1},
+    {"key": "alpha_deg", "label": "패널 밑각", "unit": "°", "min": 20, "max": 55, "step": 1, "default": 35, "reframe": false},
+    {"key": "arch_max_deg", "label": "100%의 아치 각도", "unit": "°", "min": 60, "max": 180, "step": 5, "default": 180, "reframe": false}
+  ],
+  "geometry": {"python": "foldatlas_core.build_partition", "js": "GEOMETRY:yoshimura"},
+  "sources": ["02_research/접이패턴_카탈로그.md", "01_weekly/week01.md"]
+}

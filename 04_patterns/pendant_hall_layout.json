@@ -1,0 +1,1234 @@
+{
+ "schema": "fold-atlas-scenario/1",
+ "scenario": "pendant_hall",
+ "name": "펜던트 홀",
+ "element": "pendant",
+ "note": "Plan coordinates in metres. Origin at the south-west inner corner, x east, y north. A pendant hangs from the ceiling on three wires; its top ring is at the type's top_height and `closed` is how many layers are folded (0 open .. layers). Furniture rot is the direction its front faces: 0 south, 90 east, 180 north, -90 west. Made by make_pendant_hall.py.",
+ "room": {
+  "w": 20.0,
+  "d": 14.0,
+  "h": 4.5,
+  "entry": [
+   8.5,
+   11.5
+  ],
+  "entry_head": 3.0,
+  "walkway": [
+   8.5,
+   11.5
+  ]
+ },
+ "windows": [
+  {
+   "wall": "W",
+   "from": 0.6,
+   "to": 13.4,
+   "sill": 0.0,
+   "head": 4.2,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 1.2,
+   "to": 3.6,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "S",
+   "from": 4.4,
+   "to": 6.8,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "S",
+   "from": 7.2,
+   "to": 8.5,
+   "sill": 0.0,
+   "head": 3.0,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 11.5,
+   "to": 12.8,
+   "sill": 0.0,
+   "head": 3.0,
+   "kind": "통유리"
+  },
+  {
+   "wall": "S",
+   "from": 14.0,
+   "to": 16.4,
+   "sill": 0.9,
+   "head": 3.0,
+   "kind": "창"
+  },
+  {
+   "wall": "E",
+   "from": 1.0,
+   "to": 7.0,
+   "sill": 1.15,
+   "head": 3.6,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 1.5,
+   "to": 4.0,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 13.0,
+   "to": 15.5,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  },
+  {
+   "wall": "N",
+   "from": 16.5,
+   "to": 19.0,
+   "sill": 1.2,
+   "head": 3.4,
+   "kind": "창"
+  }
+ ],
+ "palette": {
+  "floor": "#A9835C",
+  "wall": "#ECE6DC",
+  "ceiling": "#F3F0EA",
+  "shoe": "#2B2724",
+  "sofa": "#D9D1C3",
+  "chair": "#6F6A4E",
+  "wood": "#8A6441",
+  "plant": "#4F6B3E",
+  "screen": "#1E2226",
+  "person": "#9A958D"
+ },
+ "hdri_rotation_deg": 0,
+ "hdri_strength": 0.8,
+ "reach": 2.86,
+ "types": {
+  "table": {
+   "label": "테이블 펜던트",
+   "use": "2인 테이블마다 하나. 식사와 대화",
+   "n": 6,
+   "R": 0.3,
+   "layers": 3,
+   "phi1_deg": 20,
+   "h0": 0.075,
+   "under": "furniture",
+   "surface": 0.75,
+   "gap": 0.88,
+   "color": "#D9B45A",
+   "pattern": "kresling",
+   "element": "pendant",
+   "top_height": 3.0,
+   "stops": [
+    {
+     "closed": 0,
+     "length": 1.362,
+     "lowest": 1.638,
+     "above": 0.888,
+     "use": "식사. 빛을 테이블 가까이 내려 두 사람의 자리를 묶는다"
+    },
+    {
+     "closed": 1,
+     "length": 0.983,
+     "lowest": 2.017,
+     "above": 1.267,
+     "use": "마주 앉은 얼굴 위로 올려 대화할 때 시선을 가리지 않는다"
+    },
+    {
+     "closed": 2,
+     "length": 0.604,
+     "lowest": 2.396,
+     "above": 1.646,
+     "use": "테이블 곁에 서서 이야기하거나 주문받을 때"
+    },
+    {
+     "closed": 3,
+     "length": 0.225,
+     "lowest": 2.775,
+     "above": 2.025,
+     "use": "테이블을 치우고 청소하거나 자리를 바꿀 때"
+    }
+   ],
+   "diameter": 0.6,
+   "peak_strain": 0.044
+  },
+  "bar": {
+   "label": "바 펜던트",
+   "use": "창가 바 상판 위. 작고 촘촘하게",
+   "n": 6,
+   "R": 0.18,
+   "layers": 3,
+   "phi1_deg": 20,
+   "h0": 0.045,
+   "under": "furniture",
+   "surface": 1.05,
+   "gap": 0.7,
+   "color": "#E0A458",
+   "pattern": "kresling",
+   "element": "pendant",
+   "top_height": 2.6,
+   "stops": [
+    {
+     "closed": 0,
+     "length": 0.817,
+     "lowest": 1.783,
+     "above": 0.733,
+     "use": "바 상판에 빛을 모은다. 혼자 앉은 손님의 자리"
+    },
+    {
+     "closed": 1,
+     "length": 0.59,
+     "lowest": 2.01,
+     "above": 0.96,
+     "use": "앉은 손님 눈높이 위. 창 밖 풍경을 가리지 않는다"
+    },
+    {
+     "closed": 2,
+     "length": 0.362,
+     "lowest": 2.238,
+     "above": 1.188,
+     "use": "바 뒤에서 일하는 사람의 시야 위"
+    },
+    {
+     "closed": 3,
+     "length": 0.135,
+     "lowest": 2.465,
+     "above": 1.415,
+     "use": "영업을 마치면 접어 올려 둔다"
+    }
+   ],
+   "diameter": 0.36,
+   "peak_strain": 0.044
+  },
+  "work": {
+   "label": "작업대 펜던트",
+   "use": "긴 공유 작업대 위에 줄지어. 공부, 워크숍, 발표",
+   "n": 6,
+   "R": 0.25,
+   "layers": 3,
+   "phi1_deg": 20,
+   "h0": 0.0625,
+   "under": "furniture",
+   "surface": 0.75,
+   "gap": 0.75,
+   "color": "#9DB06A",
+   "pattern": "kresling",
+   "element": "pendant",
+   "top_height": 2.65,
+   "stops": [
+    {
+     "closed": 0,
+     "length": 1.135,
+     "lowest": 1.515,
+     "above": 0.765,
+     "use": "작업과 공부. 손 가까이 빛을 내린다"
+    },
+    {
+     "closed": 1,
+     "length": 0.819,
+     "lowest": 1.831,
+     "above": 1.081,
+     "use": "노트북과 대화. 마주 앉은 사람이 보인다"
+    },
+    {
+     "closed": 2,
+     "length": 0.503,
+     "lowest": 2.147,
+     "above": 1.397,
+     "use": "발표. 앉은 사람의 시선이 펜던트 아래로 화면까지 간다"
+    },
+    {
+     "closed": 3,
+     "length": 0.188,
+     "lowest": 2.462,
+     "above": 1.712,
+     "use": "작업대를 붙이거나 치워 워크숍 바닥을 만들 때"
+    }
+   ],
+   "diameter": 0.5,
+   "peak_strain": 0.044
+  },
+  "lounge": {
+   "label": "라운지 펜던트",
+   "use": "소파 무리의 낮은 탁자 위에 크게 하나",
+   "n": 8,
+   "R": 0.45,
+   "layers": 3,
+   "phi1_deg": 20,
+   "h0": 0.1125,
+   "under": "furniture",
+   "surface": 0.42,
+   "gap": 1.05,
+   "color": "#C98B6B",
+   "pattern": "kresling",
+   "element": "pendant",
+   "top_height": 3.75,
+   "stops": [
+    {
+     "closed": 0,
+     "length": 2.254,
+     "lowest": 1.496,
+     "above": 1.076,
+     "use": "저녁. 크게 내려와 소파 무리를 낮고 아늑하게 덮는다"
+    },
+    {
+     "closed": 1,
+     "length": 1.615,
+     "lowest": 2.135,
+     "above": 1.715,
+     "use": "대화. 앉은 눈높이 위로 올려 마주 보이게"
+    },
+    {
+     "closed": 2,
+     "length": 0.976,
+     "lowest": 2.774,
+     "above": 2.354,
+     "use": "낮. 창으로 빛이 들 때 위로 비켜 둔다"
+    },
+    {
+     "closed": 3,
+     "length": 0.338,
+     "lowest": 3.413,
+     "above": 2.993,
+     "use": "소파를 옮겨 상영이나 모임을 할 때"
+    }
+   ],
+   "diameter": 0.9,
+   "peak_strain": 0.0421
+  },
+  "event": {
+   "label": "행사 펜던트",
+   "use": "비워 쓰는 다목적 바닥 위의 큰 펜던트",
+   "n": 8,
+   "R": 0.5,
+   "layers": 3,
+   "phi1_deg": 20,
+   "h0": 0.125,
+   "under": "floor",
+   "surface": 0.75,
+   "gap": 0.9,
+   "color": "#7FA7C9",
+   "pattern": "kresling",
+   "element": "pendant",
+   "top_height": 4.2,
+   "stops": [
+    {
+     "closed": 0,
+     "length": 2.504,
+     "lowest": 1.696,
+     "above": 0.946,
+     "use": "연회. 둥근 테이블을 놓고 그 위로 내린다"
+    },
+    {
+     "closed": 1,
+     "length": 1.794,
+     "lowest": 2.406,
+     "above": 1.656,
+     "use": "강연. 줄지은 의자 위, 앉은 사람의 시선 위"
+    },
+    {
+     "closed": 2,
+     "length": 1.085,
+     "lowest": 3.115,
+     "above": 2.365,
+     "use": "리셉션. 서 있는 사람의 머리 위"
+    },
+    {
+     "closed": 3,
+     "length": 0.375,
+     "lowest": 3.825,
+     "above": 3.075,
+     "use": "스탠딩 공연과 모임. 바닥을 비우고 머리 위를 비운다. 뛰어도 닿지 않는다"
+    }
+   ],
+   "diameter": 1.0,
+   "peak_strain": 0.0421
+  }
+ },
+ "general_pendant": {
+  "label": "원통 패브릭 펜던트",
+  "note": "같은 자리에 같은 지름의 원통 천 갓을 건다. 길이와 높이는 그 자리의 Kresling이 지금 멈춘 단계와 같게 맞췄다. 다만 원통은 줄 길이로 한 번 정하면 바꾸려면 사다리가 필요하므로, 영상의 모습이 그 자리의 유일한 높이다"
+ },
+ "lighting": "night",
+ "pendants": [
+  {
+   "id": "T1",
+   "type": "table",
+   "x": 2.0,
+   "y": 2.0,
+   "closed": 1
+  },
+  {
+   "id": "T2",
+   "type": "table",
+   "x": 4.2,
+   "y": 2.0,
+   "closed": 1
+  },
+  {
+   "id": "T3",
+   "type": "table",
+   "x": 6.4,
+   "y": 2.0,
+   "closed": 2
+  },
+  {
+   "id": "T4",
+   "type": "table",
+   "x": 2.0,
+   "y": 4.8,
+   "closed": 2
+  },
+  {
+   "id": "T5",
+   "type": "table",
+   "x": 4.2,
+   "y": 4.8,
+   "closed": 2
+  },
+  {
+   "id": "T6",
+   "type": "table",
+   "x": 6.4,
+   "y": 4.8,
+   "closed": 1
+  },
+  {
+   "id": "W1",
+   "type": "work",
+   "x": 13.4,
+   "y": 2.3,
+   "closed": 1
+  },
+  {
+   "id": "W2",
+   "type": "work",
+   "x": 13.4,
+   "y": 3.3,
+   "closed": 1
+  },
+  {
+   "id": "W3",
+   "type": "work",
+   "x": 13.4,
+   "y": 4.3,
+   "closed": 1
+  },
+  {
+   "id": "W4",
+   "type": "work",
+   "x": 15.9,
+   "y": 2.3,
+   "closed": 2
+  },
+  {
+   "id": "W5",
+   "type": "work",
+   "x": 15.9,
+   "y": 3.3,
+   "closed": 2
+  },
+  {
+   "id": "W6",
+   "type": "work",
+   "x": 15.9,
+   "y": 4.3,
+   "closed": 2
+  },
+  {
+   "id": "B1",
+   "type": "bar",
+   "x": 19.45,
+   "y": 2.4,
+   "closed": 1
+  },
+  {
+   "id": "B2",
+   "type": "bar",
+   "x": 19.45,
+   "y": 3.4,
+   "closed": 1
+  },
+  {
+   "id": "B3",
+   "type": "bar",
+   "x": 19.45,
+   "y": 4.4,
+   "closed": 1
+  },
+  {
+   "id": "B4",
+   "type": "bar",
+   "x": 19.45,
+   "y": 5.4,
+   "closed": 1
+  },
+  {
+   "id": "L1",
+   "type": "lounge",
+   "x": 4.2,
+   "y": 11.2,
+   "closed": 1
+  },
+  {
+   "id": "E1",
+   "type": "event",
+   "x": 14.2,
+   "y": 9.2,
+   "closed": 3
+  },
+  {
+   "id": "E2",
+   "type": "event",
+   "x": 17.4,
+   "y": 9.2,
+   "closed": 3
+  },
+  {
+   "id": "E3",
+   "type": "event",
+   "x": 14.2,
+   "y": 11.8,
+   "closed": 3
+  },
+  {
+   "id": "E4",
+   "type": "event",
+   "x": 17.4,
+   "y": 11.8,
+   "closed": 3
+  }
+ ],
+ "zones": [
+  {
+   "id": "D1",
+   "name": "카페 테이블",
+   "rect": [
+    0.6,
+    0.6,
+    7.8,
+    6.8
+   ],
+   "types": [
+    "table"
+   ],
+   "role": "2인 테이블 여섯 개마다 펜던트 하나. 높은 홀 안에서 빛을 테이블 위 0.9 m까지 내려 두 사람의 자리를 만든다"
+  },
+  {
+   "id": "D2",
+   "name": "공유 작업대",
+   "rect": [
+    12.2,
+    0.6,
+    17.2,
+    6.8
+   ],
+   "types": [
+    "work"
+   ],
+   "role": "긴 작업대 두 개 위에 세 개씩. 낮추면 공부하는 손 조명, 올리면 벽의 화면을 보는 발표 자리"
+  },
+  {
+   "id": "D3",
+   "name": "창가 바",
+   "rect": [
+    17.6,
+    0.6,
+    19.9,
+    7.0
+   ],
+   "types": [
+    "bar"
+   ],
+   "role": "창을 따라 작은 펜던트 네 개. 상판 위에 빛을 모으고 앉은 눈높이 위로 올리면 창 밖이 보인다"
+  },
+  {
+   "id": "D4",
+   "name": "소파 라운지",
+   "rect": [
+    0.6,
+    7.6,
+    7.8,
+    13.4
+   ],
+   "types": [
+    "lounge"
+   ],
+   "role": "지름 0.9 m의 큰 펜던트 하나가 낮은 탁자 위로 내려와 높은 홀 안에 낮은 자리를 만든다"
+  },
+  {
+   "id": "D5",
+   "name": "다목적 플로어",
+   "rect": [
+    12.2,
+    7.6,
+    19.6,
+    13.4
+   ],
+   "types": [
+    "event"
+   ],
+   "role": "가구를 들이고 빼는 바닥. 연회에는 내리고, 스탠딩 행사에는 다 접어 뛰어도 닿지 않는 높이로 올린다"
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "cafe",
+   "x": 2.0,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 2.0,
+   "y": 1.38,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 2.0,
+   "y": 2.62,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 4.2,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 4.2,
+   "y": 1.38,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 4.2,
+   "y": 2.62,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 6.4,
+   "y": 2.0,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 6.4,
+   "y": 1.38,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 6.4,
+   "y": 2.62,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 2.0,
+   "y": 4.8,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 2.0,
+   "y": 4.18,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 2.0,
+   "y": 5.42,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 4.2,
+   "y": 4.8,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 4.2,
+   "y": 4.18,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 4.2,
+   "y": 5.42,
+   "rot": 0
+  },
+  {
+   "kind": "cafe",
+   "x": 6.4,
+   "y": 4.8,
+   "rot": 0
+  },
+  {
+   "kind": "chair",
+   "x": 6.4,
+   "y": 4.18,
+   "rot": 180
+  },
+  {
+   "kind": "chair",
+   "x": 6.4,
+   "y": 5.42,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 1.0,
+   "y": 6.5,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 7.4,
+   "y": 0.9,
+   "rot": 0
+  },
+  {
+   "kind": "worktable",
+   "x": 13.4,
+   "y": 3.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 12.78,
+   "y": 2.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 14.02,
+   "y": 2.3,
+   "rot": -90
+  },
+  {
+   "kind": "chair",
+   "x": 12.78,
+   "y": 3.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 14.02,
+   "y": 3.3,
+   "rot": -90
+  },
+  {
+   "kind": "chair",
+   "x": 12.78,
+   "y": 4.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 14.02,
+   "y": 4.3,
+   "rot": -90
+  },
+  {
+   "kind": "worktable",
+   "x": 15.9,
+   "y": 3.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 15.28,
+   "y": 2.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 16.52,
+   "y": 2.3,
+   "rot": -90
+  },
+  {
+   "kind": "chair",
+   "x": 15.28,
+   "y": 3.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 16.52,
+   "y": 3.3,
+   "rot": -90
+  },
+  {
+   "kind": "chair",
+   "x": 15.28,
+   "y": 4.3,
+   "rot": 90
+  },
+  {
+   "kind": "chair",
+   "x": 16.52,
+   "y": 4.3,
+   "rot": -90
+  },
+  {
+   "kind": "display",
+   "x": 14.65,
+   "y": 6.4,
+   "rot": 0
+  },
+  {
+   "kind": "counter",
+   "x": 19.45,
+   "y": 3.9,
+   "rot": -90
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 2.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 3.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 4.4,
+   "rot": 0
+  },
+  {
+   "kind": "barstool",
+   "x": 18.75,
+   "y": 5.4,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 19.4,
+   "y": 6.6,
+   "rot": 0
+  },
+  {
+   "kind": "sofa",
+   "x": 4.2,
+   "y": 12.6,
+   "rot": 0
+  },
+  {
+   "kind": "coffee",
+   "x": 4.2,
+   "y": 11.2,
+   "rot": 0
+  },
+  {
+   "kind": "armchair",
+   "x": 3.0,
+   "y": 10.0,
+   "rot": 180
+  },
+  {
+   "kind": "armchair",
+   "x": 5.4,
+   "y": 10.0,
+   "rot": 180
+  },
+  {
+   "kind": "side",
+   "x": 2.0,
+   "y": 12.6,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 1.0,
+   "y": 13.0,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 7.4,
+   "y": 8.1,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 12.6,
+   "y": 13.1,
+   "rot": 0
+  },
+  {
+   "kind": "plant",
+   "x": 19.2,
+   "y": 13.1,
+   "rot": 0
+  },
+  {
+   "kind": "person",
+   "x": 10.9,
+   "y": 4.4,
+   "rot": 170
+  },
+  {
+   "kind": "person",
+   "x": 9.6,
+   "y": 7.2,
+   "rot": 20
+  },
+  {
+   "kind": "person",
+   "x": 11.0,
+   "y": 10.6,
+   "rot": 160
+  },
+  {
+   "kind": "person",
+   "x": 15.2,
+   "y": 9.4,
+   "rot": 30
+  },
+  {
+   "kind": "person",
+   "x": 15.8,
+   "y": 10.5,
+   "rot": 200
+  },
+  {
+   "kind": "person",
+   "x": 16.6,
+   "y": 11.2,
+   "rot": 90
+  },
+  {
+   "kind": "person",
+   "x": 13.2,
+   "y": 12.8,
+   "rot": -40
+  },
+  {
+   "kind": "person",
+   "x": 15.8,
+   "y": 12.6,
+   "rot": 180
+  },
+  {
+   "kind": "person",
+   "x": 18.6,
+   "y": 10.5,
+   "rot": 120
+  },
+  {
+   "kind": "person",
+   "x": 2.0,
+   "y": 1.38,
+   "rot": 180,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 2.0,
+   "y": 2.62,
+   "rot": 0,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 6.4,
+   "y": 5.42,
+   "rot": 0,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 12.78,
+   "y": 3.3,
+   "rot": 90,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 16.52,
+   "y": 2.3,
+   "rot": -90,
+   "pose": "sit",
+   "seat": 0.47
+  },
+  {
+   "kind": "person",
+   "x": 18.75,
+   "y": 3.4,
+   "rot": 90,
+   "pose": "sit",
+   "seat": 0.78
+  },
+  {
+   "kind": "person",
+   "x": 3.8,
+   "y": 12.55,
+   "rot": 0,
+   "pose": "sit"
+  },
+  {
+   "kind": "person",
+   "x": 5.4,
+   "y": 10.05,
+   "rot": 180,
+   "pose": "sit"
+  }
+ ],
+ "ceiling_lights": [
+  [
+   10.0,
+   1.6
+  ],
+  [
+   10.0,
+   5.0
+  ],
+  [
+   10.0,
+   8.4
+  ],
+  [
+   10.0,
+   11.8
+  ],
+  [
+   9.0,
+   13.2
+  ],
+  [
+   11.2,
+   13.2
+  ],
+  [
+   4.2,
+   7.2
+  ],
+  [
+   15.0,
+   7.2
+  ]
+ ],
+ "camera": {
+  "fps": 24,
+  "lens_mm": 20,
+  "note": "Six shots joined by cuts, each an eased dolly. Frames counted from 1.",
+  "shots": [
+   {
+    "frames": 80,
+    "pos": [
+     [
+      10.0,
+      0.4,
+      1.6
+     ],
+     [
+      10.0,
+      2.8,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      10.0,
+      10.0,
+      2.4
+     ],
+     [
+      10.0,
+      10.0,
+      2.4
+     ]
+    ],
+    "caption": "입구 · 저녁, 쓰임마다 펜던트의 크기와 단계가 다르다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      8.6,
+      1.2,
+      1.5
+     ],
+     [
+      8.2,
+      2.6,
+      1.5
+     ]
+    ],
+    "look": [
+     [
+      3.0,
+      3.6,
+      1.8
+     ],
+     [
+      3.0,
+      4.0,
+      1.8
+     ]
+    ],
+    "caption": "카페 테이블 · 손님이 앉은 테이블은 1단, 빈 테이블은 2단"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      14.7,
+      0.6,
+      1.2
+     ],
+     [
+      14.7,
+      1.4,
+      1.2
+     ]
+    ],
+    "look": [
+     [
+      14.7,
+      6.5,
+      1.6
+     ],
+     [
+      14.7,
+      6.5,
+      1.6
+     ]
+    ],
+    "caption": "공유 작업대 · 왼쪽 공부 1단, 오른쪽 발표 2단"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      16.4,
+      6.8,
+      1.5
+     ],
+     [
+      16.8,
+      6.0,
+      1.5
+     ]
+    ],
+    "look": [
+     [
+      19.4,
+      2.6,
+      1.9
+     ],
+     [
+      19.4,
+      3.0,
+      1.9
+     ]
+    ],
+    "caption": "창가 바 · 작은 펜던트 1단, 상판 위에 빛을 모은다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      8.8,
+      8.4,
+      1.4
+     ],
+     [
+      8.2,
+      9.2,
+      1.4
+     ]
+    ],
+    "look": [
+     [
+      4.2,
+      11.4,
+      1.8
+     ],
+     [
+      4.2,
+      11.4,
+      1.8
+     ]
+    ],
+    "caption": "소파 라운지 · 큰 펜던트 1단이 낮은 자리를 비춘다"
+   },
+   {
+    "frames": 80,
+    "pos": [
+     [
+      11.4,
+      8.2,
+      1.6
+     ],
+     [
+      12.2,
+      8.8,
+      1.6
+     ]
+    ],
+    "look": [
+     [
+      16.0,
+      11.0,
+      2.9
+     ],
+     [
+      16.0,
+      11.0,
+      2.9
+     ]
+    ],
+    "caption": "다목적 플로어 · 3단까지 접어 올린 펜던트 아래 스탠딩 행사"
+   }
+  ]
+ },
+ "video": {
+  "name": "pendant_hall_compare",
+  "labels": [
+   "일반 펜던트 (원통 패브릭)",
+   "Kresling 펜던트"
+  ]
+ },
+ "look": [
+  [
+   "빛",
+   "저녁, 천장 조명을 낮추고 펜던트만 밝혔다. 원통은 고르게 빛나는 한 면이다. Kresling은 비틀린 삼각 면마다 빛을 받는 각도가 달라 밝고 어두운 결이 돌아가며 생기고, 층마다 고리가 빛의 띠를 끊는다"
+  ],
+  [
+   "단계",
+   "자리마다 Kresling이 멈춘 단계가 다르다. 손님이 앉은 테이블 1단, 빈 테이블 2단, 공부하는 작업대 1단, 발표하는 작업대 2단, 바와 라운지 1단, 비운 다목적 플로어 3단. 원통은 그 길이에 맞춰 건 것이다"
+  ],
+  [
+   "고정과 가변",
+   "영상 속 두 홀은 같은 모습이지만, 원통은 이 길이에서 움직이지 않는다. 다음 날 테이블을 치우거나 연회를 열면 Kresling만 손으로 단계를 바꾼다"
+  ]
+ ]
+}

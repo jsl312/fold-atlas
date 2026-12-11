@@ -1,0 +1,27 @@
+{
+  "schema": "fold-atlas/1",
+  "pattern": "yoshimura",
+  "element": "partition",
+  "pose": "wall",
+  "units": "m",
+  "params": {
+    "n": 6,
+    "m": 6,
+    "a": 1,
+    "alpha_deg": 40,
+    "arch_max_deg": 180
+  },
+  "state": {
+    "fold_percent": 78,
+    "arch_deg": 140
+  },
+  "derived": {
+    "sheet_w": 6,
+    "sheet_l": 2.5173,
+    "span": 4.6469,
+    "rise": 1.6269,
+    "length": 2.4986,
+    "clear_height": 1.5758,
+    "panels": 78
+  }
+}
